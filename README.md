@@ -1,1 +1,43 @@
-# tkt-project
+# Imtihonga tayyorlov platformasi (ishchi nom)
+
+Ingliz tili o'qituvchilarini kasbiy imtihonlarga tayyorlaydigan platforma. Birinchi kurs: TKT Module 1–3. Mahsulot nomi va ikonasi hali tanlanmagan, shuning uchun kod va bazada brend nomi yozilmaydi.
+
+**Holat:** qarorlar, ish rejasi va loyiha skeleti tayyor. Funksiyalar hali yozilmagan.
+
+| Hujjat | Nima uchun |
+| --- | --- |
+| [docs/decisions](docs/decisions/README.md) | Nima qaror qilingan, nega, va nima hali taklif holatida |
+| [docs/domain-model.md](docs/domain-model.md) | Entity'lar, ularning egasi va doim amal qiladigan qoidalar |
+| [docs/open-questions.md](docs/open-questions.md) | Loyiha egasidan nima kerak |
+| [docs/work-plan.md](docs/work-plan.md) | Ishlar, tartibi va parallel bajariladiganlari |
+| [CLAUDE.md](CLAUDE.md) | Har bir kod sessiyasi uchun ish qoidalari |
+
+## Ishga tushirish
+
+Node.js 22.22 yoki yangiroq 22-versiya va pnpm 10 kerak.
+
+```sh
+pnpm install
+cp apps/api/.dev.vars.example apps/api/.dev.vars
+pnpm dev
+```
+
+API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174` manzilida ochiladi.
+
+| Buyruq | Vazifasi |
+| --- | --- |
+| `pnpm check` | CI bajaradigan hamma tekshiruv: lint, tiplar, testlar, OpenAPI, build |
+| `pnpm format` | Kodni formatlaydi va tuzatsa bo'ladigan lint xatolarini tuzatadi |
+| `pnpm openapi` | `apps/api/openapi.json` faylini koddan qayta yaratadi |
+| `pnpm --filter @exam-prep/api db:generate` | Jadval o'zgarishidan migratsiya yaratadi |
+
+## Yangi kod qayerga yoziladi
+
+| Nima | Qayerga |
+| --- | --- |
+| API route va jadval bo'yicha ish | `apps/api/src/modules/<modul>/routes.ts` va `jobs.ts`. Manzil `/v1/<modul>` bilan boshlanadi |
+| Jadval | `apps/api/src/db/schema/<modul>.ts` |
+| Contract | `packages/contracts/src/<modul>.ts` |
+| Ekran | `apps/<ilova>/src/features/<nom>/routes.tsx`, avtomatik topiladi |
+| Interfeys matni | `apps/<ilova>/src/locales/<til>/<nom>.json`, avtomatik topiladi. Bir tilda yetishmasa build to'xtaydi |
+| Mahsulot nomi va dizayn tokenlari | `packages/ui/src/brand.ts` va `tokens.css` |

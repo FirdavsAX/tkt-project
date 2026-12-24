@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "exam-prep-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // One shared trigger: the free plan allows five per account. Hourly, so the database can still pause.
+  "triggers": { "crons": ["0 * * * *"] }
+}

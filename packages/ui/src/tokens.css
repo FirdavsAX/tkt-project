@@ -1,0 +1,24 @@
+/* Neutral placeholder tokens. When the brand is chosen, only this file and brand.ts change. */
+:root {
+  color-scheme: light dark;
+
+  --color-background: light-dark(#ffffff, #141414);
+  --color-text: light-dark(#1a1a1a, #ededed);
+
+  --font-body: system-ui, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-8: 2rem;
+
+  --radius: 0.5rem;
+
+  --motion-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

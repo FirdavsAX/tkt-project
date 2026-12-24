@@ -1,0 +1,28 @@
+{
+  "name": "@exam-prep/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc",
+    "openapi": "tsx scripts/openapi.ts",
+    "check:openapi": "tsx scripts/openapi.ts --check",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@exam-prep/contracts": "workspace:*",
+    "@hono/zod-openapi": "^1.7.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^22.20.8",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "wrangler": "^4.177.0"
+  }
+}
