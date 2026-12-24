@@ -9900,6 +9900,563 @@
         }
       }
     },
+    "/v1/question-bank/imports/check": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "moduleId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "row": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "set": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "instruction": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 32767
+                          },
+                          "maxItems": 26
+                        },
+                        "correct": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "explanation": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "topic": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "difficulty": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "original": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceTitle": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceAuthor": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceUrl": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "tags": {
+                          "type": "string",
+                          "maxLength": 32767
+                        }
+                      },
+                      "required": [
+                        "row",
+                        "set",
+                        "instruction",
+                        "prompt",
+                        "options",
+                        "correct",
+                        "explanation",
+                        "topic",
+                        "difficulty",
+                        "original",
+                        "sourceTitle",
+                        "sourceAuthor",
+                        "sourceUrl",
+                        "tags"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  }
+                },
+                "required": [
+                  "moduleId",
+                  "rows"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What is wrong with each row",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "row": {
+                            "type": "integer"
+                          },
+                          "problems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "prompt_missing",
+                                "options_incomplete",
+                                "correct_missing",
+                                "correct_not_an_option",
+                                "topic_unknown",
+                                "difficulty_unknown",
+                                "original_unknown",
+                                "source_unnamed",
+                                "source_url_invalid",
+                                "too_many_tags",
+                                "too_long",
+                                "set_differs",
+                                "set_has_problems"
+                              ]
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "duplicate",
+                                "instruction_missing",
+                                "explanation_missing",
+                                "topic_missing",
+                                "difficulty_missing",
+                                "source_missing"
+                              ]
+                            }
+                          },
+                          "contentHash": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "row",
+                          "problems",
+                          "warnings",
+                          "contentHash"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "rows"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/question-bank/imports": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fileName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "totalRows": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2000
+                  }
+                },
+                "required": [
+                  "fileName",
+                  "totalRows"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The import that takes the rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/question-bank/imports/{id}/rows": {
+      "post": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "moduleId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "row": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "set": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "instruction": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 32767
+                          },
+                          "maxItems": 26
+                        },
+                        "correct": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "explanation": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "topic": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "difficulty": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "original": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceTitle": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceAuthor": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "sourceUrl": {
+                          "type": "string",
+                          "maxLength": 32767
+                        },
+                        "tags": {
+                          "type": "string",
+                          "maxLength": 32767
+                        }
+                      },
+                      "required": [
+                        "row",
+                        "set",
+                        "instruction",
+                        "prompt",
+                        "options",
+                        "correct",
+                        "explanation",
+                        "topic",
+                        "difficulty",
+                        "original",
+                        "sourceTitle",
+                        "sourceAuthor",
+                        "sourceUrl",
+                        "tags"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 50
+                  }
+                },
+                "required": [
+                  "moduleId",
+                  "rows"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "What was saved and what was not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "savedRows": {
+                      "type": "integer"
+                    },
+                    "refused": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "row": {
+                            "type": "integer"
+                          },
+                          "problems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "prompt_missing",
+                                "options_incomplete",
+                                "correct_missing",
+                                "correct_not_an_option",
+                                "topic_unknown",
+                                "difficulty_unknown",
+                                "original_unknown",
+                                "source_unnamed",
+                                "source_url_invalid",
+                                "too_many_tags",
+                                "too_long",
+                                "set_differs",
+                                "set_has_problems"
+                              ]
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "duplicate",
+                                "instruction_missing",
+                                "explanation_missing",
+                                "topic_missing",
+                                "difficulty_missing",
+                                "source_missing"
+                              ]
+                            }
+                          },
+                          "contentHash": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "row",
+                          "problems",
+                          "warnings",
+                          "contentHash"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "savedRows",
+                    "refused"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/commerce/products": {
       "get": {
         "security": [
