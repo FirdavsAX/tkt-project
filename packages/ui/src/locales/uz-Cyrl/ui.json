@@ -1,0 +1,15 @@
+{
+  "close": "Ёпиш",
+  "loading": "Юкланмоқда…",
+  "errorTitle": "Хатолик юз берди",
+  "errorDescription": "Интернет алоқасини текшириб, қайта уриниб кўринг.",
+  "retry": "Қайта уриниш",
+  "yourAnswer": "Сизнинг жавобингиз",
+  "yourAnswerCorrect": "Сизнинг жавобингиз, тўғри",
+  "correctAnswer": "Тўғри жавоб",
+  "notAnswered": "Жавоб берилмаган",
+  "explanation": "Изоҳ",
+  "options": "Вариантлар",
+  "opensNewTab": "янги ойнада очилади",
+  "table": "Жадвал"
+}

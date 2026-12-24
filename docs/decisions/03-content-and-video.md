@@ -6,6 +6,8 @@
 
 Course → Module → Lesson. Darsda video, tushuntirish, fayllar, glossary, test va flashcard to'plami bo'lishi mumkin. TKT kurslardan biri, shuning uchun Aptis ma'lumot sifatida qo'shiladi.
 
+**Taklif:** dars tushuntirishi Markdown ko'rinishida saqlanadi. Ichidagi HTML ishga tushmaydi, matn bo'lib chiqadi.
+
 Methodist darslar tartibini o'zgartiradi, har bir dars uchun mastery threshold belgilaydi.
 
 ## Holatlar

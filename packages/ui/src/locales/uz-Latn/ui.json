@@ -1,0 +1,15 @@
+{
+  "close": "Yopish",
+  "loading": "Yuklanmoqda…",
+  "errorTitle": "Xatolik yuz berdi",
+  "errorDescription": "Internet aloqasini tekshirib, qayta urinib koʻring.",
+  "retry": "Qayta urinish",
+  "yourAnswer": "Sizning javobingiz",
+  "yourAnswerCorrect": "Sizning javobingiz, toʻgʻri",
+  "correctAnswer": "Toʻgʻri javob",
+  "notAnswered": "Javob berilmagan",
+  "explanation": "Izoh",
+  "options": "Variantlar",
+  "opensNewTab": "yangi oynada ochiladi",
+  "table": "Jadval"
+}

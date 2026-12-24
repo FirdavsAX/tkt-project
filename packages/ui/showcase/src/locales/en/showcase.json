@@ -1,0 +1,79 @@
+{
+  "title": "Design system",
+  "language": "Language",
+  "theme": "Theme",
+  "themes": {
+    "system": "Same as system",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "font": {
+    "title": "Type and letters",
+    "sample": "The teacher explained the idea clearly and the learners wrote it down."
+  },
+  "buttons": {
+    "title": "Buttons",
+    "primary": "Continue",
+    "secondary": "Back",
+    "quiet": "Skip",
+    "danger": "Archive",
+    "loading": "Saving",
+    "disabled": "Unavailable"
+  },
+  "form": {
+    "title": "Form",
+    "name": "Lesson name",
+    "nameHint": "Learners see this name in the lesson list.",
+    "threshold": "Pass mark, %",
+    "thresholdError": "Enter a number from 0 to 100.",
+    "level": "Difficulty",
+    "easy": "Easy",
+    "hard": "Hard",
+    "note": "Note",
+    "shuffle": "Shuffle the options"
+  },
+  "table": {
+    "title": "Table",
+    "caption": "Questions",
+    "topic": "Topic",
+    "count": "Count",
+    "updated": "Updated"
+  },
+  "dialog": {
+    "title": "Dialog and messages",
+    "open": "Submit the test",
+    "heading": "Submit the test?",
+    "body": "You cannot change your answers after you submit.",
+    "confirm": "Submit",
+    "done": "Test submitted.",
+    "failure": "Show an error message",
+    "failed": "Your answers were not saved. Check your connection."
+  },
+  "notice": {
+    "info": "The server keeps the time.",
+    "success": "The lesson is published.",
+    "warning": "The pool is small, so questions will repeat often.",
+    "danger": "3 rows have errors."
+  },
+  "progress": {
+    "title": "Progress",
+    "none": "Module not started",
+    "some": "Module in progress",
+    "all": "Finished module"
+  },
+  "states": {
+    "title": "Four states",
+    "emptyTitle": "No flashcards yet",
+    "emptyDescription": "Open a lesson and save the words you need.",
+    "emptyAction": "Open a lesson",
+    "successTitle": "Lesson finished",
+    "successDescription": "The next lesson is open."
+  },
+  "questions": {
+    "title": "Questions",
+    "review": "Show the result"
+  },
+  "lesson": {
+    "title": "Lesson text"
+  }
+}

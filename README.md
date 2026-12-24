@@ -28,6 +28,7 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | --- | --- |
 | `pnpm check` | CI bajaradigan hamma tekshiruv: lint, tiplar, testlar, OpenAPI, build |
 | `pnpm format` | Kodni formatlaydi va tuzatsa bo'ladigan lint xatolarini tuzatadi |
+| `pnpm --filter @exam-prep/ui dev` | Komponentlar ko'rgazmasi, `localhost:5175` |
 | `pnpm openapi` | `apps/api/openapi.json` faylini koddan qayta yaratadi |
 | `pnpm --filter @exam-prep/api db:generate` | Jadval o'zgarishidan migratsiya yaratadi |
 
@@ -40,4 +41,5 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | Contract | `packages/contracts/src/<modul>.ts` |
 | Ekran | `apps/<ilova>/src/features/<nom>/routes.tsx`, avtomatik topiladi |
 | Interfeys matni | `apps/<ilova>/src/locales/<til>/<nom>.json`, avtomatik topiladi. Bir tilda yetishmasa build to'xtaydi |
+| Umumiy komponent | `packages/ui/src/components`, matni `packages/ui/src/locales/<til>/ui.json`. Ilovada `@exam-prep/ui/components`dan olinadi |
 | Mahsulot nomi va dizayn tokenlari | `packages/ui/src/brand.ts` va `tokens.css` |
