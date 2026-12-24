@@ -187,6 +187,12 @@ test('a purchase has one open request, one promo redemption and one grant', asyn
     purchaseRequestId: request.id,
     source: 'manual_payment' as const,
   }
+  const { productId } = await newProduct()
+  await expectRejected(
+    db.insert(schema.accessGrants).values({ ...grant, productId }),
+    FOREIGN_KEY,
+    'access_grants_request_fk',
+  )
   await db.insert(schema.accessGrants).values(grant)
   await expectRejected(db.insert(schema.accessGrants).values(grant), UNIQUE)
 })

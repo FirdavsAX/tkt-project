@@ -102,6 +102,7 @@ export const purchaseRequests = pgTable(
   },
   (t) => [
     unique().on(t.id, t.userId),
+    unique().on(t.id, t.userId, t.productId),
     foreignKey({
       name: 'purchase_requests_price_fk',
       columns: [t.priceId, t.productId],
@@ -196,8 +197,8 @@ export const accessGrants = pgTable(
   (t) => [
     foreignKey({
       name: 'access_grants_request_fk',
-      columns: [t.purchaseRequestId, t.userId],
-      foreignColumns: [purchaseRequests.id, purchaseRequests.userId],
+      columns: [t.purchaseRequestId, t.userId, t.productId],
+      foreignColumns: [purchaseRequests.id, purchaseRequests.userId, purchaseRequests.productId],
     }),
     index().on(t.userId, t.status),
     check(

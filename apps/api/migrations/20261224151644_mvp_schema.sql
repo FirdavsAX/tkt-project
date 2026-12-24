@@ -293,6 +293,7 @@ CREATE TABLE "purchase_requests" (
 	"closed_at" timestamp with time zone,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "purchase_requests_id_userId_unique" UNIQUE("id","user_id"),
+	CONSTRAINT "purchase_requests_id_userId_productId_unique" UNIQUE("id","user_id","product_id"),
 	CONSTRAINT "purchase_requests_amount_check" CHECK ("purchase_requests"."final_amount" between 0 and "purchase_requests"."list_amount"),
 	CONSTRAINT "purchase_requests_closed_check" CHECK (("purchase_requests"."status" = 'open') = ("purchase_requests"."closed_at" is null))
 );
@@ -634,7 +635,7 @@ ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_user_id_users_id_fk" F
 ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_product_id_products_id_fk" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_granted_by_users_id_fk" FOREIGN KEY ("granted_by") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_revoked_by_users_id_fk" FOREIGN KEY ("revoked_by") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_request_fk" FOREIGN KEY ("purchase_request_id","user_id") REFERENCES "public"."purchase_requests"("id","user_id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "access_grants" ADD CONSTRAINT "access_grants_request_fk" FOREIGN KEY ("purchase_request_id","user_id","product_id") REFERENCES "public"."purchase_requests"("id","user_id","product_id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "grant_modules" ADD CONSTRAINT "grant_modules_grant_id_access_grants_id_fk" FOREIGN KEY ("grant_id") REFERENCES "public"."access_grants"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "grant_modules" ADD CONSTRAINT "grant_modules_module_id_modules_id_fk" FOREIGN KEY ("module_id") REFERENCES "public"."modules"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "prices" ADD CONSTRAINT "prices_product_id_products_id_fk" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
