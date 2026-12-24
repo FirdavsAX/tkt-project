@@ -18,6 +18,7 @@ import { afterResponse } from '../../../core/request'
 import { apiRoute } from '../../../core/route'
 import { type AppEnv, createRouter } from '../../../module'
 import { recordEvent } from '../../operations/events'
+import { setBotAllowed } from '../../operations/notifications'
 import { authorizationUrl, exchangeCode } from '../data/telegram-login'
 import { readInitData, type TelegramUser } from '../domain/init-data'
 import { identityError } from '../errors'
@@ -92,8 +93,11 @@ async function signInWithTelegram(
 ) {
   const { outcome, isNew } = await signIn(c.env, c.var.db, telegramUser, input)
   if (isNew && outcome.status === 'signed_in') {
-    const event = { name: 'signed_up', userId: outcome.session.user.id, properties: {} } as const
+    const userId = outcome.session.user.id
+    const event = { name: 'signed_up', userId, properties: {} } as const
     afterResponse(c, () => recordEvent(c.var.db, event))
+    // Only for a new account: later sign-ins must not undo a student who turned messages off.
+    if (telegramUser.botAllowed) afterResponse(c, () => setBotAllowed(c.var.db, userId, true))
   }
   return signInResult(c, outcome, input.device, web)
 }

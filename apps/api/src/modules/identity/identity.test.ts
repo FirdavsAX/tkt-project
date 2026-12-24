@@ -18,6 +18,7 @@ import { createTestApp } from '../../core/testing'
 import { schema } from '../../db'
 import { createTestDatabase, type TestDatabase } from '../../db/testing'
 import type { Env } from '../../env'
+import { getBotAllowed, setBotAllowed } from '../operations/notifications'
 import { hmac, toHex } from './domain/hmac'
 import { authenticate } from './sessions'
 
@@ -79,10 +80,14 @@ async function expectError(response: Response, status: number, code: string) {
   ])
 }
 
-async function initData(id: number, name = 'Ali', authDate = new Date()) {
+async function initData(id: number, name = 'Ali', authDate = new Date(), botAllowed = false) {
   const fields = {
     auth_date: `${Math.floor(authDate.getTime() / 1000)}`,
-    user: JSON.stringify({ id, first_name: name }),
+    user: JSON.stringify({
+      id,
+      first_name: name,
+      ...(botAllowed && { allows_write_to_pm: true }),
+    }),
   }
   const text = `auth_date=${fields.auth_date}\nuser=${fields.user}`
   const hash = toHex(await hmac(await hmac('WebAppData', env.TELEGRAM_BOT_TOKEN), text))
@@ -562,4 +567,25 @@ test('only an admin reaches the users', async () => {
     await expectError(await call(path, { method, token }), 403, 'forbidden')
     await expectError(await call(path, { method }), 401, 'unauthenticated')
   }
+})
+
+test('a new account remembers that the bot may write, and a later sign-in does not reset it', async () => {
+  const signInAllowed = async () =>
+    tokens(
+      call('/sign-in/mini-app', {
+        json: {
+          initData: await initData(telegramId, 'Ali', new Date(), true),
+          device: { clientId: randomUUID() },
+        },
+      }),
+    )
+  const { user } = await signInAllowed()
+  expect(await getBotAllowed(db, user.id)).toBe(true)
+  await setBotAllowed(db, user.id, false)
+  await signInAllowed()
+  expect(await getBotAllowed(db, user.id)).toBe(false)
+
+  telegramId += 1
+  const silent = await signInAs()
+  expect(await getBotAllowed(db, silent.user.id)).toBe(false)
 })

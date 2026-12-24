@@ -1,0 +1,14 @@
+{
+  "open": "Xato haqida xabar berish",
+  "title": "Xato haqida xabar berish",
+  "message": "Nima notoʻgʻri?",
+  "hint": "Masalan, imlo xatosi, notoʻgʻri javob yoki ochilmaydigan video.",
+  "messageMissing": "Avval muammoni yozing.",
+  "send": "Yuborish",
+  "cancel": "Bekor qilish",
+  "sentTitle": "Rahmat, xabar yuborildi",
+  "sentDescription": "Tekshirib, kerak boʻlsa materialni tuzatamiz.",
+  "done": "Yopish",
+  "failedTitle": "Xabar yuborilmadi",
+  "failedDescription": "Matningiz saqlanib turibdi. Birozdan keyin qayta urinib koʻring."
+}

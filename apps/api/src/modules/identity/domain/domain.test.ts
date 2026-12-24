@@ -68,6 +68,7 @@ test('launch data signed by Telegram gives the user', async () => {
   expect(await readInitData(data, botToken, now)).toEqual({
     id: 7_000_000_001n,
     name: "Ali & Vali G'ani",
+    botAllowed: false,
   })
   expect(await readInitData(data.replace('7000000001', '7000000002'), botToken, now)).toBeNull()
   expect(await readInitData(data, '2:other-bot', now)).toBeNull()

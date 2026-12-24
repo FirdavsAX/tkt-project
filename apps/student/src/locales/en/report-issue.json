@@ -1,0 +1,14 @@
+{
+  "open": "Report an issue",
+  "title": "Report an issue",
+  "message": "What is wrong?",
+  "hint": "For example, a typo, a wrong answer or a video that does not play.",
+  "messageMissing": "Describe the issue first.",
+  "send": "Send",
+  "cancel": "Cancel",
+  "sentTitle": "Thank you, the report was sent",
+  "sentDescription": "We will check it and fix the content if needed.",
+  "done": "Close",
+  "failedTitle": "The report was not sent",
+  "failedDescription": "Your text is still here. Try again in a moment."
+}
