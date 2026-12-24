@@ -9,7 +9,8 @@
     "openapi": "tsx scripts/openapi.ts",
     "check:openapi": "tsx scripts/openapi.ts --check",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/db/seed/run.ts"
   },
   "dependencies": {
     "@exam-prep/contracts": "workspace:*",
@@ -20,8 +21,11 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",
+    "@electric-sql/pglite": "^0.6.4",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
+    "pg": "^8.23.1",
     "tsx": "^4.23.16",
     "wrangler": "^4.177.0"
   }
