@@ -23,6 +23,10 @@ Blueprint har bir mavzu va qiyinlik darajasidan nechta savol olinishini belgilay
 - To'plam blueprint'ga yetmasa, publish qilish aniq xabar bilan to'xtaydi.
 - Olingan savol versiyalari va tartibi attempt bilan saqlanadi.
 - Blueprint berilmasa, to'plamdagi barcha savollar methodist tartibida chiqadi.
+- Oddiy testda blueprint bo'lmaydi. Mock vaqt belgilanmasa publish qilinmaydi.
+- Matching to'plamidan bitta savol tanlansa, butun to'plam qo'shiladi.
+- Test publish qilingandan keyin arxivlangan savol unda qoladi. U test qayta publish qilinayotganda almashtiriladi.
+- Yangi test uchun standart qiymatlar `assessment.defaults` sozlamasidan olinadi.
 
 **Kontent xavfi:** boshida har modulda taxminan 80 ta savol bor. 80 savollik mock har safar ularning hammasini ishlatadi. Tasodifiy tanlov to'plam 80 dan ancha katta bo'lganda ma'no beradi. **Taklif:** to'plam imtihondagi savollar sonidan kamida 2 barobar katta bo'lmasa, Studio methodistni ogohlantiradi, lekin publish qilishni to'xtatmaydi.
 

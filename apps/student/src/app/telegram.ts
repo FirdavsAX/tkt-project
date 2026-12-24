@@ -4,12 +4,20 @@ import type { AppHost } from '@exam-prep/app-core'
 export type TelegramWebApp = {
   /** Signed launch data. Only the server can tell whether it is genuine. */
   initData: string
-  initDataUnsafe: { user?: { language_code?: string } }
+  initDataUnsafe: { user?: { id?: number; language_code?: string } }
   colorScheme: 'light' | 'dark'
   ready(): void
   expand(): void
   isVersionAtLeast(version: string): boolean
   onEvent(event: 'themeChanged', listener: () => void): void
+  /** From version 6.9. Asks the user to let the bot write to them. */
+  requestWriteAccess?(callback: (allowed: boolean) => void): void
+  /** From version 9.0. Encrypted storage on the device. */
+  SecureStorage?: {
+    getItem(key: string, callback: (error: unknown, value?: string | null) => void): void
+    setItem(key: string, value: string, callback: (error: unknown) => void): void
+    removeItem(key: string, callback: (error: unknown) => void): void
+  }
   setHeaderColor(color: string): void
   setBackgroundColor(color: string): void
   setBottomBarColor(color: string): void

@@ -1,0 +1,17 @@
+{
+  "welcomeTitle": "Xush kelibsiz, {{name}}",
+  "welcomeTitleNoName": "Xush kelibsiz",
+  "videos": "Barcha video darslar bepul.",
+  "order": "Modullar tavsiya etilgan tartibda turadi, lekin istalganidan boshlashingiz mumkin.",
+  "mistakes": "Testdan oʻtolmasangiz ham, keyingi darslar yopilmaydi. Xatolaringizni koʻrib, qayta oʻqiysiz.",
+  "dataTitle": "Maʼlumotlaringiz",
+  "data": "Telegram ID, ismingiz va oʻqish natijalaringizni saqlaymiz. Ular Germaniyadagi serverda turadi. Akkauntni oʻchirsangiz, ism va Telegram ID oʻchiriladi, natijalar ismsiz qoladi.",
+  "agree": "Maʼlumotlarim shunday saqlanishiga roziman",
+  "agreeMissing": "Davom etish uchun rozilik bering.",
+  "continue": "Davom etish",
+  "botTitle": "Bot sizga yozsinmi?",
+  "botDescription": "Telegram bot faqat muhim xabarlarni yuboradi, masalan modul ochilganda. Ruxsatni keyin oʻzgartirsa boʻladi.",
+  "allow": "Ruxsat berish",
+  "notNow": "Hozir emas",
+  "botFailed": "Ruxsat saqlanmadi. Qayta urinib koʻring yoki hozircha oʻtkazib yuboring."
+}

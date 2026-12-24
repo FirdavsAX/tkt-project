@@ -28,7 +28,8 @@ export async function authorizationUrl(
     client_id: env.TELEGRAM_CLIENT_ID,
     redirect_uri: redirectUri,
     response_type: 'code',
-    scope: 'openid profile',
+    // Without bot access the bot cannot write to someone who has only used the web.
+    scope: 'openid profile telegram:bot_access',
     state,
     code_challenge: encodeBase64Url(await sha256(verifier)).replace(/=+$/, ''),
     code_challenge_method: 'S256',
