@@ -128,7 +128,7 @@ topilganini tuzat. CI yashil bo'lsa main'ga merge qil.
 ### 06 Ilova qobiqlari
 - **Maqsad:** ikkala ilovaning navigatsiyasi, tili, temasi va API clienti.
 - **O'qiydi:** 08, 02 (ilovalar)
-- **Egallaydi:** `apps/student/src/app`, `apps/studio/src/app`
+- **Egallaydi:** `apps/student/src/app`, `apps/studio/src/app`, `packages/app-core` (ikkala ilovaga umumiy qism)
 - **Tayyor:** o'quvchi ilovasi brauzerda va Telegram ichida bir xil ochiladi. Home, Learn, Practice va Profile bo'limlari bor. Studio menyusi rolga qarab o'zgaradi. Til va tema almashadi, tarjimasi yo'q matn buildni to'xtatadi. Ekran paketlari kirish tayyor bo'lguncha soxta foydalanuvchi bilan ishlay oladi, bu rejim production buildga kirmaydi.
 
 ## 4-bosqich

@@ -1,0 +1,9 @@
+{
+  "menu": "Asosiy menyu",
+  "sections": {
+    "home": "Bosh sahifa",
+    "learn": "Oʻrganish",
+    "practice": "Mashq",
+    "profile": "Profil"
+  }
+}

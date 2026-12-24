@@ -1,0 +1,23 @@
+{
+  "skipToContent": "Асосий қисмга ўтиш",
+  "language": "Тил",
+  "languages": {
+    "uz-Latn": "Oʻzbekcha",
+    "en": "English",
+    "uz-Cyrl": "Ўзбекча"
+  },
+  "languageNotSaved": "Тил шу қурилмада алмашди, лекин аккаунтга сақланмади.",
+  "theme": "Кўриниш",
+  "themes": { "system": "Тизимдагидек", "light": "Ёруғ", "dark": "Қоронғи" },
+  "signedOutTitle": "Аккаунтга кирилмаган",
+  "signedOutDescription": "Давом этиш учун аккаунтингизга киринг.",
+  "notFoundTitle": "Саҳифа топилмади",
+  "notFoundDescription": "Ҳавола эскирган ёки нотўғри бўлиши мумкин.",
+  "goHome": "Бош саҳифага қайтиш",
+  "crashTitle": "Саҳифани очиб бўлмади",
+  "crashDescription": "Саҳифани қайта юклаб кўринг.",
+  "forbiddenTitle": "Бу бўлим сиз учун очиқ эмас",
+  "forbiddenDescription": "Керак бўлса, администратордан рухсат сўранг.",
+  "comingSoonTitle": "Бўлим тайёрланмоқда",
+  "comingSoonDescription": "Тез орада шу ерда очилади."
+}

@@ -1,0 +1,18 @@
+{
+  "menu": "Asosiy menyu",
+  "groups": {
+    "content": "Kontent",
+    "admin": "Boshqaruv"
+  },
+  "sections": {
+    "home": "Bosh sahifa",
+    "questions": "Savollar",
+    "lessons": "Darslar",
+    "decks": "Flashcardlar",
+    "assessments": "Testlar va mocklar",
+    "issues": "Muammo xabarlari",
+    "analytics": "Analitika",
+    "sales": "Sotuv",
+    "admin": "Foydalanuvchilar"
+  }
+}
