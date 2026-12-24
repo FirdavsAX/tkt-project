@@ -22,6 +22,7 @@ export const accessGrantSchema = z.object({
   id: z.uuid(),
   userId: z.uuid(),
   productId: z.uuid(),
+  productName: z.string(),
   /** The modules fixed when access was granted, not what the product contains now. */
   moduleIds: z.array(z.uuid()),
   source: z.enum(['manual_payment', 'promo_code', 'admin']),
