@@ -1,0 +1,20 @@
+{
+  "name": "@exam-prep/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "i18next": "^27.2.16",
+    "react": "^19.3.1",
+    "react-i18next": "^18.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4"
+  }
+}

@@ -1,0 +1,2 @@
+# Copy to .dev.vars (ignored by Git) and fill in.
+DATABASE_URL=

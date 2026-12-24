@@ -1,0 +1,27 @@
+{
+  "name": "exam-prep-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "build": "pnpm check:locales && pnpm -r build",
+    "openapi": "pnpm --filter @exam-prep/api openapi",
+    "check:openapi": "pnpm --filter @exam-prep/api check:openapi",
+    "check:locales": "node scripts/check-locales.mjs apps/student apps/studio",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:openapi && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

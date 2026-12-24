@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/*.md", "!apps/api/openapi.json", "!apps/api/migrations"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
+  },
+  "linter": {
+    "domains": { "react": "recommended" }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/api/src/modules/*/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "hono",
+                      "hono/**",
+                      "@hono/**",
+                      "drizzle-orm",
+                      "drizzle-orm/**",
+                      "@neondatabase/**",
+                      "cloudflare:*",
+                      "@cloudflare/**"
+                    ],
+                    "message": "Domain rules never import Cloudflare, Hono or Drizzle (see CLAUDE.md)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
