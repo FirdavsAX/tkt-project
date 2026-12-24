@@ -1,0 +1,7 @@
+{
+  "miniAppSalesEnabled": true,
+  "freeCodeOpensAccess": false,
+  "requestLifetimeDays": 3,
+  "paymentInstructions": null,
+  "paymentContact": null
+}

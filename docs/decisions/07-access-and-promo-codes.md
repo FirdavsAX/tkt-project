@@ -12,6 +12,7 @@ Sotuv hozircha qo'lda va ikkala joyda ishlaydi: web ilovada va Telegram Mini App
 
 - Mini App'dagi narx, promokod va sotib olish ekranlari bitta server sozlamasi bilan o'chiriladi. Yangi versiya chiqarish shart emas.
 - O'chirilganda yopiq modul narxsiz va to'lov havolasisiz ko'rinadi, web sotuvi ishlayveradi.
+- Ilova sotuv so'rovlarida qayerda ishlayotganini (`channel`: web yoki Mini App) aytadi, server narxni shunga qarab beradi yoki bermaydi. Bu himoya emas, ko'rsatish qoidasi: o'quvchi baribir webda sotib ola oladi.
 - Bot olib tashlansa ham o'quvchi webdan foydalana olishi uchun akkaunt va access botga bog'lanmaydi. Webga kirish ham Telegram orqali, shuning uchun pilotdan keyin zaxira kirish usuli qo'shiladi.
 
 ## Access
@@ -34,6 +35,8 @@ Keyin Click shu so'rovni avtomatik tasdiqlaydi. Narxlar butun so'mda. Narx, to'l
 
 **Taklif:** bir mahsulotga o'quvchining bittadan ortiq ochiq so'rovi bo'lmaydi.
 
+**Taklif:** so'rov kutayotganda admin shu modullarni qo'lda ochib bergan bo'lsa, so'rov tasdiqlanmaydi. Admin uni rad etadi.
+
 ## Promokodlar
 
 | Xususiyat | Qoida |
@@ -48,6 +51,8 @@ Keyin Click shu so'rovni avtomatik tasdiqlaydi. Narxlar butun so'mda. Narx, to'l
 - Limit bitta baza tranzaksiyasida tekshiriladi va band qilinadi, shuning uchun oxirgi foydalanishni ikki kishi ola olmaydi.
 - **Taklif:** foydalanish so'rov bilan band qilinadi, so'rov rad etilsa yoki bekor bo'lsa qaytariladi. To'lanmagan so'rov 3 kundan keyin yopiladi.
 - **Taklif:** bitta xaridga bitta kod. Kodni tahrirlash saqlangan narxlarni o'zgartirmaydi.
+- **Taklif:** bitta modul kodi faqat shu modulning o'zini ochadigan mahsulotga ishlaydi, paketga emas. Chegirmali narx butun so'mga yuqoriga yaxlitlanadi, shuning uchun faqat 100% kod narxni nolga tushiradi.
+- **Taklif:** 100% kod sozlamasi boshida o'chiq. O'chiqligida nol so'mlik so'rov ham admin tasdig'ini kutadi.
 - Har bir foydalanish tarixda qoladi, kod orqali ochilgan access audit logga yoziladi.
 
 Refund qoidalari hali yo'q. **Taklif:** qoida chiqquncha admin har bir holatni alohida ko'radi va qaytarilgan xaridning accessini sababi bilan bekor qiladi. Yakuniy qoidani yurist tasdiqlaydi.
