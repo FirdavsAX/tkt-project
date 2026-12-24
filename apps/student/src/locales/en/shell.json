@@ -1,0 +1,9 @@
+{
+  "menu": "Main menu",
+  "sections": {
+    "home": "Home",
+    "learn": "Learn",
+    "practice": "Practice",
+    "profile": "Profile"
+  }
+}

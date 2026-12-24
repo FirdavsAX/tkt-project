@@ -7,6 +7,10 @@ const paths = {
   warning: 'M12 10v4M12 17v.01M12 4L2.5 20h19L12 4z',
   danger: 'M12 7.5v5M12 16v.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
   empty: 'M4 13l3-8h10l3 8v6H4v-6zM4 13h5a3 3 0 0 0 6 0h5',
+  home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z',
+  learn: 'M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2zM12 6.5v13',
+  practice: 'M9 5H5v16h14V5h-4M9 3h6v4H9V3zM8.5 14l2.5 2.5 4.5-5',
+  profile: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4.5 21a7.5 7.5 0 0 1 15 0',
 }
 
 export type IconName = keyof typeof paths

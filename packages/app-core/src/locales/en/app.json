@@ -1,0 +1,23 @@
+{
+  "skipToContent": "Skip to content",
+  "language": "Language",
+  "languages": {
+    "uz-Latn": "Oʻzbekcha",
+    "en": "English",
+    "uz-Cyrl": "Ўзбекча"
+  },
+  "languageNotSaved": "The language changed on this device but was not saved to your account.",
+  "theme": "Theme",
+  "themes": { "system": "Same as system", "light": "Light", "dark": "Dark" },
+  "signedOutTitle": "You are signed out",
+  "signedOutDescription": "Sign in to your account to continue.",
+  "notFoundTitle": "Page not found",
+  "notFoundDescription": "The link may be old or incorrect.",
+  "goHome": "Go to the home page",
+  "crashTitle": "This page could not open",
+  "crashDescription": "Try reloading the page.",
+  "forbiddenTitle": "You don't have access to this section",
+  "forbiddenDescription": "If you need it, ask an administrator.",
+  "comingSoonTitle": "This section is being prepared",
+  "comingSoonDescription": "It will open here soon."
+}

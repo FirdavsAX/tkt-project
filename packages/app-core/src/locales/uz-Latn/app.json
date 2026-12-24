@@ -1,0 +1,23 @@
+{
+  "skipToContent": "Asosiy qismga oʻtish",
+  "language": "Til",
+  "languages": {
+    "uz-Latn": "Oʻzbekcha",
+    "en": "English",
+    "uz-Cyrl": "Ўзбекча"
+  },
+  "languageNotSaved": "Til shu qurilmada almashdi, lekin akkauntga saqlanmadi.",
+  "theme": "Koʻrinish",
+  "themes": { "system": "Tizimdagidek", "light": "Yorugʻ", "dark": "Qorongʻi" },
+  "signedOutTitle": "Akkauntga kirilmagan",
+  "signedOutDescription": "Davom etish uchun akkauntingizga kiring.",
+  "notFoundTitle": "Sahifa topilmadi",
+  "notFoundDescription": "Havola eskirgan yoki notoʻgʻri boʻlishi mumkin.",
+  "goHome": "Bosh sahifaga qaytish",
+  "crashTitle": "Sahifani ochib boʻlmadi",
+  "crashDescription": "Sahifani qayta yuklab koʻring.",
+  "forbiddenTitle": "Bu boʻlim siz uchun ochiq emas",
+  "forbiddenDescription": "Kerak boʻlsa, administratordan ruxsat soʻrang.",
+  "comingSoonTitle": "Boʻlim tayyorlanmoqda",
+  "comingSoonDescription": "Tez orada shu yerda ochiladi."
+}

@@ -43,5 +43,15 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | Contract | `packages/contracts/src/<modul>.ts` |
 | Ekran | `apps/<ilova>/src/features/<nom>/routes.tsx`, avtomatik topiladi |
 | Interfeys matni | `apps/<ilova>/src/locales/<til>/<nom>.json`, avtomatik topiladi. Bir tilda yetishmasa build to'xtaydi |
+| Menyu bo'limi | `apps/<ilova>/src/app/sections`. Ekran shu manzil bilan route ochsa, "tayyorlanmoqda" sahifasi o'rniga chiqadi |
+| Ikkala ilovaga umumiy qism: sessiya, API clienti, til, tema | `packages/app-core`. Ekranlar undan `useApi`, `useUser` va `useSession`ni oladi |
 | Umumiy komponent | `packages/ui/src/components`, matni `packages/ui/src/locales/<til>/ui.json`. Ilovada `@exam-prep/ui/components`dan olinadi |
 | Mahsulot nomi va dizayn tokenlari | `packages/ui/src/brand.ts` va `tokens.css` |
+
+## Ekran yozish
+
+- Ekran faqat o'z mazmunini chizadi va `<h1>` bilan boshlanadi. `<main>`, menyu va sahifa nomini qobiq beradi.
+- Route'ning `handle` qiymati qobiqni boshqaradi: `{ public: true }` kirishsiz ochiladi, `{ bare: true }` menyusiz ochiladi (masalan, mock paytida).
+- Kirish ekrani `/login` manzilida `public` route bo'ladi. `features/auth/session.ts` esa `sessionSource`ni eksport qiladi.
+- Kirish tayyor bo'lguncha `pnpm dev` soxta foydalanuvchi bilan ochiladi. Manzilga `?roles=methodist` qo'shilsa roli almashadi, `?roles=` bo'lsa akkauntdan chiqadi. Kirish tayyor bo'lgach, bu rejim `VITE_FAKE_USER=true` bilan yoqiladi. U production buildga kirmaydi.
+- Testda butun ilova `@exam-prep/app-core/testing` ichidagi `createTestApp` bilan ochiladi.
