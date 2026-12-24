@@ -3,6 +3,7 @@
     "title": "Question bank",
     "newQuestion": "New question",
     "newSet": "New matching set",
+    "import": "Import",
     "bulk": "Actions with the chosen questions",
     "chosen_one": "{{count}} chosen",
     "chosen_other": "{{count}} chosen",

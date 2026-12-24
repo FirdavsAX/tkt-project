@@ -188,6 +188,9 @@ test('lists questions with their topic, tags and unpublished changes', async () 
   expect(screen.getByText('grammar')).toBeDefined()
   expect(screen.getByText('Has unpublished changes')).toBeDefined()
   expect(screen.getByText('Page 1 of 3')).toBeDefined()
+  expect(screen.getByRole('link', { name: 'Import' }).getAttribute('href')).toBe(
+    '/questions/import',
+  )
 })
 
 test('searches, filters, sorts and turns pages through the address', async () => {

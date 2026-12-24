@@ -110,6 +110,9 @@ export function QuestionsPage() {
       <Link className={buttonClass()} to="/questions/new?type=matching">
         {t('list.newSet')}
       </Link>
+      <Link className={buttonClass()} to="/questions/import">
+        {t('list.import')}
+      </Link>
     </div>
   )
 
