@@ -1,5 +1,8 @@
 import i18next, { type i18n, type Resource } from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import en from './locales/en/ui.json'
+import uzCyrl from './locales/uz-Cyrl/ui.json'
+import uzLatn from './locales/uz-Latn/ui.json'
 
 export const languages = ['uz-Latn', 'en', 'uz-Cyrl'] as const
 export type Language = (typeof languages)[number]
@@ -19,10 +22,17 @@ export function toResources(files: Record<string, unknown>): Resource {
   return resources
 }
 
+/** Texts of the shared components. The `ui` namespace is reserved for them. */
+const componentFiles = {
+  'locales/uz-Latn/ui.json': uzLatn,
+  'locales/en/ui.json': en,
+  'locales/uz-Cyrl/ui.json': uzCyrl,
+}
+
 export async function createI18n(files: Record<string, unknown>): Promise<i18n> {
   const instance = i18next.createInstance()
   await instance.use(initReactI18next).init({
-    resources: toResources(files),
+    resources: toResources({ ...files, ...componentFiles }),
     lng: defaultLanguage,
     fallbackLng: false,
     supportedLngs: languages,

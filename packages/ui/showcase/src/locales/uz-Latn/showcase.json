@@ -1,0 +1,79 @@
+{
+  "title": "Dizayn tizimi",
+  "language": "Til",
+  "theme": "Tema",
+  "themes": {
+    "system": "Tizimdagidek",
+    "light": "Yorugʻ",
+    "dark": "Qorongʻi"
+  },
+  "font": {
+    "title": "Shrift va harflar",
+    "sample": "Oʻqituvchi gʻoyasini aʼlo darajada tushuntirdi, shogird chiroyli yozdi."
+  },
+  "buttons": {
+    "title": "Tugmalar",
+    "primary": "Davom etish",
+    "secondary": "Ortga",
+    "quiet": "Oʻtkazib yuborish",
+    "danger": "Arxivlash",
+    "loading": "Saqlanmoqda",
+    "disabled": "Yopiq"
+  },
+  "form": {
+    "title": "Forma",
+    "name": "Dars nomi",
+    "nameHint": "Oʻquvchi darslar roʻyxatida shu nomni koʻradi.",
+    "threshold": "Oʻtish chegarasi, %",
+    "thresholdError": "0 dan 100 gacha son kiriting.",
+    "level": "Qiyinlik",
+    "easy": "Oson",
+    "hard": "Qiyin",
+    "note": "Izoh",
+    "shuffle": "Variantlarni aralashtirish"
+  },
+  "table": {
+    "title": "Jadval",
+    "caption": "Savollar",
+    "topic": "Mavzu",
+    "count": "Soni",
+    "updated": "Yangilangan"
+  },
+  "dialog": {
+    "title": "Dialog va xabarlar",
+    "open": "Testni topshirish",
+    "heading": "Test topshirilsinmi?",
+    "body": "Topshirgandan keyin javoblarni oʻzgartirib boʻlmaydi.",
+    "confirm": "Topshirish",
+    "done": "Test topshirildi.",
+    "failure": "Xato xabarini koʻrsatish",
+    "failed": "Javoblar saqlanmadi. Internet aloqasini tekshiring."
+  },
+  "notice": {
+    "info": "Vaqt server boʻyicha hisoblanadi.",
+    "success": "Dars nashr qilindi.",
+    "warning": "Toʻplamda savol kam, ular tez-tez takrorlanadi.",
+    "danger": "3 ta qatorda xato bor."
+  },
+  "progress": {
+    "title": "Progress",
+    "none": "Boshlanmagan modul",
+    "some": "Boshlangan modul",
+    "all": "Tugagan modul"
+  },
+  "states": {
+    "title": "Toʻrt holat",
+    "emptyTitle": "Hali flashcard yoʻq",
+    "emptyDescription": "Darsni oching va kerakli soʻzlarni saqlang.",
+    "emptyAction": "Darsni ochish",
+    "successTitle": "Dars tugadi",
+    "successDescription": "Keyingi dars ochildi."
+  },
+  "questions": {
+    "title": "Savollar",
+    "review": "Natijani koʻrsatish"
+  },
+  "lesson": {
+    "title": "Dars matni"
+  }
+}
