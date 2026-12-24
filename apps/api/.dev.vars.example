@@ -3,3 +3,13 @@
 DATABASE_URL=
 # Signs links to paid files. Any random text of at least 32 characters, for example `openssl rand -hex 32`.
 FILE_LINK_SECRET=
+# Any random text of at least 32 characters, for example from `openssl rand -base64 32`.
+SESSION_SECRET=
+# From BotFather. The client ID and secret are for web sign-in.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CLIENT_ID=
+TELEGRAM_CLIENT_SECRET=
+# Each address must also be registered in BotFather. Separate them with commas.
+WEB_REDIRECT_URIS=http://localhost:5173/login,http://localhost:5174/login
+# Your numeric Telegram ID, to sign in as the first admin.
+FIRST_ADMIN_TELEGRAM_ID=
