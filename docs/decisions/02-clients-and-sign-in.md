@@ -22,12 +22,14 @@
 - **Taklif:** shubhali sessiyadan keyin Telegram orqali qaytadan kirish talab qilinadi.
 - **Taklif:** access token 10 daqiqa yashaydi. Test boshlash, test topshirish va studio'dagi har bir yozish amali sessiyani bazadan ham tekshiradi, shuning uchun yopilgan sessiya bu yerda darhol to'xtaydi.
 - **Taklif:** webda refresh token HttpOnly cookie'da turadi. Mini App cookie'ga tayanmaydi: token Telegram'ning himoyalangan xotirasida, u bo'lmasa ilova xotirasida saqlanadi.
+- **Taklif:** Telegram bergan Mini App ma'lumoti 1 soat, refresh token oxirgi yangilanishdan keyin 30 kun yaroqli.
+- **Taklif:** oxirgi xodim roli olib qo'yilsa, qurilmaga bog'lanmagan sessiyalar yopiladi. Aks holda ular qurilma limitidan tashqarida qolardi.
 
 ## Qurilmalar
 
 - O'quvchida 2 ta ro'yxatdan o'tgan qurilma bo'ladi, bir vaqtda 1 tasi ishlaydi.
 - 30 kunda 3 marta qurilmani o'zi almashtira oladi. Admin limitni tiklaydi.
-- Uchala raqam konfiguratsiyada turadi.
+- Uchala raqam `identity.device_limits` app sozlamasida turadi, yozuv bo'lmasa shu yerdagi qiymatlar ishlaydi.
 - **Taklif:** ikkinchi qurilmada ochilsa, birinchisi pauzaga o'tadi va "Shu yerda davom etish" tugmasini ko'rsatadi. O'zining ikki qurilmasi orasida o'tish almashtirish hisoblanmaydi. Boshlangan mock yangi qurilmada o'sha muddat bilan davom etadi.
 - **Taklif:** bu cheklovlar faqat o'quvchi roliga tegishli, methodist va adminga emas.
 
