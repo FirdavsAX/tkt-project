@@ -16,6 +16,8 @@
 
 Muallifni ko'rsatish foydalanish huquqini bermaydi. Boshqa manbadan olingan savolni pullik mahsulotda ishlatishga ruxsat alohida kerak.
 
+**Taklif:** to'plamdagi bitta savolga berilgan ommaviy amal butun to'plamga qo'llanadi. Bir marta publish qilingan savol to'plamdan olib tashlanmaydi: to'plam nusxalanib, eskisi arxivlanadi. Published savol boshqa modulga ko'chirilganda yangi mavzu bilan yangi versiyasi darhol publish bo'ladi, eski versiyasi o'zgarmaydi.
+
 ## Import
 
 1. Methodist template'ni yuklab oladi va XLSX yoki CSV yuklaydi.
