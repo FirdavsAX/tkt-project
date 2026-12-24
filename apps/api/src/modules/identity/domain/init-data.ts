@@ -3,6 +3,8 @@ import { hmac, hmacMatches } from './hmac'
 export interface TelegramUser {
   id: bigint
   name: string
+  /** The user has let the bot write to them. Unknown after web sign-in. */
+  botAllowed?: boolean
 }
 
 const maxAgeSeconds = 60 * 60
@@ -35,8 +37,12 @@ export async function readInitData(
 
 function readUser(json: string | null): TelegramUser | null {
   if (!json) return null
-  const user = JSON.parse(json) as { id?: unknown; first_name?: unknown; last_name?: unknown }
+  const user = JSON.parse(json) as Record<string, unknown>
   if (!Number.isSafeInteger(user.id)) return null
   const name = [user.first_name, user.last_name].filter((part) => typeof part === 'string')
-  return { id: BigInt(user.id as number), name: name.join(' ').trim() }
+  return {
+    id: BigInt(user.id as number),
+    name: name.join(' ').trim(),
+    botAllowed: user.allows_write_to_pm === true,
+  }
 }
