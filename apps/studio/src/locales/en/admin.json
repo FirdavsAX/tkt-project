@@ -1,0 +1,151 @@
+{
+  "noName": "No name",
+  "telegramId": "Telegram ID",
+  "registered": "Registered",
+  "cancel": "Cancel",
+  "tabs": {
+    "label": "Administration sections",
+    "users": "Users",
+    "audit": "Audit log"
+  },
+  "users": {
+    "title": "Users",
+    "name": "Name",
+    "search": "Search",
+    "searchHint": "Part of the name or the full Telegram ID",
+    "role": "Role",
+    "anyRole": "Everyone",
+    "find": "Find",
+    "empty": "Nobody was found",
+    "emptyDescription": "Try another name or Telegram ID."
+  },
+  "user": {
+    "title": "User",
+    "back": "All users",
+    "missing": "The user was not found",
+    "missingDescription": "The account may be deleted or the link may be wrong.",
+    "changes": "Role and account changes",
+    "actions": "Actions by this person"
+  },
+  "roles": {
+    "title": "Roles",
+    "student": "Student",
+    "methodist": "Methodist",
+    "admin": "Administrator",
+    "has": "Has this role",
+    "hasNot": "Does not have this role",
+    "ownAdmin": "You cannot take this role from yourself",
+    "grant": "Give the {{role}} role",
+    "grantTitle": "Give {{name}} the {{role}} role?",
+    "grantDescription": {
+      "methodist": "This person will be able to edit and publish questions, lessons and tests.",
+      "admin": "This person will manage users, access, roles and sales."
+    },
+    "grantDone": "The {{role}} role was given",
+    "revoke": "Take the {{role}} role",
+    "revokeTitle": "Take the {{role}} role from {{name}}?",
+    "revokeDescription": {
+      "methodist": "This person will no longer edit content. Their work stays.",
+      "admin": "This person will no longer open the administration section."
+    },
+    "revokeDone": "The {{role}} role was taken"
+  },
+  "devices": {
+    "title": "Devices",
+    "limit": "Device limit: {{total}}. Replacements left: {{left}}.",
+    "noLimit": "Staff have no device limit.",
+    "next": "Next replacement: {{date}}.",
+    "empty": "No registered devices.",
+    "unknown": "Unnamed device",
+    "lastSeen": "Last used: {{date}}",
+    "reset": "Reset the limit",
+    "resetTitle": "Reset the replacement limit?",
+    "resetDescription": "The student can replace devices again. Registered devices stay.",
+    "resetDone": "The limit was reset"
+  },
+  "access": {
+    "title": "Access",
+    "empty": "No access has been granted yet.",
+    "granted": "Granted: {{date}}, {{source}}",
+    "revoked": "Revoked: {{date}}",
+    "source": {
+      "manual_payment": "manual payment",
+      "promo_code": "promo code",
+      "admin": "administrator"
+    },
+    "history": "History",
+    "grant": "Grant access",
+    "grantTitle": "Grant access",
+    "grantDescription": "The paid part of the product's modules opens at once and has no end date.",
+    "grantDone": "Access was granted",
+    "product": "Product",
+    "chooseProduct": "Choose a product",
+    "productMissing": "Choose a product first.",
+    "inactiveProduct": "{{name}} (not on sale)",
+    "noProducts": "There are no products yet. Create one first.",
+    "revoke": "Revoke access",
+    "revokeTitle": "Revoke access to {{product}}?",
+    "revokeDescription": "The paid part closes. The student's results and history stay.",
+    "revokeDone": "Access was revoked"
+  },
+  "reason": {
+    "label": "Reason",
+    "hint": "It is kept in the audit log and cannot be changed later.",
+    "missing": "Write a reason."
+  },
+  "errors": {
+    "unknown": "The action was not completed. Try again.",
+    "network": "The server did not answer. Check your connection and try again.",
+    "forbidden": "You do not have permission for this action.",
+    "not_found": "The user was not found. The account may be deleted.",
+    "user_not_found": "The user was not found. The account may be deleted.",
+    "own_admin_role": "You cannot take the administrator role from yourself.",
+    "product_not_found": "The product was not found. Choose another one.",
+    "product_has_no_modules": "This product has no modules. Add one first.",
+    "access_already_open": "The student already has every module of this product.",
+    "grant_already_revoked": "This access is already revoked."
+  },
+  "audit": {
+    "title": "Audit log",
+    "caption": "Actions, newest first",
+    "time": "Time",
+    "actor": "Who",
+    "action": "Action",
+    "object": "About",
+    "reason": "Reason",
+    "details": "Details",
+    "show": "Show",
+    "system": "System",
+    "deletedActor": "Deleted account",
+    "openUser": "User",
+    "anyAction": "All actions",
+    "byOne": "Showing the actions of one person only.",
+    "aboutOne": "Showing the entries about one object only.",
+    "showAll": "Show all",
+    "empty": "No entries",
+    "actions": {
+      "access_granted": "Access granted",
+      "access_revoked": "Access revoked",
+      "role_granted": "Role given",
+      "role_revoked": "Role taken",
+      "device_limit_reset": "Device limit reset",
+      "account_deleted": "Account deleted",
+      "session_token_reused": "Suspicious session closed",
+      "product_created": "Product created",
+      "product_updated": "Product changed",
+      "lesson_published": "Lesson published",
+      "lesson_archived": "Lesson archived",
+      "question_published": "Question published",
+      "question_archived": "Question archived",
+      "question_restored": "Question restored",
+      "assessment_published": "Test published",
+      "assessment_archived": "Test archived"
+    },
+    "entities": {
+      "product": "Product",
+      "lesson": "Lesson",
+      "question": "Question",
+      "assessment": "Test"
+    }
+  }
+}
