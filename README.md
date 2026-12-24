@@ -30,6 +30,8 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | `pnpm format` | Kodni formatlaydi va tuzatsa bo'ladigan lint xatolarini tuzatadi |
 | `pnpm openapi` | `apps/api/openapi.json` faylini koddan qayta yaratadi |
 | `pnpm --filter @exam-prep/api db:generate` | Jadval o'zgarishidan migratsiya yaratadi |
+| `pnpm --filter @exam-prep/api db:migrate` | Migratsiyalarni `DATABASE_URL` muhit o'zgaruvchisidagi bazaga qo'llaydi |
+| `pnpm --filter @exam-prep/api db:seed` | Boshlang'ich kurs va modullarni yozadi, qayta ishga tushirsa bo'ladi |
 
 ## Yangi kod qayerga yoziladi
 

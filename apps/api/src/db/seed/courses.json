@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "tkt",
+    "title": "TKT",
+    "modules": [
+      {
+        "slug": "module-1",
+        "title": "Module 1: Language and background to language learning and teaching"
+      },
+      {
+        "slug": "module-2",
+        "title": "Module 2: Lesson planning and use of resources for language teaching"
+      },
+      {
+        "slug": "module-3",
+        "title": "Module 3: Managing the teaching and learning process"
+      }
+    ]
+  }
+]

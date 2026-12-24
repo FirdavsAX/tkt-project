@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798125308590,
+      "tag": "20261224151508_mvp_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798125309091,
+      "tag": "20261224151509_immutable_rows",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 export * from './assessment'
 export * from './catalog'
+export { contentStatus } from './columns'
 export * from './commerce'
 export * from './identity'
 export * from './learning'
