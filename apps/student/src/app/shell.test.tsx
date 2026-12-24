@@ -2,6 +2,7 @@
 import { createTestApp } from '@exam-prep/app-core/testing'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { finishOnboarding } from '../features/onboarding/finished'
 import { routes } from '../routes'
 import { Shell } from './Shell'
 import { sections } from './sections'
@@ -10,6 +11,7 @@ const localeFiles = import.meta.glob('../locales/*/*.json', { eager: true, impor
 
 beforeEach(() => {
   localStorage.clear()
+  finishOnboarding('test')
   vi.stubGlobal('scrollTo', () => {})
 })
 afterEach(cleanup)

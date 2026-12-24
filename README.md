@@ -57,7 +57,7 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 ## Ekran yozish
 
 - Ekran faqat o'z mazmunini chizadi va `<h1>` bilan boshlanadi. `<main>`, menyu va sahifa nomini qobiq beradi.
-- Route'ning `handle` qiymati qobiqni boshqaradi: `{ public: true }` kirishsiz ochiladi, `{ bare: true }` menyusiz ochiladi (masalan, mock paytida).
-- Kirish ekrani `/login` manzilida `public` route bo'ladi. `features/auth/session.ts` esa `sessionSource`ni eksport qiladi.
-- Kirish tayyor bo'lguncha `pnpm dev` soxta foydalanuvchi bilan ochiladi. Manzilga `?roles=methodist` qo'shilsa roli almashadi, `?roles=` bo'lsa akkauntdan chiqadi. Kirish tayyor bo'lgach, bu rejim `VITE_FAKE_USER=true` bilan yoqiladi. U production buildga kirmaydi.
+- Route'ning `handle` qiymati qobiqni boshqaradi: `{ public: true }` kirishsiz ochiladi, `{ bare: true }` menyusiz ochiladi (masalan, mock paytida), `{ first: (user) => boolean }` rost bo'lsa boshqa hamma ekrandan oldin ochiladi (onboarding).
+- Kirish ekrani `/login` manzilida. `features/auth/session.ts` dagi `sessionSource` sessiyani boshqaradi: `signOut`, `resume` va `isPaused` ham unda.
+- `VITE_FAKE_USER=true pnpm dev` ilovani serversiz, soxta foydalanuvchi bilan ochadi. Manzilga `?roles=methodist` qo'shilsa roli almashadi, `?roles=` bo'lsa akkauntdan chiqadi. Bu rejim production buildga kirmaydi.
 - Testda butun ilova `@exam-prep/app-core/testing` ichidagi `createTestApp` bilan ochiladi.
