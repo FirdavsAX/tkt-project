@@ -20,6 +20,7 @@ Sotuv hozircha qo'lda va ikkala joyda ishlaydi: web ilovada va Telegram Mini App
 - Access muddatsiz.
 - Yozuvda o'quvchi, mahsulot, sabab, manba (qo'lda to'lov, promokod, keyinchalik gateway), admin va vaqt saqlanadi.
 - Admin so'rovsiz ham, sababini yozib, access bera oladi va bekor qiladi.
+- **Taklif:** mahsulotning hamma moduli o'quvchida allaqachon ochiq bo'lsa, admin uni ikkinchi marta bera olmaydi. Shunda bitta bekor qilish modulni haqiqatan yopadi. Sotuvda yo'q mahsulotni admin baribir bera oladi.
 - Bekor qilish pullik kontentni yopadi, progress va tarixni saqlaydi. **Taklif:** o'quvchi eski ballari va mavzular tahlilini ko'radi, savollar va izohlar yopiladi.
 - Yangi narx yoki siyosat berilgan accessni olib qo'ymaydi (Grandfathered Access). **Taklif:** shuning uchun access berilgan paytdagi modullar ro'yxati yozuvning o'zida saqlanadi. Mahsulot tarkibi keyin o'zgarsa ham eski xaridor hech narsa yo'qotmaydi.
 
