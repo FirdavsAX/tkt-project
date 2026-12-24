@@ -12,6 +12,8 @@
 - Telegram ichida server Telegram bergan ma'lumotning imzosi va eskirmaganini tekshiradi.
 - Webda [Log In With Telegram](https://core.telegram.org/bots/telegram-login) (OpenID Connect) ishlatiladi. Web manzillar oldindan BotFather'da ro'yxatdan o'tkaziladi.
 - Ikkala yo'l Telegram user ID orqali bitta akkauntga olib boradi. Bu ID o'zimizning user ID'ga bog'langan bitta yozuv, shuning uchun keyin boshqa kirish usullarini qo'shsa bo'ladi.
+- Web kirishda Telegram'dan bot yozishi uchun ruxsat (`telegram:bot_access`) ham so'raladi. Usiz bot faqat webdan kirgan o'quvchiga yoza olmaydi.
+- Studio'ga kirgan o'quvchi darhol akkauntdan chiqariladi va unga o'quvchi ilovasi aytiladi.
 - Birinchi adminning Telegram ID'si server sozlamasida turadi. Qolgan rollarni admin beradi.
 
 ## Sessiyalar

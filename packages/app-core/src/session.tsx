@@ -1,5 +1,5 @@
 import type { Language } from '@exam-prep/ui/i18n'
-import { type QueryClient, useQuery } from '@tanstack/react-query'
+import { type QueryClient, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createContext, useContext } from 'react'
 import type { ApiRequest } from './api'
 import type { ThemeStore } from './theme'
@@ -48,7 +48,19 @@ export function useSession() {
     queryKey: sessionKey,
     queryFn: () => source.load(),
     staleTime: Number.POSITIVE_INFINITY,
+    // Someone who comes back to the page learns at once that another device took over.
+    refetchOnWindowFocus: 'always',
   })
+}
+
+/** Call after signing in. Forgets what an earlier user left behind and loads the new one. */
+export function useStartSession() {
+  const queryClient = useQueryClient()
+  const { refetch } = useSession()
+  return () => {
+    endSession(queryClient)
+    return refetch()
+  }
 }
 
 /** The signed-in user. Every screen has one, except routes marked `public`. */

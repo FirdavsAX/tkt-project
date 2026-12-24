@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { matchPath, Navigate, Outlet, type RouteObject, useLocation } from 'react-router'
-import { type Role, useSession } from './session'
+import { type Role, type User, useSession } from './session'
 import { ComingSoon, NotFound, RouteCrash, SignedOut } from './states'
 
 /** What a top-level route of a feature can say about itself in `handle`. */
@@ -13,6 +13,8 @@ export type RouteHandle = {
   public?: boolean
   /** Hides the menu, for example during a mock exam. */
   bare?: boolean
+  /** Opens before any other screen while this is true, for example onboarding. */
+  first?: (user: User) => boolean
 }
 
 /** A menu entry. A feature that registers a route at `path` takes the place of the fallback. */
@@ -40,12 +42,16 @@ export function buildRoutes(
   const handleOf = (route: RouteObject): RouteHandle => route.handle ?? {}
   const publicRoutes = features.filter((route) => handleOf(route).public)
   const signedIn = features.filter((route) => !handleOf(route).public)
+  const firstRoutes = signedIn.flatMap(({ path, handle }) => {
+    const { first }: RouteHandle = handle ?? {}
+    return path && first ? { path, first } : []
+  })
   const canSignIn = publicRoutes.some((route) => route.path === signInPath)
 
   return [
     { errorElement: <RouteCrash />, children: publicRoutes },
     {
-      element: <RequireSession canSignIn={canSignIn} />,
+      element: <RequireSession canSignIn={canSignIn} firstRoutes={firstRoutes} />,
       errorElement: <RouteCrash />,
       children: [
         ...signedIn.filter((route) => handleOf(route).bare),
@@ -72,7 +78,15 @@ export function buildRoutes(
   ]
 }
 
-function RequireSession({ canSignIn }: { canSignIn: boolean }) {
+type FirstRoute = { path: string; first: (user: User) => boolean }
+
+function RequireSession({
+  canSignIn,
+  firstRoutes,
+}: {
+  canSignIn: boolean
+  firstRoutes: readonly FirstRoute[]
+}) {
   const { i18n } = useTranslation()
   const location = useLocation()
   const { data: user, isPending, isError, isFetching, refetch } = useSession()
@@ -82,7 +96,11 @@ function RequireSession({ canSignIn }: { canSignIn: boolean }) {
     if (language && languages.includes(language)) void i18n.changeLanguage(language)
   }, [i18n, language])
 
-  if (user) return <Outlet />
+  if (user) {
+    const next = firstRoutes.find(({ first }) => first(user))
+    if (!next || next.path === location.pathname) return <Outlet />
+    return <Navigate to={next.path} replace state={{ from: location }} />
+  }
   if (isPending) return <LoadingState />
   if (isError) return <ErrorState onRetry={() => void refetch()} retrying={isFetching} />
   if (canSignIn) return <Navigate to={signInPath} replace state={{ from: location }} />

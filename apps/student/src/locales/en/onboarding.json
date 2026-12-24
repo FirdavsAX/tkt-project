@@ -1,0 +1,17 @@
+{
+  "welcomeTitle": "Welcome, {{name}}",
+  "welcomeTitleNoName": "Welcome",
+  "videos": "All video lessons are free.",
+  "order": "Modules come in a recommended order, but you can start with any of them.",
+  "mistakes": "A failed test never locks the next lesson. You see your mistakes and review them.",
+  "dataTitle": "Your data",
+  "data": "We keep your Telegram ID, your name and your study results on a server in Germany. If you delete your account, your name and Telegram ID are erased and the results stay without a name.",
+  "agree": "I agree to my data being kept this way",
+  "agreeMissing": "Give your consent to continue.",
+  "continue": "Continue",
+  "botTitle": "May the bot write to you?",
+  "botDescription": "The Telegram bot sends only important messages, for example when a module opens for you. You can change this later.",
+  "allow": "Allow",
+  "notNow": "Not now",
+  "botFailed": "The permission was not saved. Try again or skip it for now."
+}

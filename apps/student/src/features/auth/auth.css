@@ -1,0 +1,79 @@
+.auth,
+.auth-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auth {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.app-main .auth h1,
+.auth p {
+  margin: 0;
+}
+
+.auth-brand {
+  font-weight: 650;
+}
+
+.auth-text,
+.auth-device-date {
+  color: var(--color-text-muted);
+}
+
+.auth-devices {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.auth-devices legend {
+  margin-block-end: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.auth-device {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-size);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+label.auth-device {
+  border-color: var(--color-control);
+  cursor: pointer;
+}
+
+.auth-device:has(:checked) {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.auth-device input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.auth-device-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.auth-device-date {
+  font-size: var(--text-small);
+}
