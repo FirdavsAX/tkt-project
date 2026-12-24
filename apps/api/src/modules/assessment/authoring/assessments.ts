@@ -170,12 +170,14 @@ async function withWholeSets(tx: Database, moduleId: string, questionIds: string
   }
   const setOf = new Map(named.map(({ id, setId }) => [id, setId]))
   const setIds = [...new Set(named.flatMap(({ setId }) => setId ?? []))]
-  const members = await tx
-    .select({ id: questions.id, setId: questions.setId })
+  // Locked by ID, as the question bank does, so the two never wait for each other in a circle.
+  const locked = await tx
+    .select({ id: questions.id, setId: questions.setId, setPosition: questions.setPosition })
     .from(questions)
     .where(inArray(questions.setId, setIds))
-    .orderBy(asc(questions.setPosition), asc(questions.id))
+    .orderBy(asc(questions.id))
     .for('share')
+  const members = locked.toSorted((a, b) => a.setPosition - b.setPosition)
   const ordered = questionIds.flatMap((id) => {
     const setId = setOf.get(id)
     return setId ? members.filter((member) => member.setId === setId).map(({ id }) => id) : [id]
