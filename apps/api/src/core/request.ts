@@ -1,5 +1,6 @@
 import type { Context, MiddlewareHandler } from 'hono'
 import type { AppEnv } from '../module'
+import { logError } from './error-handler'
 import type { CoreServices, CurrentUser, Message } from './services'
 
 export interface CoreVariables {
@@ -33,7 +34,7 @@ export function coreMiddleware(services: CoreServices): MiddlewareHandler<AppEnv
       if (!failed) {
         const results = await Promise.allSettled(tasks.map(async (task) => task()))
         for (const result of results) {
-          if (result.status === 'rejected') console.error('Background work failed:', result.reason)
+          if (result.status === 'rejected') logError('Background work failed:', result.reason)
         }
       }
       await connection.close()

@@ -90,7 +90,7 @@ routes.openapi(
   apiRoute({ auth: 'public' }, { method: 'get', path: '/crash', responses: done }),
   async (c) => {
     afterResponse(c, work)
-    await c.var.db.select().from(schema.users).where(eq(schema.users.id, 'secret-value'))
+    await c.var.db.insert(schema.users).values({ id: student.id })
     return c.body(null, 204)
   },
 )
@@ -192,9 +192,9 @@ test('limits count per address, per user and per strict endpoint', async () => {
   await request('/v1/sample/public', { headers: { 'cf-connecting-ip': '192.0.2.1' } })
   const refused = await request('/v1/sample/strict', { user: student })
   expect(keys).toEqual([
-    'public get /public:192.0.2.1',
+    'public GET /v1/sample/public:192.0.2.1',
     `user ${student.id}`,
-    `strict get /strict:${student.id}`,
+    `strict GET /v1/sample/strict:${student.id}`,
   ])
   expect(refused.status).toBe(429)
   expect(refused.headers.get('retry-after')).toBe('60')
@@ -234,8 +234,8 @@ test('an unexpected failure hides its details and does not log query values', as
     error: { code: 'internal_error', message: 'Internal error' },
   })
   expect(log).toHaveBeenCalledOnce()
-  expect(log.mock.calls[0]?.[0]).toBe('Query failed:')
-  expect(log.mock.calls[0]?.[1]).not.toContain('secret-value')
+  expect(log).toHaveBeenCalledWith('Request failed:', expect.objectContaining({ code: '23505' }))
+  expect(JSON.stringify(log.mock.calls)).not.toContain(student.id)
   expect(work).not.toHaveBeenCalled()
 })
 

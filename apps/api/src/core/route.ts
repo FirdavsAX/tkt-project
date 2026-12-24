@@ -1,6 +1,7 @@
 import { errorResponseSchema } from '@exam-prep/contracts/common'
 import { createRoute, type RouteConfig } from '@hono/zod-openapi'
 import type { MiddlewareHandler } from 'hono'
+import { routePath } from 'hono/route'
 import type { AppEnv } from '../module'
 import { forbidden, rateLimited, unauthenticated } from './errors'
 import type { RateLimitKind, Role } from './services'
@@ -23,9 +24,11 @@ type RouteDefinition<P extends string> = Omit<
 
 export const sessionSecurity = 'session'
 
-function guard(rules: RouteRules, operation: string): MiddlewareHandler<AppEnv> {
+function guard(rules: RouteRules): MiddlewareHandler<AppEnv> {
   return async (c, next) => {
     const { services } = c.var
+    // The full pattern, so modules with the same path do not share a count.
+    const operation = `${c.req.method} ${routePath(c)}`
     const limit = async (kind: RateLimitKind, key: string) => {
       if (!(await services.checkRateLimit(c.env, kind, key))) throw rateLimited()
     }
@@ -57,7 +60,7 @@ export function apiRoute<P extends string, R extends RouteDefinition<P>>(
 ) {
   const route = {
     ...definition,
-    middleware: guard(rules, `${definition.method} ${definition.path}`),
+    middleware: guard(rules),
     security: rules.auth === 'public' ? [] : [{ [sessionSecurity]: [] }],
     responses: {
       ...definition.responses,

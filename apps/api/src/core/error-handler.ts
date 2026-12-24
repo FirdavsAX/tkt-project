@@ -8,12 +8,13 @@ const body = (code: CommonErrorCode | (string & {}), message: string): ErrorResp
   error: { code, message },
 })
 
-/** Query parameters can hold personal data and secrets, so only the query and its cause are logged. */
-function logError(error: Error) {
+/** Leaves out query parameters and the database's `detail`: both repeat personal data and secrets. */
+export function logError(message: string, error: unknown) {
   if (error instanceof DrizzleQueryError) {
-    console.error('Query failed:', error.query, error.cause)
+    const { code, constraint } = (error.cause ?? {}) as { code?: string; constraint?: string }
+    console.error(message, { query: error.query, code, constraint, reason: error.cause?.message })
   } else {
-    console.error(error)
+    console.error(message, error)
   }
 }
 
@@ -28,7 +29,7 @@ export function handleError(error: Error, c: Context) {
     const code = error.status === 400 ? 'invalid_request' : 'request_failed'
     return c.json(body(code, error.message), error.status)
   }
-  logError(error)
+  logError('Request failed:', error)
   return c.json(body('internal_error', 'Internal error'), 500)
 }
 
