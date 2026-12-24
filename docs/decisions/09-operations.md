@@ -4,7 +4,7 @@
 
 ## Bildirishnomalar
 
-Telegram bot muhim xabarlarni yuboradi, masalan access ochilgani haqida. Bot yozishi uchun o'quvchi ruxsat bergan bo'lishi kerak, ruxsat kirish paytida so'raladi. O'quv eslatmalari ixtiyoriy va o'chiriladi. **Taklif:** eslatma boshida o'chiq, kuniga bittadan oshmaydi, [majburiy bandlardan keyin](README.md) qilinadi.
+Telegram bot muhim xabarlarni yuboradi, masalan access ochilgani haqida. Bot yozishi uchun o'quvchi ruxsat bergan bo'lishi kerak, ruxsat birinchi kirishdan keyingi onboarding'da so'raladi. O'quv eslatmalari ixtiyoriy va o'chiriladi. **Taklif:** eslatma boshida o'chiq, kuniga bittadan oshmaydi, [majburiy bandlardan keyin](README.md) qilinadi.
 
 ## Report an Issue
 
@@ -28,4 +28,4 @@ Kim, nima, qachon va nega: access berish va bekor qilish, so'rov qarorlari, prom
 
 ## Shaxsiy ma'lumotlar
 
-Faqat Telegram ID, ism va o'qish yozuvlari yig'iladi. Baza Germaniyada turadi. [Matbuot xabariga ko'ra](https://kun.uz/en/news/2026/08/04/uzbekistan-approves-49-countries-for-simplified-personal-data-transfers) Germaniya va AQSH soddalashtirilgan tartibdagi davlatlar ro'yxatida, lekin bu qonun matnidan tekshirilmagan. **Taklif:** akkaunt o'chirilganda ism va Telegram ID o'chiriladi, natijalar ismsiz qoladi. Rozilik matni, saqlash muddati va chet elda saqlashni pilotdan oldin yurist tasdiqlashi kerak.
+Faqat Telegram ID, ism va o'qish yozuvlari yig'iladi. Baza Germaniyada turadi. [Matbuot xabariga ko'ra](https://kun.uz/en/news/2026/08/04/uzbekistan-approves-49-countries-for-simplified-personal-data-transfers) Germaniya va AQSH soddalashtirilgan tartibdagi davlatlar ro'yxatida, lekin bu qonun matnidan tekshirilmagan. **Taklif:** akkaunt o'chirilganda ism va Telegram ID o'chiriladi, natijalar ismsiz qoladi. Onboarding rozilikni qoralama matn bilan so'raydi va hozircha faqat shu qurilmada saqlaydi. Rozilik matni, saqlash muddati va chet elda saqlashni pilotdan oldin yurist tasdiqlashi kerak.
