@@ -1,8 +1,11 @@
 import { healthResponseSchema } from '@exam-prep/contracts/common'
 import { createRoute } from '@hono/zod-openapi'
-import { HTTPException } from 'hono/http-exception'
-import { createRouter } from './module'
-import { modules } from './modules'
+import { handleError, handleNotFound } from './core/error-handler'
+import { coreMiddleware } from './core/request'
+import { sessionSecurity } from './core/route'
+import { type CoreServices, defaultServices } from './core/services'
+import { type ApiModule, createRouter } from './module'
+import { modules as allModules } from './modules'
 
 const healthRoute = createRoute({
   method: 'get',
@@ -15,19 +18,29 @@ const healthRoute = createRoute({
   },
 })
 
-export const app = createRouter()
+interface AppOptions {
+  modules?: ApiModule[]
+  /** Wins over the modules' own services. Used by tests. */
+  services?: Partial<CoreServices>
+}
 
-// Must not touch the database: a health check would keep it from pausing.
-app.openapi(healthRoute, (c) => c.json({ status: 'ok' as const }, 200))
+export function createApp({ modules = allModules, services = {} }: AppOptions = {}) {
+  const app = createRouter()
+  app.openAPIRegistry.registerComponent('securitySchemes', sessionSecurity, {
+    type: 'http',
+    scheme: 'bearer',
+  })
 
-for (const module of modules) app.route(`/v1/${module.name}`, module.routes)
+  // Must not touch the database: a health check would keep it from pausing.
+  app.openapi(healthRoute, (c) => c.json({ status: 'ok' as const }, 200))
 
-app.notFound((c) => c.json({ error: { code: 'not_found', message: 'Not found' } }, 404))
+  const moduleServices = modules.map((module) => module.services)
+  app.use('/v1/*', coreMiddleware(Object.assign({}, defaultServices, ...moduleServices, services)))
+  for (const module of modules) app.route(`/v1/${module.name}`, module.routes)
 
-app.onError((error, c) => {
-  if (error instanceof HTTPException) {
-    return c.json({ error: { code: 'request_failed', message: error.message } }, error.status)
-  }
-  console.error(error)
-  return c.json({ error: { code: 'internal_error', message: 'Internal error' } }, 500)
-})
+  app.notFound(handleNotFound)
+  app.onError(handleError)
+  return app
+}
+
+export const app = createApp()

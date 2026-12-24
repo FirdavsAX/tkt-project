@@ -1,7 +1,8 @@
 import { expect, test, vi } from 'vitest'
+import type { Env } from './env'
 import { runDueJobs } from './scheduler'
 
-const env = { DATABASE_URL: '' }
+const env = { DATABASE_URL: '' } as Env
 const now = new Date('2026-01-01T03:00:00Z')
 
 test('runs only the jobs that are due', async () => {
