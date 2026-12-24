@@ -29,6 +29,7 @@ apps/api        Worker: API va jadval bo'yicha ishlar
 apps/student    O'quvchi ilovasi: web va Telegram Mini App, bitta kod
 apps/studio     Methodist Workspace va admin
 packages/contracts   Umumiy Zod sxemalar va tiplar
+packages/app-core    Ikkala ilovaga umumiy sessiya, API clienti, til va tema
 packages/ui          Dizayn tokenlari va komponentlar
 ```
 

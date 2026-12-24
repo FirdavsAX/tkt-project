@@ -1,0 +1,18 @@
+{
+  "menu": "Main menu",
+  "groups": {
+    "content": "Content",
+    "admin": "Administration"
+  },
+  "sections": {
+    "home": "Home",
+    "questions": "Questions",
+    "lessons": "Lessons",
+    "decks": "Flashcards",
+    "assessments": "Tests and mocks",
+    "issues": "Reported issues",
+    "analytics": "Analytics",
+    "sales": "Sales",
+    "admin": "Users"
+  }
+}
