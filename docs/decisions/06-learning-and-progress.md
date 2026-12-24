@@ -29,6 +29,10 @@ Testi yo'q dars tugallanadi, lekin mastery holati bo'lmaydi. Course Completion v
 - Karta Question Bank'dagi savolga ham bog'lanishi mumkin.
 - Takrorlash soddalashtirilgan SM-2 bo'yicha. Qiyin karta tezroq qaytadi, har bir o'quvchining jadvali saqlanadi.
 - **Taklif:** to'rtta tugma (Again, Hard, Good, Easy), birinchi oraliqlar 1 va 6 kun.
+- **Taklif:** keyingi oraliq oldingisining osonlik koeffitsiyentiga ko'paytmasi, ko'pi bilan 365 kun. Koeffitsiyent 2.5 dan boshlanadi va 1.3 dan tushmaydi. Hard uni kamaytiradi, Easy oshiradi.
+- **Taklif:** Again kartani boshidan boshlaydi va u shu zahoti navbat oxiriga qaytadi. Vaqti kelmagan karta takrorlansa, jadvali faqat Again bosilganda o'zgaradi.
+- To'plamda versiya yo'q, tahrir o'quvchiga darhol ko'rinadi. Kartani o'chirish uni to'plamdan oladi, o'quvchining jadvali saqlanadi.
+- Savol kartasi to'g'ri javobni ko'rsatadi. Shuning uchun o'quvchining ochiq attemptida shu savol bo'lsa, karta attempt tugaguncha berilmaydi.
 
 ## Gamification
 
