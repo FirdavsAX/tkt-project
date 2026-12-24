@@ -25,6 +25,7 @@ Mahsulot sokin, premium va professional ish quroli kabi, yaxshi o'quv ilovasidek
 - Barcha rang, shrift, radius va masofalar `packages/ui` ichida token bo'ladi.
 - Mahsulot nomi, ikona va yordam kontakti bitta konfiguratsiya faylidan olinadi.
 - MVP neytral ranglar va oddiy matnli nom bilan chiqadi. Brend qo'shilganda faqat tokenlar va shu fayl o'zgaradi.
+- Vaqtinchalik shrift: Onest. U ilova bilan birga yuklanadi va uch tilning hamma harfini o'z ichiga oladi.
 - Telegram ichida ilova Telegram'ning light yoki dark sozlamasiga moslashadi, o'z ranglarini saqlaydi.
 
 ## Tillar

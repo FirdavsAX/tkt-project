@@ -15,7 +15,7 @@
     "build": "pnpm check:locales && pnpm -r build",
     "openapi": "pnpm --filter @exam-prep/api openapi",
     "check:openapi": "pnpm --filter @exam-prep/api check:openapi",
-    "check:locales": "node scripts/check-locales.mjs apps/student apps/studio",
+    "check:locales": "node scripts/check-locales.mjs apps/student apps/studio packages/ui packages/ui/showcase",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:openapi && pnpm build"
   },
   "devDependencies": {

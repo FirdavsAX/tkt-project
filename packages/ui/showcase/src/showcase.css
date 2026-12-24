@@ -1,0 +1,53 @@
+.showcase {
+  display: grid;
+  gap: var(--space-12);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+}
+
+.showcase-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.showcase h1 {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.2;
+}
+
+.showcase-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.showcase-section > h2 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.3;
+}
+
+.showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-4) var(--space-6);
+}
+
+.showcase-specimen {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1.4;
+}

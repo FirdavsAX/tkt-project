@@ -4,17 +4,29 @@
   "type": "module",
   "exports": {
     "./styles.css": "./src/styles.css",
+    "./components": "./src/components/index.ts",
     "./*": "./src/*.ts"
   },
   "scripts": {
+    "dev": "vite showcase",
+    "build": "vite build showcase",
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
     "i18next": "^27.2.16",
     "react": "^19.3.1",
-    "react-i18next": "^18.0.4"
+    "react-i18next": "^18.0.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@types/react": "^19.3.4"
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6"
   }
 }

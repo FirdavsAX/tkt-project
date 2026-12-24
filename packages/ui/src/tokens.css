@@ -1,20 +1,68 @@
 /* Neutral placeholder tokens. When the brand is chosen, only this file and brand.ts change. */
+@import "@fontsource-variable/onest";
+
 :root {
   color-scheme: light dark;
 
-  --color-background: light-dark(#ffffff, #141414);
-  --color-text: light-dark(#1a1a1a, #ededed);
+  --color-background: light-dark(#fafbfb, #15181a);
+  --color-surface: light-dark(#ffffff, #1d2123);
+  --color-surface-muted: light-dark(#eff2f2, #282d30);
+  --color-text: light-dark(#1d2326, #e9edee);
+  --color-text-muted: light-dark(#566065, #a8b2b6);
+  /* Decorative lines. Anything a person must see to use a control takes --color-control. */
+  --color-border: light-dark(#dce2e3, #363d41);
+  --color-control: light-dark(#758187, #818d92);
 
-  --font-body: system-ui, sans-serif;
+  --color-primary: light-dark(#262d31, #e9edee);
+  --color-primary-hover: light-dark(#414c52, #c6cfd2);
+  --color-on-primary: light-dark(#ffffff, #1a1e20);
+  --color-accent: light-dark(#17616b, #7cc4cf);
+
+  --color-success: light-dark(#1d6b3c, #7fcf9b);
+  --color-success-soft: light-dark(#e5f3ea, #1c3526);
+  --color-warning: light-dark(#7a5000, #e6b95c);
+  --color-warning-soft: light-dark(#fbf0d9, #3a2e14);
+  --color-danger: light-dark(#ae251d, #ff9c92);
+  --color-danger-hover: light-dark(#8c1b15, #ffbdb6);
+  --color-danger-soft: light-dark(#fbe9e7, #43211f);
+  --color-on-danger: light-dark(#ffffff, #2a0f0d);
+  --color-backdrop: rgb(10 14 16 / 55%);
+
+  /* Has every Uzbek letter in both scripts, including ʻ, ў, қ, ғ and ҳ. */
+  --font-body: "Onest Variable", system-ui, sans-serif;
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-large: 1.1875rem;
+  --text-title: 1.5rem;
+  --text-display: 2rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
+  --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-12: 3rem;
 
+  --radius-small: 0.25rem;
   --radius: 0.5rem;
+  --radius-large: 0.875rem;
+
+  /* Comfortable touch size for buttons, fields and answers. */
+  --control-size: 2.75rem;
+  --reading-width: 42rem;
 
   --motion-duration: 200ms;
+}
+
+/* The system setting applies until the app sets `data-theme` on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

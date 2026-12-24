@@ -1,0 +1,15 @@
+{
+  "close": "Close",
+  "loading": "Loading…",
+  "errorTitle": "Something went wrong",
+  "errorDescription": "Check your connection and try again.",
+  "retry": "Try again",
+  "yourAnswer": "Your answer",
+  "yourAnswerCorrect": "Your answer, correct",
+  "correctAnswer": "Correct answer",
+  "notAnswered": "Not answered",
+  "explanation": "Explanation",
+  "options": "Options",
+  "opensNewTab": "opens in a new tab",
+  "table": "Table"
+}
