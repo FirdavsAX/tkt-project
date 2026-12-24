@@ -6,6 +6,8 @@
   "observability": { "enabled": true },
   // One shared trigger: the free plan allows five per account. Hourly, so the database can still pause.
   "triggers": { "crons": ["0 * * * *"] },
+  // Private: no public address. The API checks access and then signs a link.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "exam-prep-files" }],
   // Approximate and counted per location. Limits that must be exact are checked in the database.
   "ratelimits": [
     // Per address and public endpoint. High, because a class or a mobile network shares one address.
