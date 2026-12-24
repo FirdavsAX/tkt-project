@@ -34,15 +34,17 @@ export const accessPolicy: AccessPolicy = {
 
 async function selectGrants(db: Database, where: SQL): Promise<AccessGrant[]> {
   const rows = await db
-    .select({ grant: accessGrants, moduleIds: moduleIdList })
+    .select({ grant: accessGrants, productName: products.name, moduleIds: moduleIdList })
     .from(accessGrants)
+    .innerJoin(products, eq(products.id, accessGrants.productId))
     .leftJoin(grantModules, eq(grantModules.grantId, accessGrants.id))
     .leftJoin(modules, eq(modules.id, grantModules.moduleId))
     .where(where)
-    .groupBy(accessGrants.id)
+    .groupBy(accessGrants.id, products.id)
     .orderBy(desc(accessGrants.grantedAt), accessGrants.id)
-  return rows.map(({ grant: { purchaseRequestId: _, ...grant }, moduleIds }) => ({
+  return rows.map(({ grant: { purchaseRequestId: _, ...grant }, productName, moduleIds }) => ({
     ...grant,
+    productName,
     moduleIds,
     grantedAt: grant.grantedAt.toISOString(),
     revokedAt: grant.revokedAt?.toISOString() ?? null,
@@ -170,9 +172,10 @@ export async function revokeAccess(
 }
 
 /** Tells the student and the dashboard, after the response. */
-export function announceAccess(c: Context<AppEnv>, { userId, productId }: AccessGrant) {
+export function announceAccess(c: Context<AppEnv>, grant: AccessGrant) {
   const { db } = c.var
-  notify(c, { userId, template: 'access_opened' })
+  const { userId, productId, productName } = grant
+  notify(c, { userId, template: 'access_opened', params: { product: productName } })
   afterResponse(c, () =>
     recordEvent(db, { name: 'access_opened', userId, properties: { productId } }),
   )

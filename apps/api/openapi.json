@@ -532,6 +532,9 @@
                             "type": "string",
                             "format": "uuid"
                           },
+                          "productName": {
+                            "type": "string"
+                          },
                           "moduleIds": {
                             "type": "array",
                             "items": {
@@ -596,6 +599,7 @@
                           "id",
                           "userId",
                           "productId",
+                          "productName",
                           "moduleIds",
                           "source",
                           "reason",
@@ -716,6 +720,9 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "productName": {
+                      "type": "string"
+                    },
                     "moduleIds": {
                       "type": "array",
                       "items": {
@@ -780,6 +787,7 @@
                     "id",
                     "userId",
                     "productId",
+                    "productName",
                     "moduleIds",
                     "source",
                     "reason",
@@ -885,6 +893,9 @@
                       "type": "string",
                       "format": "uuid"
                     },
+                    "productName": {
+                      "type": "string"
+                    },
                     "moduleIds": {
                       "type": "array",
                       "items": {
@@ -949,6 +960,7 @@
                     "id",
                     "userId",
                     "productId",
+                    "productName",
                     "moduleIds",
                     "source",
                     "reason",

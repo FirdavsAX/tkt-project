@@ -135,6 +135,7 @@ test('an admin opens access with a reason', async () => {
   expect(send).toHaveBeenCalledExactlyOnceWith(expect.anything(), {
     userId: student.id,
     template: 'access_opened',
+    params: { product: 'Product' },
   })
   const isEvent = and(
     eq(schema.analyticsEvents.userId, student.id),
