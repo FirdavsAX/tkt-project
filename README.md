@@ -39,6 +39,12 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | Nima | Qayerga |
 | --- | --- |
 | API route va jadval bo'yicha ish | `apps/api/src/modules/<modul>/routes.ts` va `jobs.ts`. Manzil `/v1/<modul>` bilan boshlanadi |
+| Endpoint | `core/route` dagi `apiRoute` bilan. Kim chaqira olishi birinchi argumentda yoziladi, usiz test yiqiladi |
+| Egalik va access tekshiruvi | `core/guards`: `currentUser`, `requireOwner`, `requireModuleAccess` |
+| Takrorlansa zarar qiladigan amal | `core/idempotency` dagi `runOnce`, contractda `idempotencyHeadersSchema` |
+| Audit va analitika | `operations/audit` dagi `writeAudit`, `operations/events` dagi `recordEvent` |
+| Kirish, access yoki xabar yuborishning haqiqiy versiyasi | Modulning `index.ts` faylidagi `services`. Interfeyslar `core/services`da |
+| API testi | `core/testing` dagi `createTestApp` va `createTestUser` |
 | Jadval | `apps/api/src/db/schema/<modul>.ts` |
 | Contract | `packages/contracts/src/<modul>.ts` |
 | Ekran | `apps/<ilova>/src/features/<nom>/routes.tsx`, avtomatik topiladi |

@@ -1,0 +1,35 @@
+import type { CommonErrorCode, ErrorResponse } from '@exam-prep/contracts/common'
+import { DrizzleQueryError } from 'drizzle-orm/errors'
+import type { Context } from 'hono'
+import { HTTPException } from 'hono/http-exception'
+import { AppError } from './errors'
+
+const body = (code: CommonErrorCode | (string & {}), message: string): ErrorResponse => ({
+  error: { code, message },
+})
+
+/** Query parameters can hold personal data and secrets, so only the query and its cause are logged. */
+function logError(error: Error) {
+  if (error instanceof DrizzleQueryError) {
+    console.error('Query failed:', error.query, error.cause)
+  } else {
+    console.error(error)
+  }
+}
+
+export function handleError(error: Error, c: Context) {
+  if (error instanceof AppError) {
+    // Every configured limit uses a one-minute window.
+    if (error.status === 429) c.header('Retry-After', '60')
+    return c.json(body(error.code, error.message), error.status)
+  }
+  if (error instanceof HTTPException) {
+    // Hono throws these itself, for example when the body is not valid JSON.
+    const code = error.status === 400 ? 'invalid_request' : 'request_failed'
+    return c.json(body(code, error.message), error.status)
+  }
+  logError(error)
+  return c.json(body('internal_error', 'Internal error'), 500)
+}
+
+export const handleNotFound = (c: Context) => c.json(body('not_found', 'Not found'), 404)
