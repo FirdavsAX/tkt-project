@@ -1,0 +1,229 @@
+{
+  "list": {
+    "title": "Savollar banki",
+    "newQuestion": "Yangi savol",
+    "newSet": "Yangi matching toʻplami",
+    "bulk": "Tanlangan savollar bilan amallar",
+    "chosen": "{{count}} ta tanlandi",
+    "clearChoice": "Tanlovni bekor qilish",
+    "chooseAll": "Sahifadagi hamma savolni tanlash",
+    "choose": "Tanlash: {{prompt}}",
+    "found": "{{count}} ta savol",
+    "empty": "Hali savol yoʻq",
+    "emptyHint": "Birinchi savolni yoki matching toʻplamini yarating.",
+    "nothingFound": "Hech narsa topilmadi",
+    "nothingFoundHint": "Qidiruvni oʻzgartiring yoki filtrlarni tozalang.",
+    "pages": "Sahifalar",
+    "page": "{{page}}-sahifa, jami {{pages}} ta",
+    "previous": "Oldingi",
+    "next": "Keyingi"
+  },
+  "filters": {
+    "search": "Qidiruv",
+    "all": "Hammasi",
+    "notArchived": "Arxivdan tashqari hammasi",
+    "more": "Boshqa filtrlar",
+    "moduleFirst": "Avval modulni tanlang.",
+    "clear": "Filtrlarni tozalash"
+  },
+  "fields": {
+    "module": "Modul",
+    "topic": "Mavzu",
+    "type": "Turi",
+    "difficulty": "Qiyinlik",
+    "status": "Holati",
+    "collection": "Guruh",
+    "tag": "Teg",
+    "tags": "Teglar",
+    "source": "Manba",
+    "origin": "Kelib chiqishi",
+    "prompt": "Savol",
+    "instruction": "Koʻrsatma (ixtiyoriy)",
+    "setInstruction": "Toʻplam uchun koʻrsatma",
+    "options": "Variantlar",
+    "correctOption": "Toʻgʻri javob",
+    "explanation": "Izoh",
+    "isOriginal": "Original savol, boshqa manbadan olinmagan",
+    "sourceNeeded": "Original boʻlmagan savolda manba koʻrsatiladi.",
+    "updatedAt": "Oʻzgargan",
+    "choose": "Tanlang",
+    "noSource": "Manbasiz"
+  },
+  "type": {
+    "multiple_choice": "Multiple choice",
+    "matching": "Matching"
+  },
+  "difficulty": {
+    "easy": "Oson",
+    "medium": "Oʻrta",
+    "hard": "Qiyin"
+  },
+  "status": {
+    "draft": "Qoralama",
+    "published": "Chop etilgan",
+    "archived": "Arxivda",
+    "changed": "Chop etilmagan oʻzgarishi bor"
+  },
+  "origin": {
+    "original": "Original",
+    "borrowed": "Boshqa manbadan"
+  },
+  "actions": {
+    "publish": "Chop etish",
+    "edit": "Maʼlumotini oʻzgartirish",
+    "tag": "Teglar",
+    "move": "Koʻchirish",
+    "group": "Guruh",
+    "copy": "Nusxalash",
+    "archive": "Arxivlash",
+    "restore": "Arxivdan qaytarish"
+  },
+  "done": {
+    "publish": "{{count}} ta savol chop etildi",
+    "edit": "{{count}} ta savol oʻzgartirildi",
+    "tag": "{{count}} ta savolning teglari oʻzgartirildi",
+    "move": "{{count}} ta savol koʻchirildi",
+    "group": "{{count}} ta savolning guruhi oʻzgartirildi",
+    "copy": "{{count}} ta nusxa yaratildi",
+    "archive": "{{count}} ta savol arxivlandi",
+    "restore": "{{count}} ta savol arxivdan qaytarildi"
+  },
+  "wholeSets": "Matching toʻplamidan bitta savol tanlansa ham, amal butun toʻplamga qoʻllanadi.",
+  "cancel": "Bekor qilish",
+  "edit": {
+    "title": "{{count}} ta savolni oʻzgartirish",
+    "note": "Chop etilgan savoldagi oʻzgarish qayta chop etilguncha qoralamada turadi.",
+    "submit": "Saqlash",
+    "keep": "Oʻzgarmasin",
+    "manyModules": "Savollar turli modullarda, shuning uchun mavzusi bir xil boʻla olmaydi.",
+    "empty": "Kamida bitta oʻzgarish tanlang."
+  },
+  "tag": {
+    "title": "{{count}} ta savolning teglari",
+    "note": "Yangi teglar avtomatik yaratiladi.",
+    "submit": "Saqlash",
+    "add": "Teg qoʻshish",
+    "addHint": "Teglarni vergul bilan ajrating.",
+    "remove": "Tegni olib tashlash",
+    "empty": "Kamida bitta teg qoʻshing yoki olib tashlang.",
+    "tooMany": "Bir martada 20 tagacha teg, har biri 100 belgigacha."
+  },
+  "move": {
+    "title": "{{count}} ta savolni koʻchirish",
+    "note": "Chop etilgan savollar yangi modulda ham chop etilgan holda qoladi. Shu modulda turgan savollar oʻzgarmaydi.",
+    "submit": "Koʻchirish",
+    "needed": "Tanlang."
+  },
+  "group": {
+    "title": "{{count}} ta savolning guruhi",
+    "note": "Savol bir vaqtda bitta guruhda turadi.",
+    "submit": "Saqlash",
+    "none": "Guruhsiz",
+    "new": "Yangi guruh",
+    "name": "Guruh nomi",
+    "needed": "Guruhni tanlang.",
+    "nameNeeded": "Nomini yozing."
+  },
+  "archive": {
+    "title": "{{count}} ta savol arxivlansinmi?",
+    "note": "Arxivlangan savollar roʻyxatdan chiqadi, lekin hech narsa oʻchmaydi. Keyin qaytarish mumkin.",
+    "submit": "Arxivlash"
+  },
+  "refusal": {
+    "title": "Ayrim savollar chop etilmadi",
+    "published": "{{count}} ta savol chop etildi.",
+    "note": "Quyidagi savollarni tuzatib, qayta chop eting. Matching toʻplami hamma savoli tayyor boʻlguncha kutadi.",
+    "other": "Toʻplamdagi boshqa savol",
+    "close": "Tushunarli"
+  },
+  "problems": {
+    "archived": "Arxivda.",
+    "prompt_missing": "Savol matni yoʻq.",
+    "instruction_missing": "Koʻrsatma yoʻq.",
+    "options_incomplete": "Kamida ikkita variant boʻlsin va hammasi toʻldirilsin.",
+    "option_keys_repeated": "Ikki variantning harfi bir xil.",
+    "correct_option_missing": "Toʻgʻri javob tanlanmagan.",
+    "explanation_missing": "Izoh yoʻq.",
+    "topic_missing": "Mavzu tanlanmagan.",
+    "topic_not_in_module": "Mavzu boshqa modulga tegishli.",
+    "difficulty_missing": "Qiyinlik tanlanmagan.",
+    "source_missing": "Manba koʻrsatilmagan."
+  },
+  "source": {
+    "add": "Yangi manba qoʻshish",
+    "title": "Nomi",
+    "author": "Muallif",
+    "url": "Havola",
+    "save": "Qoʻshish",
+    "nameless": "Nomini yoki muallifini yozing.",
+    "badUrl": "https:// bilan boshlanadigan toʻliq havolani yozing"
+  },
+  "preview": {
+    "title": "Koʻrinishi",
+    "showAnswers": "Toʻgʻri javob va izohni koʻrsatish"
+  },
+  "history": {
+    "title": "Versiyalar tarixi",
+    "caption": "Eng yangisi birinchi",
+    "question": "Toʻplamdagi savol",
+    "number": "Versiya",
+    "version": "{{number}}-versiya",
+    "publishedAt": "Chop etilgan vaqti",
+    "view": "Koʻrish",
+    "draft": "Qoralama",
+    "latest": "Oxirgi chop etilgan",
+    "old": "Oldingi versiya"
+  },
+  "editor": {
+    "back": "Savollar bankiga qaytish",
+    "new": {
+      "multiple_choice": "Yangi savol",
+      "matching": "Yangi matching toʻplami"
+    },
+    "edit": {
+      "multiple_choice": "Savol",
+      "matching": "Matching toʻplami"
+    },
+    "notFound": "Bunday savol yoʻq",
+    "save": "Qoralamani saqlash",
+    "saved": "Qoralama saqlandi",
+    "failed": "Savol saqlanmadi",
+    "unsaved": "Saqlanmagan oʻzgarish bor.",
+    "draftNote": "Oʻquvchilar oʻzgarishni faqat chop etilgach koʻradi.",
+    "saveFirst": "Bu amallar uchun avval oʻzgarishlarni saqlang.",
+    "archived": "Bu savol arxivda. Tahrirlash uchun uni qaytaring.",
+    "outdated": "Siz tahrirlayotganda savol boshqa joyda oʻzgardi. Saqlasangiz, oʻsha oʻzgarishlar almashtiriladi.",
+    "moduleNeeded": "Modulni tanlang.",
+    "promptNeeded": "Savol matnini yozing.",
+    "item": "{{number}}-savol",
+    "addItem": "Savol qoʻshish",
+    "removeItem": "{{number}}-savolni olib tashlash",
+    "cannotRemove": "Chop etilgan savol toʻplamdan olib tashlanmaydi.",
+    "option": "{{letter}} variant",
+    "addOption": "Variant qoʻshish",
+    "removeOption": "{{letter}} variantni olib tashlash"
+  },
+  "leave": {
+    "title": "Saqlamasdan chiqasizmi?",
+    "note": "Saqlanmagan oʻzgarishlar yoʻqoladi.",
+    "leave": "Saqlamasdan chiqish",
+    "stay": "Tahrirni davom ettirish"
+  },
+  "errors": {
+    "other": "Xatolik yuz berdi. Qayta urinib koʻring.",
+    "choices": "Roʻyxat yuklanmadi. Sahifani yangilang.",
+    "network": "Internetni tekshirib, qayta urinib koʻring.",
+    "invalid_request": "Ayrim maydonlar notoʻgʻri. Tekshirib, qayta urinib koʻring.",
+    "forbidden": "Bunga ruxsatingiz yoʻq.",
+    "not_found": "Savol endi mavjud emas. Sahifani yangilang.",
+    "module_not_found": "Bunday modul yoʻq.",
+    "topic_not_in_module": "Modulda bunday mavzu yoʻq. Boshqasini tanlang.",
+    "source_not_found": "Bunday manba yoʻq. Boshqasini tanlang.",
+    "collection_not_found": "Bunday guruh yoʻq. Boshqasini tanlang.",
+    "collection_not_in_module": "Guruh boshqa modulga tegishli.",
+    "question_archived": "Arxivdagi savol oʻzgartirilmaydi. Avval uni qaytaring.",
+    "question_in_set": "Bu savol toʻplami bilan birga oʻzgaradi.",
+    "question_in_use": "Savol ishlatilgan, shuning uchun oʻchirilmaydi.",
+    "set_question_published": "Chop etilgan savol toʻplamdan olib tashlanmaydi."
+  }
+}

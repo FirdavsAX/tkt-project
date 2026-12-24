@@ -1,0 +1,245 @@
+{
+  "list": {
+    "title": "Question bank",
+    "newQuestion": "New question",
+    "newSet": "New matching set",
+    "bulk": "Actions with the chosen questions",
+    "chosen_one": "{{count}} chosen",
+    "chosen_other": "{{count}} chosen",
+    "clearChoice": "Clear choice",
+    "chooseAll": "Choose every question on the page",
+    "choose": "Choose: {{prompt}}",
+    "found_one": "{{count}} question",
+    "found_other": "{{count}} questions",
+    "empty": "No questions yet",
+    "emptyHint": "Create the first question or matching set.",
+    "nothingFound": "Nothing found",
+    "nothingFoundHint": "Change the search or clear the filters.",
+    "pages": "Pages",
+    "page": "Page {{page}} of {{pages}}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "filters": {
+    "search": "Search",
+    "all": "All",
+    "notArchived": "All except archived",
+    "more": "More filters",
+    "moduleFirst": "Choose a module first.",
+    "clear": "Clear filters"
+  },
+  "fields": {
+    "module": "Module",
+    "topic": "Topic",
+    "type": "Type",
+    "difficulty": "Difficulty",
+    "status": "Status",
+    "collection": "Collection",
+    "tag": "Tag",
+    "tags": "Tags",
+    "source": "Source",
+    "origin": "Origin",
+    "prompt": "Question",
+    "instruction": "Instruction (optional)",
+    "setInstruction": "Instruction for the set",
+    "options": "Options",
+    "correctOption": "Correct answer",
+    "explanation": "Explanation",
+    "isOriginal": "Original question, not taken from another source",
+    "sourceNeeded": "A question that is not original needs a source.",
+    "updatedAt": "Changed",
+    "choose": "Choose",
+    "noSource": "No source"
+  },
+  "type": {
+    "multiple_choice": "Multiple choice",
+    "matching": "Matching"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "archived": "Archived",
+    "changed": "Has unpublished changes"
+  },
+  "origin": {
+    "original": "Original",
+    "borrowed": "From another source"
+  },
+  "actions": {
+    "publish": "Publish",
+    "edit": "Edit details",
+    "tag": "Tags",
+    "move": "Move",
+    "group": "Collection",
+    "copy": "Copy",
+    "archive": "Archive",
+    "restore": "Restore"
+  },
+  "done": {
+    "publish_one": "{{count}} question published",
+    "publish_other": "{{count}} questions published",
+    "edit_one": "{{count}} question changed",
+    "edit_other": "{{count}} questions changed",
+    "tag_one": "Tags changed on {{count}} question",
+    "tag_other": "Tags changed on {{count}} questions",
+    "move_one": "{{count}} question moved",
+    "move_other": "{{count}} questions moved",
+    "group_one": "Collection changed for {{count}} question",
+    "group_other": "Collection changed for {{count}} questions",
+    "copy_one": "{{count}} copy created",
+    "copy_other": "{{count}} copies created",
+    "archive_one": "{{count}} question archived",
+    "archive_other": "{{count}} questions archived",
+    "restore_one": "{{count}} question restored",
+    "restore_other": "{{count}} questions restored"
+  },
+  "wholeSets": "A matching set changes whole, even if you chose one of its questions.",
+  "cancel": "Cancel",
+  "edit": {
+    "title_one": "Edit {{count}} question",
+    "title_other": "Edit {{count}} questions",
+    "note": "Changes to a published question stay in a draft until you publish it again.",
+    "submit": "Save",
+    "keep": "Leave as it is",
+    "manyModules": "The questions are in different modules, so they cannot share a topic.",
+    "empty": "Choose at least one change."
+  },
+  "tag": {
+    "title_one": "Tags of {{count}} question",
+    "title_other": "Tags of {{count}} questions",
+    "note": "New tags are created automatically.",
+    "submit": "Save",
+    "add": "Add tags",
+    "addHint": "Separate tags with commas.",
+    "remove": "Remove tags",
+    "empty": "Add or remove at least one tag.",
+    "tooMany": "Up to 20 tags at once, each up to 100 characters."
+  },
+  "move": {
+    "title_one": "Move {{count}} question",
+    "title_other": "Move {{count}} questions",
+    "note": "Published questions stay published in the new module. Questions already there do not change.",
+    "submit": "Move",
+    "needed": "Make a choice."
+  },
+  "group": {
+    "title_one": "Collection for {{count}} question",
+    "title_other": "Collection for {{count}} questions",
+    "note": "A question is in one collection at a time.",
+    "submit": "Save",
+    "none": "No collection",
+    "new": "New collection",
+    "name": "Collection name",
+    "needed": "Choose a collection.",
+    "nameNeeded": "Enter a name."
+  },
+  "archive": {
+    "title_one": "Archive {{count}} question?",
+    "title_other": "Archive {{count}} questions?",
+    "note": "Archived questions leave the list, but nothing is deleted. You can restore them later.",
+    "submit": "Archive"
+  },
+  "refusal": {
+    "title": "Some questions were not published",
+    "published_one": "{{count}} question was published.",
+    "published_other": "{{count}} questions were published.",
+    "note": "Fix these questions and publish again. A matching set waits until all of its questions are ready.",
+    "other": "Another question of the set",
+    "close": "Got it"
+  },
+  "problems": {
+    "archived": "It is archived.",
+    "prompt_missing": "The question text is missing.",
+    "instruction_missing": "The instruction is missing.",
+    "options_incomplete": "Fill in every option, at least two.",
+    "option_keys_repeated": "Two options have the same letter.",
+    "correct_option_missing": "The correct answer is not chosen.",
+    "explanation_missing": "The explanation is missing.",
+    "topic_missing": "The topic is not chosen.",
+    "topic_not_in_module": "The topic belongs to another module.",
+    "difficulty_missing": "The difficulty is not chosen.",
+    "source_missing": "The source is missing."
+  },
+  "source": {
+    "add": "Add a new source",
+    "title": "Title",
+    "author": "Author",
+    "url": "Link",
+    "save": "Add",
+    "nameless": "Enter the title or the author.",
+    "badUrl": "Enter a full link that starts with https://"
+  },
+  "preview": {
+    "title": "Preview",
+    "showAnswers": "Show the correct answer and explanation"
+  },
+  "history": {
+    "title": "Version history",
+    "caption": "Newest first",
+    "question": "Question of the set",
+    "number": "Version",
+    "version": "Version {{number}}",
+    "publishedAt": "Published on",
+    "view": "View",
+    "draft": "Draft",
+    "latest": "Latest published",
+    "old": "Earlier version"
+  },
+  "editor": {
+    "back": "Back to the question bank",
+    "new": {
+      "multiple_choice": "New question",
+      "matching": "New matching set"
+    },
+    "edit": {
+      "multiple_choice": "Question",
+      "matching": "Matching set"
+    },
+    "notFound": "This question does not exist",
+    "save": "Save draft",
+    "saved": "Draft saved",
+    "failed": "The question was not saved",
+    "unsaved": "You have unsaved changes.",
+    "draftNote": "Students see changes only after publishing.",
+    "saveFirst": "Save your changes to use these actions.",
+    "archived": "This question is archived. Restore it to edit.",
+    "outdated": "The question was changed elsewhere while you were editing. Saving replaces those changes.",
+    "moduleNeeded": "Choose a module.",
+    "promptNeeded": "Enter the question text.",
+    "item": "Question {{number}}",
+    "addItem": "Add a question",
+    "removeItem": "Remove question {{number}}",
+    "cannotRemove": "A question that was published cannot leave its set.",
+    "option": "Option {{letter}}",
+    "addOption": "Add an option",
+    "removeOption": "Remove option {{letter}}"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "note": "Your unsaved changes will be lost.",
+    "leave": "Leave without saving",
+    "stay": "Keep editing"
+  },
+  "errors": {
+    "other": "Something went wrong. Try again.",
+    "choices": "The choices did not load. Reload the page.",
+    "network": "Check your connection and try again.",
+    "invalid_request": "Some of the fields are not right. Check them and try again.",
+    "forbidden": "You do not have permission for this.",
+    "not_found": "The question no longer exists. Reload the page.",
+    "module_not_found": "The module does not exist.",
+    "topic_not_in_module": "The module has no such topic. Choose another one.",
+    "source_not_found": "The source does not exist. Choose another one.",
+    "collection_not_found": "The collection does not exist. Choose another one.",
+    "collection_not_in_module": "The collection belongs to another module.",
+    "question_archived": "Archived questions cannot be changed. Restore them first.",
+    "question_in_set": "This question changes together with its set.",
+    "question_in_use": "The question is already in use, so it cannot be deleted.",
+    "set_question_published": "A question that was published cannot leave its set."
+  }
+}
