@@ -1,6 +1,10 @@
 /** Worker bindings and secrets. Local values come from `.dev.vars`. */
 export interface Env {
   DATABASE_URL: string
+  /** Private lesson files. Students reach them only through signed links. */
+  FILES: R2Bucket
+  /** Signs file links. At least 32 characters. */
+  FILE_LINK_SECRET: string
   /** Secret. Signs access and refresh tokens. Changing it signs everybody out. */
   SESSION_SECRET: string
   /** Secret. Also proves that Mini App launch data comes from Telegram. */
