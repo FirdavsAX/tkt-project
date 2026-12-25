@@ -1,0 +1,47 @@
+{
+  "title": "Kurslar",
+  "note": "Yangi kurs, modul va ularning tartibi oʻquvchilarga darhol koʻrinadi. Kurs va modulni oʻchirib boʻlmaydi, faqat tahrirlash mumkin.",
+  "empty": "Hali kurs yoʻq",
+  "emptyHint": "Birinchi kursni yarating.",
+  "noModules": "Bu kursda hali modul yoʻq.",
+  "back": "Kurslarga qaytish",
+  "change": "Tahrirlash",
+  "editNamed": "Tahrirlash: {{name}}",
+  "createModuleIn": "Yangi modul: {{name}}",
+  "openLessons": "Modul darslari",
+  "slugHint": "Tizim uchun nom: kichik lotin harflari, raqam va defis. Keyin oʻzgartirib boʻlmaydi.",
+  "descriptionHint": "Oʻquvchiga koʻrinadi. Boʻsh qoldirsa ham boʻladi.",
+  "create": {
+    "course": "Yangi kurs",
+    "module": "Yangi modul"
+  },
+  "edit": {
+    "course": "Kursni tahrirlash",
+    "module": "Modulni tahrirlash",
+    "topic": "Mavzuni tahrirlash"
+  },
+  "fields": {
+    "title": "Nomi",
+    "slug": "Qisqa nom",
+    "description": "Tavsif"
+  },
+  "topics": {
+    "title": "Mavzular",
+    "note": "Savol va darslar shu mavzularga bogʻlanadi. Nomini oʻzgartirsangiz, bogʻlanishlar saqlanadi.",
+    "empty": "Bu modulda hali mavzu yoʻq",
+    "emptyHint": "Birinchi mavzuni pastda qoʻshing.",
+    "new": "Yangi mavzu",
+    "add": "Mavzu qoʻshish"
+  },
+  "done": {
+    "course": "Kurs yaratildi",
+    "module": "Modul yaratildi",
+    "topic": "Mavzu qoʻshildi",
+    "saved": "Oʻzgarish saqlandi"
+  },
+  "needed": {
+    "slug": "Kichik lotin harflari va raqam yozing, soʻzlarni bitta defis bilan ajrating.",
+    "freeSlug": "Bu qisqa nom band. Boshqasini yozing.",
+    "freeTopic": "Bu modulda shunday mavzu bor. Boshqa nom yozing."
+  }
+}

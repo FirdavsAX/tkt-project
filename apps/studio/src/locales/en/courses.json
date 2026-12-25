@@ -1,0 +1,47 @@
+{
+  "title": "Courses",
+  "note": "Students see new courses, modules and their order at once. A course or a module cannot be deleted, only edited.",
+  "empty": "No courses yet",
+  "emptyHint": "Create the first course.",
+  "noModules": "This course has no modules yet.",
+  "back": "Back to courses",
+  "change": "Edit",
+  "editNamed": "Edit: {{name}}",
+  "createModuleIn": "New module: {{name}}",
+  "openLessons": "Module lessons",
+  "slugHint": "A name for the system: small Latin letters, digits and hyphens. It cannot be changed later.",
+  "descriptionHint": "Students see it. You can leave it empty.",
+  "create": {
+    "course": "New course",
+    "module": "New module"
+  },
+  "edit": {
+    "course": "Edit the course",
+    "module": "Edit the module",
+    "topic": "Edit the topic"
+  },
+  "fields": {
+    "title": "Title",
+    "slug": "Short name",
+    "description": "Description"
+  },
+  "topics": {
+    "title": "Topics",
+    "note": "Questions and lessons are linked to these topics. The links stay when you rename one.",
+    "empty": "This module has no topics yet",
+    "emptyHint": "Add the first topic below.",
+    "new": "New topic",
+    "add": "Add topic"
+  },
+  "done": {
+    "course": "Course created",
+    "module": "Module created",
+    "topic": "Topic added",
+    "saved": "Changes saved"
+  },
+  "needed": {
+    "slug": "Use small Latin letters and digits, with one hyphen between words.",
+    "freeSlug": "This short name is taken. Enter another one.",
+    "freeTopic": "The module already has this topic. Enter another title."
+  }
+}
