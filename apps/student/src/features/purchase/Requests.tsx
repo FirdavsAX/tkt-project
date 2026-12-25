@@ -93,7 +93,10 @@ function CancelDialog({ request, onClose }: { request: PurchaseRequest; onClose:
   const { t } = useTranslation('purchase')
   const toast = useToast()
   const errorText = useErrorText()
-  const cancel = useCancelRequest()
+  const cancel = useCancelRequest(() => {
+    toast(t('cancel.done'))
+    onClose()
+  })
   return (
     <Dialog
       open
@@ -105,14 +108,7 @@ function CancelDialog({ request, onClose }: { request: PurchaseRequest; onClose:
           <Button
             variant="danger"
             loading={cancel.isPending}
-            onClick={() =>
-              cancel.mutate(request.id, {
-                onSuccess: () => {
-                  toast(t('cancel.done'))
-                  onClose()
-                },
-              })
-            }
+            onClick={() => cancel.mutate(request.id)}
           >
             {t('cancel.submit')}
           </Button>

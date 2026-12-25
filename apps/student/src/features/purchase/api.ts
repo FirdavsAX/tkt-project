@@ -100,12 +100,14 @@ export function useCreateRequest() {
   })
 }
 
-export function useCancelRequest() {
+export function useCancelRequest(onCancelled: () => void) {
   const api = useApi()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) =>
       api(noContent, `/v1/commerce/requests/${id}/cancel`, { method: 'POST' }),
+    // Runs before the refresh below, which takes the request and its dialog off the screen.
+    onSuccess: onCancelled,
     // An admin may have decided first, so a refusal needs the new state too.
     onSettled: () => queryClient.invalidateQueries({ queryKey: purchaseKey }),
   })

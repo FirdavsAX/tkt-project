@@ -235,6 +235,7 @@ test('shows every state of a request and cancels an open one', async () => {
     within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel the request' }),
   )
   expect(await screen.findByText('Cancelled')).toBeDefined()
+  expect(screen.getByText('The request is cancelled')).toBeDefined()
   expect(screen.queryByText('Card 8600')).toBeNull()
 })
 
