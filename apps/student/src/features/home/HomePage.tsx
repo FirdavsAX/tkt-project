@@ -3,6 +3,7 @@ import type { NextStep } from '@exam-prep/contracts/learning-progress'
 import { buttonClass, EmptyState, Icon } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { StreakLink } from '../achievements/StreakLink'
 import { useCourses } from '../catalog/api'
 import { type Module, ModuleList } from '../catalog/ModuleList'
 import { useNextSteps, useProgress } from '../catalog/progress'
@@ -28,6 +29,7 @@ function HomeContent({ modules }: { modules: Module[] }) {
   if (modules.length === 0) return <EmptyState title={t('empty')} description={t('emptyHint')} />
   return (
     <>
+      <StreakLink />
       <section className="home-next" aria-busy={steps.isPending || undefined}>
         <QueryContent query={steps}>
           {({ steps: [first, ...others] }) =>

@@ -6,6 +6,10 @@
 
 Telegram bot muhim xabarlarni yuboradi, masalan access ochilgani haqida. Bot yozishi uchun o'quvchi ruxsat bergan bo'lishi kerak, ruxsat birinchi kirishdan keyingi onboarding'da so'raladi. O'quv eslatmalari ixtiyoriy va o'chiriladi. **Taklif:** eslatma boshida o'chiq, kuniga bittadan oshmaydi, [majburiy bandlardan keyin](README.md) qilinadi.
 
+- **Taklif:** eslatma faqat kuni hali hisoblanmagan ([06](06-learning-and-progress.md)) o'quvchiga boradi. Toshkent vaqti bilan 19:00, 20:00 va 21:00 da ko'pi bilan 40 tadan yuboriladi, ya'ni bir kechada 120 tagacha. Navbat eng uzoq kutganlardan boshlanadi. Eslatma yoqqanlar bundan ko'paysa, ba'zilari o'sha kuni xabar olmaydi.
+- Kun xabar yuborilishidan oldin belgilanadi. Yuborish xato bersa, o'sha kuni qayta urinilmaydi.
+- Bot o'chirilsa yoki bloklansa, eslatma ham o'chadi. Bot qayta yoqilganda eslatma o'zi yoqilmaydi.
+
 ## Report an Issue
 
 Har bir dars va savolda `Report an Issue` bor. Xabarda kontent ID'si va versiyasi saqlanadi, holati bo'ladi. **Taklif qilingan holatlar:** New, In progress, Resolved, Rejected. Telegram support qo'shimcha kanal. Ticket tizimi yo'q.

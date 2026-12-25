@@ -1,0 +1,33 @@
+{
+  "title": "Achievements",
+  "days_one": "{{count}} day in a row",
+  "days_other": "{{count}} days in a row",
+  "start": "Start a new row today",
+  "best_one": "Longest: {{count}} day",
+  "best_other": "Longest: {{count}} days",
+  "week": "Counted days in the last week: {{value}} of {{total}}",
+  "todayDone": "Today is counted.",
+  "todayOpen_one": "To count today, finish a lesson, submit a test or repeat {{count}} card.",
+  "todayOpen_other": "To count today, finish a lesson, submit a test or repeat {{count}} cards.",
+  "cardsToday": "Cards today: {{value}} / {{goal}}",
+  "badges": "Badges",
+  "earned": "Earned:",
+  "badge": {
+    "first_lesson": "First finished lesson",
+    "first_test": "First submitted test",
+    "first_mastery": "First mastered lesson",
+    "module_completed": "First finished module",
+    "cards": "{{count}} repeated cards",
+    "streak_week": "{{count}} days in a row",
+    "streak_month": "{{count}} days in a row"
+  },
+  "weekdays": {
+    "mon": "Mo",
+    "tue": "Tu",
+    "wed": "We",
+    "thu": "Th",
+    "fri": "Fr",
+    "sat": "Sa",
+    "sun": "Su"
+  }
+}

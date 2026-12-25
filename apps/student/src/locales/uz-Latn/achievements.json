@@ -1,0 +1,30 @@
+{
+  "title": "Yutuqlar",
+  "days": "Ketma-ket {{count}} kun",
+  "start": "Bugundan boshlang",
+  "best": "Eng uzuni: {{count}} kun",
+  "week": "Oxirgi haftada hisoblangan kunlar: {{value}} / {{total}}",
+  "todayDone": "Bugungi kun hisoblandi.",
+  "todayOpen": "Bugun hisoblanishi uchun darsni tugating, test topshiring yoki {{count}} ta karta takrorlang.",
+  "cardsToday": "Bugungi kartalar: {{value}} / {{goal}}",
+  "badges": "Nishonlar",
+  "earned": "Olingan:",
+  "badge": {
+    "first_lesson": "Birinchi tugatilgan dars",
+    "first_test": "Birinchi topshirilgan test",
+    "first_mastery": "Birinchi oʻzlashtirilgan dars",
+    "module_completed": "Birinchi tugatilgan modul",
+    "cards": "{{count}} ta takrorlangan karta",
+    "streak_week": "Ketma-ket {{count}} kun",
+    "streak_month": "Ketma-ket {{count}} kun"
+  },
+  "weekdays": {
+    "mon": "Du",
+    "tue": "Se",
+    "wed": "Ch",
+    "thu": "Pa",
+    "fri": "Ju",
+    "sat": "Sh",
+    "sun": "Ya"
+  }
+}

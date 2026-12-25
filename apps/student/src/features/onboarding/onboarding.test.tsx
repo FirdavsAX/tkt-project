@@ -14,7 +14,9 @@ beforeEach(() => {
   localStorage.clear()
   userId += 1
   server.mockReset()
-  server.mockImplementation(async (method) => Response.json({ botAllowed: method === 'PUT' }))
+  server.mockImplementation(async (method) =>
+    Response.json({ botAllowed: method === 'PUT', remindersEnabled: false }),
+  )
   vi.stubGlobal('fetch', (_path: string, init: RequestInit) => server(init.method ?? 'GET'))
 })
 afterEach(() => {
@@ -69,7 +71,9 @@ test('a web student allows bot messages, also after a failure', async () => {
 })
 
 test('is not asked again when Telegram already has the permission', async () => {
-  server.mockImplementation(async () => Response.json({ botAllowed: true }))
+  server.mockImplementation(async () =>
+    Response.json({ botAllowed: true, remindersEnabled: false }),
+  )
   await open()
   await agree()
   expect(await screen.findByText('Lesson')).toBeDefined()

@@ -42,12 +42,12 @@ beforeEach(async () => {
   signOut.mockImplementation(async () => {
     user = null
   })
-  let botAllowed = false
+  let settings = { botAllowed: false, remindersEnabled: false }
   answers = {
-    'GET /v1/operations/notification-settings': () => Response.json({ botAllowed }),
+    'GET /v1/operations/notification-settings': () => Response.json(settings),
     'PUT /v1/operations/notification-settings': () => {
-      botAllowed = !botAllowed
-      return Response.json({ botAllowed })
+      settings = { ...settings, ...(sent.mock.lastCall?.[1] as object) }
+      return Response.json(settings)
     },
     'GET /v1/identity/devices': () =>
       Response.json({
@@ -112,9 +112,23 @@ test('closes another session, also when it is already gone', async () => {
   await waitFor(() => expect(section('Open sessions').queryByRole('button')).toBeNull())
 })
 
+test('turning reminders on also asks for the bot when it may not write yet', async () => {
+  await open()
+  const reminders = await screen.findByRole('checkbox', { name: /reminder/ })
+  expect(reminders).toHaveProperty('checked', false)
+  fireEvent.click(reminders)
+  await waitFor(() => expect(reminders).toHaveProperty('checked', true))
+  const path = 'PUT /v1/operations/notification-settings'
+  expect(sent).toHaveBeenLastCalledWith(path, { remindersEnabled: true, botAllowed: true })
+  await waitFor(() => expect(reminders.getAttribute('aria-disabled')).toBeNull())
+  fireEvent.click(reminders)
+  await waitFor(() => expect(reminders).toHaveProperty('checked', false))
+  expect(sent).toHaveBeenLastCalledWith(path, { remindersEnabled: false })
+})
+
 test('turns bot messages on and keeps the old value after a failure', async () => {
   await open()
-  const box = await screen.findByRole('checkbox')
+  const box = await screen.findByRole('checkbox', { name: /Telegram bot/ })
   fireEvent.click(box)
   await waitFor(() => expect(box).toHaveProperty('checked', true))
   expect(sent).toHaveBeenCalledWith('PUT /v1/operations/notification-settings', {
