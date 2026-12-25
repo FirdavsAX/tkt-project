@@ -1,0 +1,41 @@
+{
+  "title": "Takrorlash",
+  "due": "{{count}} ta karta takrorlashni kutyapti",
+  "start": "Boshlash",
+  "nothingDue": "Hozir takrorlanadigan karta yoʻq",
+  "next": "Keyingi karta: {{date}}",
+  "notStarted": "Birinchi toʻplamni tanlang",
+  "notStartedHint": "Oʻrgangan kartalaringiz esdan chiqishidan oldin shu yerda qaytadi.",
+  "deckDue": "{{count}} ta kutyapti",
+  "deckNew": "{{count}} ta yangi",
+  "deckCards": "{{count}} ta karta",
+  "empty": {
+    "title": "Kartalar hali yoʻq",
+    "hint": "Kartalar qoʻshilgach, shu yerda chiqadi."
+  },
+  "closed": {
+    "title": "Kartalar hali ochiq emas",
+    "hint": "Ular modul ochilganda shu yerda chiqadi."
+  },
+  "moduleClosed": "Bu modul siz uchun hali ochiq emas",
+  "deckGone": "Toʻplam topilmadi",
+  "cardGone": "Bu karta hozir mavjud emas, keyingisiga oʻtildi.",
+  "leave": "Takrorlashdan chiqish",
+  "back": "Toʻplamlarga qaytish",
+  "ahead": "Baribir takrorlash",
+  "progress": "Takrorlangan kartalar",
+  "showAnswer": "Javobni koʻrsatish",
+  "check": "Tekshirish",
+  "rate": "Kartani qanchalik esladingiz?",
+  "ratings": {
+    "again": "Bilmadim",
+    "hard": "Qiyin",
+    "good": "Yaxshi",
+    "easy": "Oson"
+  },
+  "saveFailed": "Baho saqlanmadi. Internetni tekshirib, yana bir marta bosing.",
+  "finished": "{{count}} ta karta takrorlandi",
+  "finishedNone": "Takrorlash tugadi",
+  "finishedNext": "Ularning birinchisi qaytadi: {{date}}",
+  "continue": "Davom etish"
+}
