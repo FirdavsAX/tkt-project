@@ -8,7 +8,7 @@
   "noLessons": "Lessons are coming soon",
   "empty": "No modules yet",
   "emptyHint": "New modules will appear here.",
-  "retake": "Review the lesson",
+  "retake": "Retake the test",
   "review": "Review",
   "cards": "Review your flashcards",
   "cardsDue": "Cards to review: {{value}}",

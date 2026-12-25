@@ -15,7 +15,7 @@ export function MistakesPage() {
   return (
     <div className="review">
       <div>
-        <BackLink to="/practice">{t('title')}</BackLink>
+        <BackLink to="/practice/cards">{t('title')}</BackLink>
         <h1>{t('mistakes.title')}</h1>
       </div>
       <QueryContent query={query}>

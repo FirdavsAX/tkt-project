@@ -92,6 +92,7 @@ const loadQuestions = (db: Database, attemptId: string) =>
     .select({
       id: attemptQuestions.id,
       questionId: questions.id,
+      questionVersionId: questionVersions.id,
       type: questions.type,
       setId: questions.setId,
       instruction: questionVersions.instruction,

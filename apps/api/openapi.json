@@ -13914,6 +13914,10 @@
                                 "type": "string",
                                 "format": "uuid"
                               },
+                              "questionVersionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -13968,6 +13972,7 @@
                             "required": [
                               "id",
                               "questionId",
+                              "questionVersionId",
                               "type",
                               "setId",
                               "instruction",
@@ -14114,6 +14119,10 @@
                                 "type": "string",
                                 "format": "uuid"
                               },
+                              "questionVersionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -14197,6 +14206,7 @@
                             "required": [
                               "id",
                               "questionId",
+                              "questionVersionId",
                               "type",
                               "setId",
                               "instruction",
@@ -14573,6 +14583,10 @@
                                 "type": "string",
                                 "format": "uuid"
                               },
+                              "questionVersionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -14627,6 +14641,7 @@
                             "required": [
                               "id",
                               "questionId",
+                              "questionVersionId",
                               "type",
                               "setId",
                               "instruction",
@@ -14773,6 +14788,10 @@
                                 "type": "string",
                                 "format": "uuid"
                               },
+                              "questionVersionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
                               "type": {
                                 "type": "string",
                                 "enum": [
@@ -14856,6 +14875,7 @@
                             "required": [
                               "id",
                               "questionId",
+                              "questionVersionId",
                               "type",
                               "setId",
                               "instruction",

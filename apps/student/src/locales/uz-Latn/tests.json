@@ -1,0 +1,106 @@
+{
+  "title": "Mashq",
+  "history": "Tarix",
+  "historyEmpty": "Hali test topshirmagansiz",
+  "toTests": "Testlarga oʻtish",
+  "modules": "Modullar",
+  "kinds": {
+    "mock": "Mock imtihonlar",
+    "practice": "Testlar"
+  },
+  "empty": "Bu yerda hali test yoʻq",
+  "emptyHint": "Tayyor boʻlishi bilan shu yerda chiqadi.",
+  "notFound": "Bu test mavjud emas",
+  "closed": "Bu modul siz uchun hali ochilmagan",
+  "inProgress": "Davom etmoqda",
+  "openUntil": "Tugash vaqti: {{time}}",
+  "answersSaved": "Javoblaringiz saqlangan",
+  "continue": "Davom etish",
+  "best": "Eng yaxshi natija",
+  "reached": "maqsadga yetilgan",
+  "earlier": "Oldingi urinishlar",
+  "questions": "{{count}} ta savol",
+  "minutes": "{{count}} daqiqa",
+  "underMinute": "bir daqiqadan kam",
+  "facts": {
+    "questions": "Savollar",
+    "time": "Vaqt",
+    "noLimit": "Cheklanmagan",
+    "target": "Platformaning maqsadli bali",
+    "attempts": "Urinishlar",
+    "attemptsPer": "{{hours}} soatda {{count}} marta"
+  },
+  "rules": {
+    "clock": "Ilovani yopsangiz ham vaqt toʻxtamaydi. Qaytib kirib, davom ettirsa boʻladi.",
+    "offline": "Internet uzilsa, javoblar shu qurilmada saqlanadi va aloqa tiklangach yuboriladi.",
+    "late": "Vaqt tugagandan keyin yetib kelgan javoblar hisobga olinmaydi."
+  },
+  "start": "Boshlash",
+  "nextAttempt": "Keyingi urinish vaqti: {{time}}.",
+  "steps": "Savollar",
+  "previous": "Oldingi",
+  "next": "Keyingi",
+  "question": "Savol",
+  "questionOf": "{{number}}-savol, jami {{total}} ta",
+  "timeLeft": "Qolgan vaqt",
+  "minutesLeft": "{{count}} daqiqa qoldi",
+  "timeOver": "Vaqt tugadi. Natija hisoblanmoqda…",
+  "counting": "Natija hisoblanmoqda…",
+  "resultWaits": "Internet tiklanishi bilan natija ochiladi.",
+  "offline": {
+    "title": "Javoblar yuborilmayapti",
+    "saved": "Ular shu qurilmada saqlangan, internet tiklangach yuboriladi.",
+    "savedUntil": "Ular shu qurilmada saqlangan. Faqat vaqt tugaguncha yetib borganlari hisobga olinadi."
+  },
+  "map": {
+    "open": "Hamma savollar:",
+    "title": "Hamma savollar",
+    "answered": "{{total}} tadan {{answered}} tasiga javob berilgan",
+    "done": "{{number}}-savol, javob berilgan",
+    "empty": "{{number}}-savol, javob berilmagan"
+  },
+  "finish": {
+    "open": "Yakunlash",
+    "title": "Test yakunlansinmi?",
+    "unanswered": "{{count}} ta savol javobsiz qoldi. Ular xato deb hisoblanadi.",
+    "complete": "Hamma savolga javob berdingiz. Yakunlangach, javoblarni oʻzgartirib boʻlmaydi.",
+    "showEmpty": "Javobsizini koʻrsatish",
+    "submit": "Yakunlash"
+  },
+  "exit": {
+    "open": "Testdan chiqish",
+    "title": "Testdan chiqasizmi?",
+    "timed": "Vaqt toʻxtamaydi. Testni davom ettirish mumkin boʻlgan oxirgi vaqt: {{time}}.",
+    "untimed": "Testni istalgan vaqtda davom ettirsangiz boʻladi.",
+    "unsent": "{{count}} ta javob hali yuborilmagan. Ularni yuborish uchun testni shu qurilmada qayta oching.",
+    "submit": "Chiqish",
+    "stay": "Qolish"
+  },
+  "result": {
+    "title": "Natija",
+    "score": "Ball",
+    "done": "Test yakunlandi",
+    "reached": "Maqsadli ballga yetdingiz",
+    "missing": "Maqsadli ballgacha {{count}} ball yetmadi",
+    "target": "Platformaning maqsadli bali: {{target}}. Bu rasmiy oʻtish bali emas.",
+    "back": "Test sahifasi",
+    "expired": "Vaqt tugadi, shu paytgacha saqlangan javoblar baholandi.",
+    "late": "{{count}} ta javob serverga vaqtida yetib bormadi va hisobga olinmadi.",
+    "topics": "Mavzular boʻyicha",
+    "answers": "Javoblar",
+    "mistakes": "Xatolar {{total}}",
+    "all": "Hammasi {{total}}",
+    "correct": "Toʻgʻri",
+    "wrong": "Xato",
+    "held": "Bu savollarning ayrimlari boshqa ochiq testingizda ham bor. Ularning javobi oʻsha test yakunlangach koʻrinadi.",
+    "closedHint": "Ballaringiz tarixda turibdi. Savollar va izohlar modul ochilganda koʻrinadi."
+  },
+  "errors": {
+    "attempt_limit_reached": "Hozircha urinish qolmagan.",
+    "access_required": "Bu modul siz uchun hali ochilmagan.",
+    "questions_unavailable": "Bu testni hozir boshlab boʻlmaydi. Keyinroq urinib koʻring.",
+    "not_found": "Bu test endi mavjud emas.",
+    "network": "Server bilan aloqa yoʻq. Javoblaringiz shu qurilmada saqlangan. Internet tiklangach qayta urinib koʻring.",
+    "other": "Xatolik yuz berdi. Qayta urinib koʻring."
+  }
+}

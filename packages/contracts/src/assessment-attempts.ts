@@ -105,6 +105,8 @@ const attemptQuestionSchema = z.object({
   /** The question's place in this attempt. Answers name it, not the question. */
   id: z.uuid(),
   questionId: z.uuid(),
+  /** Exactly what the student sees. An issue report names it. */
+  questionVersionId: z.uuid(),
   type: questionTypeSchema,
   /** Neighbours with the same set share its instruction and options. */
   setId: z.uuid().nullable(),

@@ -134,7 +134,7 @@ const shown = () => {
 test('offers waiting cards first and lists the decks', async () => {
   cards = [textCard(1, later), textCard(2)]
   dueTotal = 1
-  await open('/practice')
+  await open('/practice/cards')
   expect(await screen.findByText('1 card is ready to review')).toBeDefined()
   expect(screen.getByRole('link', { name: 'Start' }).getAttribute('href')).toBe('/practice/review')
   expect(screen.getByRole('link', { name: 'Parts of speech' }).getAttribute('href')).toBe(deckPath)
@@ -144,7 +144,7 @@ test('offers waiting cards first and lists the decks', async () => {
 
 test('says when the next card comes back if nothing waits', async () => {
   cards = [textCard(1, evenLater), textCard(2, later), textCard(3)]
-  await open('/practice')
+  await open('/practice/cards')
   expect(await screen.findByText('Nothing to review right now')).toBeDefined()
   expect((await screen.findByText(/^Next card:/)).textContent).toContain('Jan 2, 2030')
   expect(screen.queryByRole('link', { name: 'Start' })).toBeNull()
@@ -152,7 +152,7 @@ test('says when the next card comes back if nothing waits', async () => {
 
 test('asks for no cards of a module that is not open', async () => {
   hasAccess = false
-  await open('/practice')
+  await open('/practice/cards')
   expect(await screen.findByText('Cards are not open yet')).toBeDefined()
   expect(paths.some((path) => path.startsWith('/v1/learning/decks'))).toBe(false)
 })
@@ -305,7 +305,7 @@ const mistake = (number: number, wrongCount = 1): Mistake => ({
 
 test('opens mistakes from the overview, also without any deck', async () => {
   mistakes = [mistake(1), mistake(2)]
-  await open('/practice')
+  await open('/practice/cards')
   const link = await screen.findByRole('link', { name: 'Work on mistakes' })
   expect(screen.getByText('2 questions')).toBeDefined()
   fireEvent.click(link)

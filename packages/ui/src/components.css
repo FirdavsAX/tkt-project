@@ -1222,11 +1222,18 @@ input:checked + .ui-lozenge::before {
 }
 
 .ui-list-end {
-  position: relative;
   display: flex;
   flex: none;
   align-items: center;
   gap: var(--space-2);
+}
+
+/*
+ * The row's link covers all of it, also a state or a text at the end.
+ * Only what can be pressed by itself stands above the link.
+ */
+.ui-list-end :is(a, button, input, select, summary, label) {
+  position: relative;
 }
 
 /* A link in the title opens from anywhere on the row. */

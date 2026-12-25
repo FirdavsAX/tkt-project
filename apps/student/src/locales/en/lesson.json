@@ -24,5 +24,7 @@
   "finished": "Lesson completed",
   "finishFailed": "It was not saved. Try again.",
   "decks": "Flashcards",
-  "cards": "Cards: {{value}}"
+  "cards": "Cards: {{value}}",
+  "tests": "Test",
+  "questions": "Questions: {{value}}"
 }

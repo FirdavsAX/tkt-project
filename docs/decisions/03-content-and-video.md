@@ -27,7 +27,7 @@ Publish qilinganda o'zgarmas versiya yaratiladi. Published kontentni tahrirlash 
 
 Video pozitsiyasi imkon qadar saqlanadi. Video ishlamasa, o'quvchi tushunarli xabar ko'radi va xabar bera oladi, methodist videoni almashtiradi. Darsda provayder va video kaliti saqlanadi, shuning uchun provayderni keyin almashtirsa bo'ladi.
 
-**Birinchi tekshiruv:** YouTube player haqiqiy Android telefon va iPhone'da, Telegram ichida sinab ko'riladi. Player [referrer talab qiladi](https://developers.google.com/youtube/terms/required-minimum-functionality), busiz ba'zi Android oynalarida xato chiqadi.
+**Birinchi tekshiruv:** YouTube player haqiqiy Android telefon va iPhone'da, Telegram ichida sinab ko'riladi. Player [referrer talab qiladi](https://developers.google.com/youtube/terms/required-minimum-functionality), busiz ba'zi Android oynalarida xato chiqadi. Sinov sahifasi va qadamlari [spikes](../../spikes/README.md) da, telefonda hali sinalmagan.
 
 **Ochiq xavf:** videoni ilovada ko'rish uchun kirish kerak. YouTube buni cheklash deb hisoblashi aniq emas. **Taklif:** videolar YouTube kanalida Public bo'ladi.
 

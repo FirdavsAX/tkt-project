@@ -51,4 +51,6 @@ Manba: [Workers limitlari](https://developers.cloudflare.com/workers/platform/li
 | Neon: 1 GB, oyiga 100 compute soat, 5 daqiqa bo'sh tursa pauza | Health check bazaga murojaat qilmaydi, aks holda baza pauzaga o'tmaydi |
 | Neon: 6 soatlik tarix | Har kecha o'z backup'imiz olinadi ([09](09-operations.md)) |
 
+**10 ms o'lchovi hali Cloudflare'da qilinmagan.** O'lchov kodi va qadamlari [spikes](../../spikes/README.md) da. Lokal o'lchovda eng og'ir amal mockni boshlash bo'ldi (mediana 19 ms). Bu Cloudflare natijasi emas, lekin limit yetmasligi mumkinligini ko'rsatadi.
+
 Limit yetmay qolsa, keyingi qadam oyiga [$5 lik Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/).
