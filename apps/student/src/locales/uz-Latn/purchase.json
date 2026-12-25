@@ -1,0 +1,81 @@
+{
+  "title": "Modulni ochish",
+  "intro": "Toʻlov modulning testlari, mock imtihonlari va boshqa mashqlarini ochadi. Video darslar hamma uchun bepul.",
+  "money": "{{amount}} soʻm",
+  "waiting": "Toʻlov kutilmoqda",
+  "offers": "Modullar",
+  "history": "Oldingi soʻrovlar",
+  "choose": "Tanlash",
+  "chooseNamed": "Tanlash: {{name}}",
+  "owned": "Sizda ochiq",
+  "closed": "Hali ochilmagan",
+  "empty": "Hozircha modul yoʻq",
+  "emptyHint": "Yangi modullar shu yerda paydo boʻladi.",
+  "back": "Modullarga qaytish",
+  "notForSale": "Bu modul hozir sotuvda emas",
+  "notForSaleHint": "Boshqa modullarni koʻrib chiqing.",
+  "opened": "Modul ochiq",
+  "openedHint": "Uning testlari va mashqlaridan foydalanishingiz mumkin.",
+  "reason": "Sababi: {{reason}}",
+  "promo": {
+    "label": "Promokod (ixtiyoriy)",
+    "apply": "Qoʻllash",
+    "missing": "Avval promokodni yozing.",
+    "notApplied": "Promokod hali qoʻllanmagan. “Qoʻllash” tugmasini bosing yoki maydonni tozalang."
+  },
+  "total": {
+    "list": "Narxi",
+    "discount": "Chegirma: {{code}}, {{percent}}%",
+    "final": "Toʻlanadigan summa"
+  },
+  "send": {
+    "request": "Soʻrov yuborish",
+    "free": "Bepul ochish",
+    "note": "Soʻrovdan keyin toʻlov koʻrsatmasi chiqadi. Pul avtomatik yechilmaydi.",
+    "freeNote": "Promokod narxni toʻliq qoplaydi. Modul darhol ochiladi."
+  },
+  "request": {
+    "title": "Toʻlov",
+    "amount": "Toʻlanadigan summa",
+    "promo": "Promokod",
+    "number": "Soʻrov raqami",
+    "expires": "Amal qilish muddati",
+    "free": "Toʻlash shart emas. Administrator soʻrovni tasdiqlagach, modul ochiladi."
+  },
+  "pay": {
+    "step": "Shu koʻrsatma boʻyicha toʻlang",
+    "receipt": "Chekni va soʻrov raqamini administratorga yuboring",
+    "wait": "Administrator toʻlovni tekshirgach, modul ochiladi.",
+    "missing": "Toʻlov koʻrsatmasi hali kiritilmagan. Hozircha toʻlamang, birozdan keyin qayta qarang."
+  },
+  "cancel": {
+    "open": "Soʻrovni bekor qilish",
+    "title": "Soʻrov bekor qilinsinmi?",
+    "note": "Toʻlagan boʻlsangiz, bekor qilmang: administrator javobini kuting. Bekor qilinsa, promokod qaytariladi va yangi soʻrov yuborish mumkin boʻladi.",
+    "keep": "Qoldirish",
+    "submit": "Bekor qilish",
+    "done": "Soʻrov bekor qilindi"
+  },
+  "status": {
+    "confirmed": "Tasdiqlangan",
+    "rejected": "Rad etilgan",
+    "cancelled": "Bekor qilingan",
+    "expired": "Muddati oʻtgan"
+  },
+  "errors": {
+    "promo_not_valid": "Bunday promokod ishlamaydi. Yozilishini tekshiring.",
+    "promo_expired": "Promokodning muddati oʻtgan.",
+    "promo_not_for_product": "Bu promokod boshqa modul uchun.",
+    "promo_used_up": "Bu promokod limiti tugagan.",
+    "promo_user_limit": "Siz bu promokoddan foydalanib boʻlgansiz.",
+    "sales_closed": "Hozir soʻrov yuborib boʻlmaydi.",
+    "not_for_sale": "Bu modul hozir sotuvda emas.",
+    "request_already_open": "Bu modul uchun ochiq soʻrovingiz bor.",
+    "request_closed": "Bu soʻrov allaqachon yopilgan.",
+    "request_not_found": "Soʻrov topilmadi.",
+    "access_already_open": "Bu modul sizda allaqachon ochiq.",
+    "rate_limited": "Urinishlar koʻp boʻldi. Bir daqiqadan keyin qayta urinib koʻring.",
+    "network": "Serverga ulanib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
+    "other": "Amal bajarilmadi. Birozdan keyin qayta urinib koʻring."
+  }
+}

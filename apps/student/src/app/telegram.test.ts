@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createMemoryRouter } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
-import { loadTelegram, type TelegramWebApp, telegramHost } from './telegram'
+import { isInTelegram, loadTelegram, type TelegramWebApp, telegramHost } from './telegram'
 
 afterEach(() => {
   window.location.hash = ''
@@ -36,6 +36,7 @@ function fakeWebApp(version = 9) {
 test('a plain browser never loads the Telegram script', async () => {
   expect(await loadTelegram()).toBeUndefined()
   expect(document.querySelector('script')).toBeNull()
+  expect(isInTelegram()).toBe(false)
 })
 
 test('loads the script inside Telegram and works as on the web when it fails', async () => {
@@ -43,6 +44,9 @@ test('loads the script inside Telegram and works as on the web when it fails', a
   const loading = loadTelegram()
   document.querySelector('script')?.dispatchEvent(new Event('error'))
   expect(await loading).toBeUndefined()
+  window.location.hash = ''
+  expect(isInTelegram()).toBe(true)
+  window.location.hash = '#tgWebAppData=x&tgWebAppVersion=9.0'
 
   const { webApp } = fakeWebApp()
   const loadingAgain = loadTelegram()

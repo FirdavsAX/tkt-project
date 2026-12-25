@@ -1,0 +1,197 @@
+.sales-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.sales-stack :is(h1, h2, p),
+.app-main .sales-stack h1 {
+  margin: 0;
+}
+
+.sales-stack h2 {
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+.sales-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.sales-tab {
+  padding-block: var(--space-2);
+  border-block-end: 2px solid transparent;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.sales-tab:hover {
+  color: var(--color-text);
+}
+
+.sales-tab[aria-current="page"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.sales-filter {
+  max-width: 16rem;
+}
+
+.sales-header,
+.sales-actions,
+.sales-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sales-header {
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.sales-header > p {
+  flex: 1;
+  min-width: min(16rem, 100%);
+  max-width: var(--reading-width);
+}
+
+.sales-actions .ui-button {
+  white-space: nowrap;
+}
+
+.sales-actions {
+  flex-wrap: nowrap;
+}
+
+.sales-pages {
+  justify-content: center;
+}
+
+.sales-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.sales-cell,
+.sales-amount {
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.sales-cell {
+  min-width: 10rem;
+}
+
+.sales-cell strong {
+  font-weight: 550;
+}
+
+.sales-link {
+  color: var(--color-accent);
+  font-weight: 550;
+}
+
+.sales-amount,
+.sales-nowrap {
+  white-space: nowrap;
+}
+
+.sales-badge {
+  width: fit-content;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-muted);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.sales-badge:is([data-status="confirmed"], [data-status="on"], [data-status="active"]) {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.sales-badge:is([data-status="open"], [data-status="noPrice"], [data-status="planned"]) {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.sales-badge[data-status="rejected"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.sales-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.sales-facts > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.sales-facts dt {
+  color: var(--color-text-muted);
+}
+
+.sales-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sales-group {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sales-group legend {
+  margin-block-end: var(--space-1);
+  padding: 0;
+  font-weight: 550;
+}
+
+.sales-error {
+  color: var(--color-danger);
+  font-size: var(--text-small);
+}
+
+.sales-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.sales-stack summary {
+  width: fit-content;
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.sales-history {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sales-settings {
+  gap: var(--space-8);
+  max-width: var(--reading-width);
+}
