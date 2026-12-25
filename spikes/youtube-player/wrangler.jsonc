@@ -1,0 +1,8 @@
+{
+  // One static page. It has no server code, no secrets and no data.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "exam-prep-video-spike",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "dist" }
+}

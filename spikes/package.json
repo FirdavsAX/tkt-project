@@ -1,0 +1,27 @@
+{
+  "name": "@exam-prep/spikes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p mock-cpu && tsc -p youtube-player",
+    "mock:local": "tsx mock-cpu/run.ts local",
+    "mock:cloudflare": "tsx mock-cpu/run.ts cloudflare",
+    "mock:remove": "wrangler delete --config mock-cpu/wrangler.jsonc",
+    "youtube:build": "vite build youtube-player",
+    "youtube:deploy": "pnpm youtube:build && wrangler deploy --config youtube-player/wrangler.jsonc",
+    "youtube:remove": "wrangler delete --config youtube-player/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.6",
+    "workerd": "1.20261217.1",
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.1"
+  }
+}

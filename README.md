@@ -11,6 +11,7 @@ Ingliz tili o'qituvchilarini kasbiy imtihonlarga tayyorlaydigan platforma. Birin
 | [docs/open-questions.md](docs/open-questions.md) | Loyiha egasidan nima kerak |
 | [docs/work-plan.md](docs/work-plan.md) | Ishlar, tartibi va parallel bajariladiganlari |
 | [infra/README.md](infra/README.md) | Deploy, backup, tiklash va kerakli hisoblar ro'yxati |
+| [spikes/README.md](spikes/README.md) | Cloudflare limiti va Telegram ichidagi video uchun vaqtinchalik sinovlar |
 | [CLAUDE.md](CLAUDE.md) | Har bir kod sessiyasi uchun ish qoidalari |
 
 ## Ishga tushirish

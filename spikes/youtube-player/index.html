@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uz-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Video sinovi</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Video sinovi</h1>
+      <p id="place" class="note" role="status"></p>
+
+      <form id="choose">
+        <label for="video">YouTube havolasi yoki video kaliti</label>
+        <div class="row">
+          <input id="video" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button type="submit">Ochish</button>
+        </div>
+      </form>
+
+      <div id="player"></div>
+
+      <h2>Sahifa o‘zi tekshiradi</h2>
+      <p>Videoni boshlang, 5 soniya kuting, pauza qiling, keyin “Joyidan davom ettirish”ni bosing.</p>
+      <ul id="checks"></ul>
+      <button id="resume" type="button" disabled>Joyidan davom ettirish</button>
+
+      <h2>Siz tekshirasiz</h2>
+      <div id="questions"></div>
+
+      <h2>Natija</h2>
+      <p>Matnni nusxalab, loyiha chatiga yuboring. Unda ism yoki Telegram ID yo‘q.</p>
+      <textarea id="report" rows="16" readonly aria-label="Natija matni"></textarea>
+      <button id="copy" type="button">Nusxalash</button>
+      <p id="copied" role="status"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
