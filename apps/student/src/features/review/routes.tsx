@@ -8,8 +8,8 @@ import './review.css'
 const handle = { bare: true } satisfies RouteHandle
 
 export const routes: RouteObject[] = [
-  { path: '/practice', element: <ReviewPage /> },
   { path: '/practice/mistakes', element: <MistakesPage /> },
+  { path: '/practice/cards', element: <ReviewPage /> },
   { path: '/practice/review', element: <SessionPage />, handle },
   { path: '/practice/decks/:deckId', element: <SessionPage />, handle },
 ]
