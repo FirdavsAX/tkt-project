@@ -1,0 +1,206 @@
+/*
+ * The look of the student app only. It sets the tokens of `packages/ui` again, so the shared
+ * components take it here and stay as they are in the Studio. Loaded after the shared styles.
+ */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+
+:root {
+  --color-background: light-dark(#f8fafc, #0f1725);
+  --color-surface: light-dark(#ffffff, #172133);
+  --color-surface-muted: light-dark(#f1f5f9, #1f2b40);
+  --color-text: light-dark(#1e293b, #e6ecf4);
+  --color-text-muted: light-dark(#64748b, #a4b2c7);
+  /* Secondary text on `surface-muted`, where the usual one is too faint. */
+  --color-text-soft: light-dark(#475569, #b7c3d5);
+  --color-border: light-dark(#e2e8f0, #2c3a52);
+  --color-control: light-dark(#76859a, #8393ac);
+
+  /* Navy: the main button, links, focus, the current place and a chosen answer. */
+  --color-primary: light-dark(#183153, #a9c6ee);
+  --color-primary-hover: light-dark(#24466f, #c4d8f4);
+  --color-on-primary: light-dark(#ffffff, #0f2038);
+  --color-accent: light-dark(#183153, #a9c6ee);
+  --color-accent-soft: light-dark(#e9eff7, #22344f);
+  --color-heading: light-dark(#183153, #f1f5fa);
+  --color-tonal: light-dark(#e9eef5, #26344b);
+  --color-tonal-hover: light-dark(#dce4ee, #32435e);
+
+  /* Emerald: progress, right answers and what is done. */
+  --color-success: light-dark(#176b56, #6fcbae);
+  --color-success-soft: light-dark(#e8f4f0, #17382f);
+  /* Amber is for marks. Words take `warning-text`, because amber on white is too light to read. */
+  --color-warning: light-dark(#d97706, #f0b45b);
+  --color-warning-text: light-dark(#92400e, #f0b45b);
+  --color-warning-soft: light-dark(#fffbeb, #3a2d14);
+  --color-danger: light-dark(#dc2626, #ffa3a3);
+  --color-danger-hover: light-dark(#b91c1c, #ffc2c2);
+  --color-danger-soft: light-dark(#fff5f5, #43222a);
+  --color-on-danger: light-dark(#ffffff, #2b0d10);
+  --color-backdrop: rgb(15 23 37 / 55%);
+
+  /* The one panel that says what to do next. */
+  --color-panel: light-dark(#183153, #1d3557);
+  --color-on-panel: #ffffff;
+  --color-on-panel-muted: #c9d6e8;
+
+  /* Both have every Uzbek letter in both scripts. */
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  /* Only for the headline of the first screens. */
+  --font-editorial: "Source Serif 4 Variable", Georgia, serif;
+
+  --text-large: 1.125rem;
+  --text-section: 1.25rem;
+  --text-title: 1.5rem;
+  --text-display: 2rem;
+
+  --radius: 0.5rem;
+  --radius-large: 0.75rem;
+
+  --motion-duration: 180ms;
+  --shadow-raised: 0 0.5rem 1.5rem -0.5rem rgb(15 23 37 / 22%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}
+
+:is(h1, h2, h3) {
+  color: var(--color-heading);
+}
+
+h1 {
+  letter-spacing: -0.02em;
+}
+
+.ui-icon {
+  stroke-width: 1.75;
+}
+
+.ui-button {
+  font-size: 0.9375rem;
+}
+
+.ui-button .ui-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ui-button-icon .ui-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ui-notice,
+.ui-matching-options,
+.ui-lesson blockquote {
+  --color-text-muted: var(--color-text-soft);
+}
+
+.ui-notice[data-tone="warning"],
+.ui-notice[data-tone="danger"],
+.ui-notice[data-tone="success"] {
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+}
+
+.ui-ring .ui-ring-value {
+  stroke: var(--color-success);
+}
+
+@media (hover: hover) {
+  .ui-list-item:has(.ui-list-title a):hover {
+    background: var(--color-background);
+  }
+}
+
+.ui-list-item:has(.ui-list-title a:active) {
+  background: var(--color-background);
+}
+
+/* Questions */
+
+.ui-question-prompt,
+.ui-matching-instructions {
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.ui-choices {
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.ui-choice {
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+}
+
+@media (hover: hover) {
+  .ui-choice:has(:enabled:not(:checked)):hover {
+    border-color: var(--color-control);
+    background: var(--color-background);
+  }
+}
+
+.ui-choice:has(:enabled:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+:is(.ui-choice, .ui-letter) :checked + .ui-lozenge {
+  --mark: var(--color-primary);
+
+  border-color: var(--mark);
+  color: var(--color-on-primary);
+}
+
+:is(.ui-choice, .ui-letter) :checked + .ui-lozenge::before {
+  background: var(--mark);
+}
+
+.ui-choice[data-result] :checked + .ui-lozenge {
+  color: var(--color-surface);
+}
+
+.ui-choice[data-result="correct"] :checked + .ui-lozenge {
+  --mark: var(--color-success);
+}
+
+.ui-choice[data-result="wrong"] :checked + .ui-lozenge {
+  --mark: var(--color-danger);
+}
+
+/* In a reviewed matching set the letter is not shaded, so it keeps the color of its result. */
+.ui-letter[data-result="correct"] :checked + .ui-lozenge {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.ui-letter[data-result="wrong"] :checked + .ui-lozenge {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.ui-explanation {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+}
+
+.ui-explanation .ui-explanation-title {
+  margin-block-end: var(--space-1);
+  color: var(--color-text-soft);
+}
+
+.ui-lesson {
+  font-size: 1.0625rem;
+}
+
+.ui-lesson h2 {
+  font-size: var(--text-section);
+}

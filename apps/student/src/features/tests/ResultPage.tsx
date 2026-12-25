@@ -5,7 +5,6 @@ import {
   buttonClass,
   EmptyState,
   ErrorState,
-  Icon,
   LoadingState,
   Matching,
   MultipleChoice,
@@ -15,6 +14,7 @@ import {
 import { type CSSProperties, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
+import { Icon } from '../../app/icons'
 import { readUnsent, writeUnsent } from './answer-sync'
 import { useAttempt } from './api'
 import { pointsMissing, useFacts } from './facts'
@@ -71,7 +71,11 @@ function Result({ attempt }: { attempt: ClosedAttempt }) {
   return (
     <div className="tests">
       <h1>{attempt.title}</h1>
-      <section className="result" aria-label={t('result.title')}>
+      <section
+        className="result"
+        aria-label={t('result.title')}
+        data-passed={result.passed || undefined}
+      >
         <ProgressRing
           label={t('result.score')}
           value={result.score}
@@ -82,6 +86,7 @@ function Result({ attempt }: { attempt: ClosedAttempt }) {
         </ProgressRing>
         <div className="result-text">
           <p className="result-verdict">
+            <Icon name={result.passed === false ? 'target' : 'success'} />
             {result.passed === null
               ? t('result.done')
               : result.passed
@@ -92,9 +97,16 @@ function Result({ attempt }: { attempt: ClosedAttempt }) {
           <p className="tests-note">
             {[facts.dateTime(attempt.startedAt), facts.spent(attempt)].filter(Boolean).join(' · ')}
           </p>
-          <Link className={buttonClass()} to={`/practice/tests/${attempt.assessmentId}`}>
-            {t('result.back')}
-          </Link>
+          <div className="result-actions">
+            <Link className={buttonClass()} to={`/practice/tests/${attempt.assessmentId}`}>
+              {t('result.back')}
+            </Link>
+            {attempt.questions.some(isMistake) && (
+              <Link className={buttonClass('quiet')} to="/practice/mistakes">
+                {t('mistakes.open', { ns: 'review' })}
+              </Link>
+            )}
+          </div>
         </div>
       </section>
       {attempt.status === 'expired' && <Notice>{t('result.expired')}</Notice>}

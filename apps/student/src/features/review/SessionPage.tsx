@@ -4,13 +4,13 @@ import {
   buttonClass,
   EmptyState,
   ErrorState,
-  Icon,
   LoadingState,
   SuccessState,
 } from '@exam-prep/ui/components'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { Icon } from '../../app/icons'
 import { hasCode, type Session, useCardSession } from './api'
 import { CardRun, type RunResult } from './CardRun'
 

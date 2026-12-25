@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { RowIcon } from '../../app/icons'
 import { isMissing, useModule } from '../catalog/api'
 import { BackLink } from '../catalog/BackLink'
 import { ClosedPart } from '../catalog/ClosedPart'
@@ -82,7 +83,10 @@ function LessonContent({ lesson }: { lesson: LessonView }) {
           <>
             <h2>{t('next')}</h2>
             <List>
-              <ListItem title={<Link to={`/learn/lessons/${next.id}`}>{next.title}</Link>} />
+              <ListItem
+                start={<RowIcon name="learn" />}
+                title={<Link to={`/learn/lessons/${next.id}`}>{next.title}</Link>}
+              />
             </List>
           </>
         )}

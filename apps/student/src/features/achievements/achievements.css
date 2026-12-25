@@ -34,17 +34,18 @@
   gap: var(--space-2) var(--space-4);
   min-height: var(--control-size);
   padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
-  background: var(--color-surface-muted);
+  background: var(--color-surface);
   color: inherit;
   font-weight: 550;
   text-decoration: none;
-  transition: background-color var(--motion-duration);
+  transition: border-color var(--motion-duration);
 }
 
 @media (hover: hover) {
   .streak-link:hover {
-    background: var(--color-tonal-hover);
+    border-color: var(--color-control);
   }
 }
 
@@ -57,7 +58,7 @@
 
 .achievements {
   gap: var(--space-6);
-  max-width: 36rem;
+  max-width: var(--page-width);
 }
 
 .app-main .achievements > h1,
@@ -100,7 +101,7 @@
 }
 
 .achievements-badges > h2 {
-  font-size: var(--text-body);
+  font-size: var(--text-section);
   font-weight: 600;
 }
 

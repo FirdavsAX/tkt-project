@@ -1,8 +1,9 @@
 import { useApi } from '@exam-prep/app-core'
 import { fileLinkSchema, type Resource } from '@exam-prep/contracts/catalog'
-import { Icon, useToast } from '@exam-prep/ui/components'
+import { useToast } from '@exam-prep/ui/components'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../app/icons'
 
 const megabyte = 1024 * 1024
 
@@ -56,7 +57,7 @@ function FileButton({ lessonId, resource }: { lessonId: string; resource: Resour
       {download.isPending ? (
         <span className="ui-spinner" aria-hidden="true" />
       ) : (
-        <Icon name="arrow" />
+        <Icon name="download" />
       )}
     </button>
   )

@@ -3,6 +3,7 @@ import { List, ListItem } from '@exam-prep/ui/components'
 import { type ReactNode, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { RowIcon } from '../../app/icons'
 import { DeleteAccount, SignOut } from './Account'
 import { Devices } from './Devices'
 import { Notifications } from './Notifications'
@@ -19,7 +20,10 @@ export function ProfilePage({ session }: { session: IdentitySession }) {
       <div className="profile">
         {name && <p className="profile-name">{name}</p>}
         <List>
-          <ListItem title={<Link to="/profile/achievements">{tAchievements('title')}</Link>} />
+          <ListItem
+            start={<RowIcon name="achievements" />}
+            title={<Link to="/profile/achievements">{tAchievements('title')}</Link>}
+          />
         </List>
         <Section title={t('preferences')}>
           <LanguageField />

@@ -3,7 +3,9 @@ import type { AttemptSummary, StudentAssessment } from '@exam-prep/contracts/ass
 import { Badge, buttonClass, EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
+import { Icon, RowIcon } from '../../app/icons'
 import { ClosedPart } from '../catalog/ClosedPart'
+import { splitTitle } from '../catalog/ModuleTitle'
 import { useDueCards, useModules, useRecentAttempts, useTests } from './api'
 import { useFacts } from './facts'
 import { attemptPath } from './steps'
@@ -20,6 +22,7 @@ export function PracticePage() {
         <h1>{t('title')}</h1>
         {attempts.data && attempts.data.length > 0 && (
           <Link className="tests-link" to="/practice/history">
+            <Icon name="history" />
             {t('history')}
           </Link>
         )}
@@ -63,6 +66,7 @@ function Cards() {
   return (
     <List>
       <ListItem
+        start={<RowIcon name="cards" />}
         title={<Link to="/practice/cards">{t('title')}</Link>}
         note={due.data ? t('due', { count: due.data }) : undefined}
       />
@@ -78,11 +82,14 @@ function Modules({ modules, attempts }: { modules: Module[]; attempts: AttemptSu
     modules.find(({ hasAccess }) => hasAccess) ??
     modules[0]
   if (!current) return <EmptyState title={t('empty')} description={t('emptyHint')} />
+  // Whole titles do not fit side by side, so the tabs take the numbers when each has its own.
+  const labels = modules.map(({ title }) => splitTitle(title)[0])
+  const isShort = labels.every(Boolean) && new Set(labels).size === modules.length
   return (
     <>
       {modules.length > 1 && (
         <nav className="ui-tabs" aria-label={t('modules')}>
-          {modules.map(({ id, title }) => (
+          {modules.map(({ id, title }, index) => (
             <Link
               key={id}
               to={`/practice?module=${id}`}
@@ -90,10 +97,13 @@ function Modules({ modules, attempts }: { modules: Module[]; attempts: AttemptSu
               preventScrollReset
               aria-current={id === current.id ? 'page' : undefined}
             >
-              {title}
+              {isShort ? labels[index] : title}
             </Link>
           ))}
         </nav>
+      )}
+      {modules.length > 1 && isShort && (
+        <p className="tests-module">{splitTitle(current.title)[1]}</p>
       )}
       <ModuleTests key={current.id} module={current} attempts={attempts} />
     </>
@@ -147,6 +157,7 @@ function TestList({
           return (
             <ListItem
               key={test.id}
+              start={<RowIcon name={test.kind === 'mock' ? 'mock' : 'practice'} />}
               title={<Link to={`/practice/tests/${test.id}`}>{test.title}</Link>}
               note={[
                 facts.questions(test.questionCount),

@@ -13,5 +13,9 @@
   "cards": "Kartalarni takrorlash",
   "cardsDue": "Takrorlanadigan kartalar: {{value}}",
   "allDone": "Hamma darslar tugatilgan",
-  "allDoneHint": "Istalgan darsni qayta ochishingiz mumkin."
+  "allDoneHint": "Istalgan darsni qayta ochishingiz mumkin.",
+  "practice": "Mashq",
+  "tests": "Testlar va mock imtihonlar",
+  "recent": "Soʻnggi testlar",
+  "allTests": "Barcha testlar tarixi"
 }

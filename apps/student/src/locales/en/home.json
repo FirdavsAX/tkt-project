@@ -13,5 +13,9 @@
   "cards": "Review your flashcards",
   "cardsDue": "Cards to review: {{value}}",
   "allDone": "All lessons are completed",
-  "allDoneHint": "You can open any lesson again."
+  "allDoneHint": "You can open any lesson again.",
+  "practice": "Practice",
+  "tests": "Tests and mock exams",
+  "recent": "Recent tests",
+  "allTests": "All test history"
 }

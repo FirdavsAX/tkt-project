@@ -1,19 +1,22 @@
 import { QueryContent, useUser } from '@exam-prep/app-core'
 import type { NextStep } from '@exam-prep/contracts/learning-progress'
-import { buttonClass, EmptyState, Icon } from '@exam-prep/ui/components'
+import { buttonClass, EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { Icon, RowIcon } from '../../app/icons'
 import { StreakLink } from '../achievements/StreakLink'
 import { useCourses } from '../catalog/api'
 import { type Module, ModuleList } from '../catalog/ModuleList'
 import { useNextSteps, useProgress } from '../catalog/progress'
+import { AttemptRow } from '../tests/AttemptRow'
+import { useRecentAttempts } from '../tests/api'
 
 export function HomePage() {
   const { t } = useTranslation('home')
   const { name } = useUser()
   const courses = useCourses()
   return (
-    <div className="catalog">
+    <div className="catalog home-page">
       <h1>{t('hello', { name })}</h1>
       <QueryContent query={courses}>
         {(data) => <HomeContent modules={data.courses.flatMap(({ modules }) => modules)} />}
@@ -28,12 +31,11 @@ function HomeContent({ modules }: { modules: Module[] }) {
   const own = modules.filter(({ hasAccess }) => hasAccess)
   if (modules.length === 0) return <EmptyState title={t('empty')} description={t('emptyHint')} />
   return (
-    <>
-      <StreakLink />
+    <div className="home">
       <section className="home-next" aria-busy={steps.isPending || undefined}>
         <QueryContent query={steps}>
-          {({ steps: [first, ...others] }) =>
-            first ? <MainStep step={first} others={others} modules={modules} /> : <NothingLeft />
+          {({ steps: [first] }) =>
+            first ? <MainStep step={first} modules={modules} /> : <NothingLeft />
           }
         </QueryContent>
       </section>
@@ -46,24 +48,73 @@ function HomeContent({ modules }: { modules: Module[] }) {
           </Link>
         )}
       </section>
-    </>
+      <aside className="home-side">
+        <StreakLink />
+        <Practice steps={steps.data?.steps ?? []} />
+        <RecentTests />
+      </aside>
+    </div>
+  )
+}
+
+/** The other ways to go on, each one tap away. */
+function Practice({ steps }: { steps: NextStep[] }) {
+  const { t } = useTranslation('home')
+  const due = steps.find((step) => step.type === 'review_cards')
+  return (
+    <section className="catalog-section">
+      <h2>{t('practice')}</h2>
+      <List>
+        <ListItem
+          start={<RowIcon name="practice" />}
+          title={<Link to="/practice">{t('tests')}</Link>}
+        />
+        <ListItem
+          start={<RowIcon name="cards" />}
+          title={
+            <Link to={due ? reviewPath : '/practice/cards'}>
+              {due ? t('cardsDue', { value: due.dueCount }) : t('cards')}
+            </Link>
+          }
+        />
+        <ListItem
+          start={<RowIcon name="mistakes" />}
+          title={<Link to="/practice/mistakes">{t('mistakes.title', { ns: 'review' })}</Link>}
+        />
+      </List>
+    </section>
+  )
+}
+
+const recentCount = 3
+
+/** An extra, so it stays away before the first test and when it did not load. */
+function RecentTests() {
+  const { t } = useTranslation('home')
+  const { data } = useRecentAttempts()
+  if (!data || data.length === 0) return null
+  return (
+    <section className="catalog-section">
+      <h2>{t('recent')}</h2>
+      <List>
+        {data.slice(0, recentCount).map((attempt) => (
+          <AttemptRow key={attempt.id} attempt={attempt} named />
+        ))}
+      </List>
+      {data.length > recentCount && (
+        <Link className={`${buttonClass('quiet')} home-all`} to="/practice/history">
+          {t('allTests')}
+        </Link>
+      )}
+    </section>
   )
 }
 
 const reviewPath = '/practice/review'
 
 /** The server chose it. It is the one main action of the screen. */
-function MainStep({
-  step,
-  others,
-  modules,
-}: {
-  step: NextStep
-  others: NextStep[]
-  modules: Module[]
-}) {
+function MainStep({ step, modules }: { step: NextStep; modules: Module[] }) {
   const { t } = useTranslation('home')
-  const cards = others.find((other) => other.type === 'review_cards')
   const view = describe(step)
 
   function describe(step: NextStep) {
@@ -93,13 +144,8 @@ function MainStep({
       <div className="home-next-actions">
         <Link className={buttonClass('primary')} to={view.to}>
           {view.action}
-          <Icon name="arrow" />
+          <Icon name="forward" />
         </Link>
-        {cards && (
-          <Link className={buttonClass('quiet')} to={reviewPath}>
-            {t('cardsDue', { value: cards.dueCount })}
-          </Link>
-        )}
       </div>
     </>
   )

@@ -6,8 +6,7 @@
 
 .catalog {
   gap: var(--space-6);
-  max-width: 44rem;
-  margin-inline: auto;
+  max-width: var(--page-width);
 }
 
 .catalog-section {
@@ -27,8 +26,9 @@
 }
 
 .catalog-section > h2 {
-  font-size: var(--text-body);
+  font-size: var(--text-section);
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .catalog-lead {
@@ -54,36 +54,140 @@
   }
 }
 
-/* Keeps its place while progress loads. */
-.catalog-ring {
-  flex: none;
-  width: 3rem;
-  height: 3rem;
+.catalog-progress {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 28rem;
 }
 
-.catalog-row-closed {
+.progress-bar {
+  overflow: hidden;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: var(--color-border);
+}
+
+.progress-bar::after {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-success);
+  content: "";
+  scale: var(--share) 1;
+  transform-origin: left;
+  transition: scale var(--motion-duration) var(--ease-out);
+}
+
+/* The number of a module stands above its name. */
+
+.module-label {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* Not drawn but still in the line, so the title is read out as it was written. */
+.module-colon {
+  font-size: 0;
+}
+
+h1 > .module-label {
+  font-size: var(--text-body);
+}
+
+.module-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  transition: border-color var(--motion-duration);
+}
+
+.module-card > a {
+  color: var(--color-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+/* The link covers the card. */
+.module-card > a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.module-card > a:focus-visible {
+  outline: none;
+}
+
+.module-card > a:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.module-note,
+.module-closed {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.module-closed {
   display: flex;
   align-items: center;
   gap: var(--space-1);
 }
 
-.catalog-row-closed .ui-icon {
+.module-closed > .ui-icon {
   width: 1rem;
   height: 1rem;
+}
+
+/* Keeps its place while progress loads, and stands at the same height in every card of a row. */
+.module-state {
+  display: grid;
+  align-content: end;
+  flex: 1;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding-block-start: var(--space-2);
 }
 
 .catalog-number {
   display: grid;
   flex: none;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .catalog-number[data-completed="true"] {
+  border-color: transparent;
   background: var(--color-success-soft);
   color: var(--color-success);
 }
@@ -94,6 +198,14 @@
 }
 
 @media (hover: hover) {
+  .module-card:hover {
+    border-color: var(--color-control);
+  }
+
+  .catalog-back:hover {
+    color: var(--color-accent);
+  }
+
   .catalog-back:hover .ui-icon {
     translate: -0.25rem 0;
   }
@@ -119,7 +231,6 @@
 }
 
 .catalog-back .ui-icon {
-  rotate: 90deg;
   transition: translate var(--motion-duration) ease-out;
 }
 
@@ -134,7 +245,7 @@
 
 .catalog-closed > .ui-icon {
   margin-block-start: 0.125rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-soft);
 }
 
 .catalog-closed > .ui-button {

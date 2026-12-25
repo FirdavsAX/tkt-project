@@ -4,6 +4,7 @@ import { List, ListItem } from '@exam-prep/ui/components'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { RowIcon } from '../../app/icons'
 
 /** An extra to the lesson, so it stays away when there is nothing or it did not load. */
 export function LessonDecks({ lessonId, moduleId }: { lessonId: string; moduleId: string }) {
@@ -23,6 +24,7 @@ export function LessonDecks({ lessonId, moduleId }: { lessonId: string; moduleId
         {decks.map(({ id, title, cardCount }) => (
           <ListItem
             key={id}
+            start={<RowIcon name="cards" />}
             title={<Link to={`/practice/decks/${id}`}>{title}</Link>}
             note={t('cards', { value: cardCount })}
           />
