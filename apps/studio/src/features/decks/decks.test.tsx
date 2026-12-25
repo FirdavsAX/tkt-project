@@ -102,10 +102,10 @@ beforeEach(() => {
         },
       ],
     }),
-    [`GET /v1/catalog/modules/${moduleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${moduleId}/topics`]: () => ({
       topics: [{ id: topicId, title: 'Grammar' }],
     }),
-    [`GET /v1/catalog/modules/${moduleId}/lessons`]: () => ({
+    [`GET /v1/catalog/studio/modules/${moduleId}/lessons`]: () => ({
       lessons: [
         { id: lessonId, status: 'draft', title: 'Nouns', masteryPercent: 65, hasDraft: true },
       ],

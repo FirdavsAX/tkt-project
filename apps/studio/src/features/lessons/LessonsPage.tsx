@@ -81,7 +81,7 @@ function LessonTable({ moduleId, lessons }: { moduleId: string; lessons: Lesson[
   const [showsArchived, setShowsArchived] = useState(false)
   const reorder = useReorder<StudioLessonList>(
     lessonsKey(moduleId),
-    `/v1/catalog/modules/${moduleId}/lesson-order`,
+    `/v1/catalog/studio/modules/${moduleId}/lesson-order`,
     (data, ids) => ({ lessons: inOrder(data.lessons, ids) }),
   )
   const visible = lessons.filter(({ status }) => showsArchived || status !== 'archived')
@@ -174,7 +174,10 @@ function CreateDialog({
   const [checked, setChecked] = useState(false)
   const create = useChange(
     (body: unknown) =>
-      api(createdSchema, `/v1/catalog/modules/${moduleId}/lessons`, { method: 'POST', body }),
+      api(createdSchema, `/v1/catalog/studio/modules/${moduleId}/lessons`, {
+        method: 'POST',
+        body,
+      }),
     { inDialog: true, onDone: ({ id }) => void navigate(`/lessons/${id}`) },
   )
   const parsed = createLessonSchema.safeParse({ title, masteryPercent: toNumber(mastery) })

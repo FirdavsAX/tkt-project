@@ -108,10 +108,10 @@ beforeEach(() => {
         },
       ],
     }),
-    [`GET /v1/catalog/modules/${moduleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${moduleId}/topics`]: () => ({
       topics: [{ id: topicId, title: 'Nouns' }],
     }),
-    [`GET /v1/catalog/modules/${otherModuleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${otherModuleId}/topics`]: () => ({
       topics: [{ id: otherTopicId, title: 'Planning' }],
     }),
     'GET /v1/question-bank/tags': () => ({ items: [] }),

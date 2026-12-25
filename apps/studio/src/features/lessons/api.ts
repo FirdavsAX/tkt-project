@@ -19,7 +19,7 @@ export function useLessons(moduleId: string) {
   return useQuery({
     queryKey: lessonsKey(moduleId),
     queryFn: moduleId
-      ? () => api(studioLessonListSchema, `/v1/catalog/modules/${moduleId}/lessons`)
+      ? () => api(studioLessonListSchema, `/v1/catalog/studio/modules/${moduleId}/lessons`)
       : skipToken,
   })
 }
@@ -28,7 +28,7 @@ export function useLesson(id: string) {
   const api = useApi()
   return useQuery({
     queryKey: [...builderKey, 'lesson', id],
-    queryFn: () => api(studioLessonSchema, `/v1/catalog/lessons/${id}`),
+    queryFn: () => api(studioLessonSchema, `/v1/catalog/studio/lessons/${id}`),
   })
 }
 
@@ -37,7 +37,7 @@ export function useLessonPreview(id: string, versionId: string | null) {
   const query = versionId ? `?${new URLSearchParams({ versionId })}` : ''
   return useQuery({
     queryKey: [...builderKey, 'lesson-preview', id, versionId],
-    queryFn: () => api(lessonViewSchema, `/v1/catalog/lessons/${id}/preview${query}`),
+    queryFn: () => api(lessonViewSchema, `/v1/catalog/studio/lessons/${id}/preview${query}`),
   })
 }
 
