@@ -1,7 +1,6 @@
 {
   "welcomeTitle": "Welcome, {{name}}",
   "welcomeTitleNoName": "Welcome",
-  "videos": "All video lessons are free.",
   "order": "Modules come in a recommended order, but you can start with any of them.",
   "mistakes": "A failed test never locks the next lesson. You see your mistakes and review them.",
   "dataTitle": "Your data",
