@@ -171,9 +171,9 @@ test('edits a course without touching its short name', async () => {
 
 test('keeps the dialog and its text when saving fails', async () => {
   answers[`PATCH ${studio}/modules/${firstId}`] = () => refuse(403, 'forbidden')
-  await open()
-  await screen.findByRole('heading', { name: 'Grammar' })
-  click('Edit: First')
+  await open(modulePage)
+  await screen.findByRole('heading', { name: 'First' })
+  click('Edit the module')
   type('Title', 'New name')
   submit('Save')
   await dialog().findByText('You are not allowed to do this.')

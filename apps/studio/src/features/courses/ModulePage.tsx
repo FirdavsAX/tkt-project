@@ -51,7 +51,6 @@ function ModuleView({ module, courseTitle }: { module: Module; courseTitle: stri
         </Link>
       </div>
       <h2>{t('topics.title')}</h2>
-      <p className="builder-note">{t('topics.note')}</p>
       <Loaded query={topics}>
         {(data) => (
           <>
@@ -84,15 +83,17 @@ function TopicList({ moduleId, topics }: { moduleId: string; topics: Topic[] }) 
       <ol className="builder-list">
         {topics.map((topic, index) => (
           <li key={topic.id}>
-            <span className="builder-tight">{topic.title}</span>
-            <span className="builder-tools">
-              <Button
-                variant="quiet"
+            <span className="builder-tight">
+              <button
+                type="button"
+                className="builder-link"
                 aria-label={t('editNamed', { name: topic.title })}
                 onClick={() => setRenaming(topic)}
               >
-                {t('change')}
-              </Button>
+                {topic.title}
+              </button>
+            </span>
+            <span className="builder-tools">
               <MoveButtons
                 name={topic.title}
                 index={index}

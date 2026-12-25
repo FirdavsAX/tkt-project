@@ -1,6 +1,5 @@
 {
   "title": "Kurslar",
-  "note": "Yangi kurs, modul va ularning tartibi oʻquvchilarga darhol koʻrinadi. Kurs va modulni oʻchirib boʻlmaydi, faqat tahrirlash mumkin.",
   "empty": "Hali kurs yoʻq",
   "emptyHint": "Birinchi kursni yarating.",
   "noModules": "Bu kursda hali modul yoʻq.",
@@ -9,8 +8,7 @@
   "editNamed": "Tahrirlash: {{name}}",
   "createModuleIn": "Yangi modul: {{name}}",
   "openLessons": "Modul darslari",
-  "slugHint": "Tizim uchun nom: kichik lotin harflari, raqam va defis. Keyin oʻzgartirib boʻlmaydi.",
-  "descriptionHint": "Oʻquvchiga koʻrinadi. Boʻsh qoldirsa ham boʻladi.",
+  "slugHint": "Kichik lotin harflari, raqam va defis. Keyin oʻzgarmaydi.",
   "create": {
     "course": "Yangi kurs",
     "module": "Yangi modul"
@@ -27,7 +25,6 @@
   },
   "topics": {
     "title": "Mavzular",
-    "note": "Savol va darslar shu mavzularga bogʻlanadi. Nomini oʻzgartirsangiz, bogʻlanishlar saqlanadi.",
     "empty": "Bu modulda hali mavzu yoʻq",
     "emptyHint": "Birinchi mavzuni pastda qoʻshing.",
     "new": "Yangi mavzu",
@@ -43,5 +40,6 @@
     "slug": "Kichik lotin harflari va raqam yozing, soʻzlarni bitta defis bilan ajrating.",
     "freeSlug": "Bu qisqa nom band. Boshqasini yozing.",
     "freeTopic": "Bu modulda shunday mavzu bor. Boshqa nom yozing."
-  }
+  },
+  "createNote": "Oʻquvchilarga darhol koʻrinadi, keyin oʻchirib boʻlmaydi."
 }

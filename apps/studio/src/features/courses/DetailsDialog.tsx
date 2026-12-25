@@ -87,12 +87,12 @@ export function DetailsDialog({ target, onClose }: { target: Target; onClose: ()
       )}
       <TextAreaField
         label={t('fields.description')}
-        hint={t('descriptionHint')}
         maxLength={2000}
         rows={4}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
+      {!item && <p className="builder-note">{t('createNote')}</p>}
     </FormDialog>
   )
 }

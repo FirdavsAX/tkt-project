@@ -14,7 +14,6 @@ export function CoursesPage() {
   return (
     <div className="builder-stack">
       <h1>{t('title')}</h1>
-      <p className="builder-note builder-reading">{t('note')}</p>
       <div>
         <Button
           variant="primary"
@@ -42,31 +41,24 @@ export function CoursesPage() {
 
 function CourseCard({ course, onOpen }: { course: Course; onOpen: (target: Target) => void }) {
   const { t } = useTranslation('courses')
-  const { id, title, slug, description, modules } = course
+  const { id, title, description, modules } = course
   const reorder = useModuleOrder(id)
   const ids = modules.map((module) => module.id)
   return (
     <section className="builder-card" aria-label={title}>
-      <div className="builder-tight">
-        <h2>{title}</h2>
-        <p className="builder-note">{slug}</p>
-        {description && <p className="builder-text">{description}</p>}
-      </div>
       <div className="builder-row">
-        <Button
-          aria-label={t('createModuleIn', { name: title })}
-          onClick={() => onOpen({ kind: 'module', courseId: id })}
-        >
-          {t('create.module')}
-        </Button>
-        <Button
-          variant="quiet"
-          aria-label={t('editNamed', { name: title })}
-          onClick={() => onOpen({ kind: 'course', item: course })}
-        >
-          {t('change')}
-        </Button>
+        <h2>{title}</h2>
+        <span className="builder-tools">
+          <Button
+            variant="quiet"
+            aria-label={t('editNamed', { name: title })}
+            onClick={() => onOpen({ kind: 'course', item: course })}
+          >
+            {t('change')}
+          </Button>
+        </span>
       </div>
+      {description && <p className="builder-text builder-reading">{description}</p>}
       {modules.length === 0 ? (
         <p className="builder-note">{t('noModules')}</p>
       ) : (
@@ -77,16 +69,9 @@ function CourseCard({ course, onOpen }: { course: Course; onOpen: (target: Targe
                 <Link className="builder-link" to={`/courses/modules/${module.id}`}>
                   {module.title}
                 </Link>
-                <span className="builder-note">{module.description ?? module.slug}</span>
+                {module.description && <span className="builder-note">{module.description}</span>}
               </span>
               <span className="builder-tools">
-                <Button
-                  variant="quiet"
-                  aria-label={t('editNamed', { name: module.title })}
-                  onClick={() => onOpen({ kind: 'module', item: module })}
-                >
-                  {t('change')}
-                </Button>
                 <MoveButtons
                   name={module.title}
                   index={index}
@@ -98,6 +83,14 @@ function CourseCard({ course, onOpen }: { course: Course; onOpen: (target: Targe
           ))}
         </ol>
       )}
+      <div>
+        <Button
+          aria-label={t('createModuleIn', { name: title })}
+          onClick={() => onOpen({ kind: 'module', courseId: id })}
+        >
+          {t('create.module')}
+        </Button>
+      </div>
     </section>
   )
 }
