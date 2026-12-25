@@ -1,0 +1,60 @@
+/* Keeps its height while the lesson loads, so the list below does not jump. */
+.home-next {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-2);
+  min-height: 13rem;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.home-next > .ui-state {
+  justify-self: center;
+  padding-block: 0;
+}
+
+.home-next :is(h2, p) {
+  margin: 0;
+}
+
+.home-next > h2 {
+  font-size: clamp(var(--text-title), 5vw, var(--text-display));
+  font-weight: 650;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.home-next-module {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.home-next > .ui-button {
+  margin-block-start: var(--space-4);
+}
+
+.home-next > .ui-button .ui-icon {
+  rotate: -90deg;
+  transition: translate var(--motion-duration) ease-out;
+}
+
+.home-all {
+  justify-self: start;
+  margin-inline-start: calc(var(--space-4) * -1);
+}
+
+@media (hover: hover) {
+  .home-next > .ui-button:hover .ui-icon {
+    translate: 0.25rem 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .home-next > .ui-button {
+    width: 100%;
+  }
+}

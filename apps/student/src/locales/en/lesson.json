@@ -1,0 +1,23 @@
+{
+  "module": "Module",
+  "next": "Next lesson",
+  "glossary": "Glossary",
+  "closed": "The explanation, glossary and files of this lesson appear when the module is open.",
+  "empty": "This lesson has no material yet",
+  "emptyHint": "It will appear here when it is added.",
+  "missing": "Lesson not found",
+  "files": {
+    "title": "Files",
+    "size": "{{value}} MB",
+    "failed": "The file did not open. Try again in a moment."
+  },
+  "video": {
+    "player": "Video: {{title}}",
+    "unavailable": "This video cannot be played now",
+    "unavailableHint": "Try opening it on YouTube. If that fails, report the issue with the button below.",
+    "network": "The video did not load",
+    "networkHint": "Check your connection and try again.",
+    "retry": "Try again",
+    "onYouTube": "Open on YouTube"
+  }
+}

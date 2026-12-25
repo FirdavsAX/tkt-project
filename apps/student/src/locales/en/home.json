@@ -1,3 +1,11 @@
 {
-  "title": "Home"
+  "hello": "Hello, {{name}}",
+  "continue": "Continue learning",
+  "start": "Start learning",
+  "ownModules": "My modules",
+  "modules": "Modules",
+  "allModules": "All modules",
+  "noLessons": "Lessons are coming soon",
+  "empty": "No modules yet",
+  "emptyHint": "New modules will appear here."
 }

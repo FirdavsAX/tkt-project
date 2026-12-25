@@ -1,0 +1,14 @@
+{
+  "title": "Oʻrganish",
+  "closed": "Videolar bepul, qolgan qismi yopiq",
+  "moduleClosed": "Video darslar hamma uchun bepul. Tushuntirish, fayl va testlar modul ochilgach koʻrinadi.",
+  "open": "Modulni ochish",
+  "current": "oxirgi ochilgan dars",
+  "allModules": "Barcha modullar",
+  "noLessons": "Bu modulda hali dars yoʻq",
+  "noLessonsHint": "Yangi darslar shu yerda paydo boʻladi.",
+  "moduleMissing": "Modul topilmadi",
+  "missingHint": "Havola eskirgan yoki notoʻgʻri boʻlishi mumkin.",
+  "empty": "Hozircha modul yoʻq",
+  "emptyHint": "Yangi modullar shu yerda paydo boʻladi."
+}

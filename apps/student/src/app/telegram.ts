@@ -18,6 +18,8 @@ export type TelegramWebApp = {
     setItem(key: string, value: string, callback: (error: unknown) => void): void
     removeItem(key: string, callback: (error: unknown) => void): void
   }
+  /** From version 6.1. Opens the address in the browser, outside Telegram. */
+  openLink?(url: string): void
   setHeaderColor(color: string): void
   setBackgroundColor(color: string): void
   setBottomBarColor(color: string): void

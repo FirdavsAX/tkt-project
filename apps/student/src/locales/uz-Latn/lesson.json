@@ -1,0 +1,23 @@
+{
+  "module": "Modul",
+  "next": "Keyingi dars",
+  "glossary": "Lugʻat",
+  "closed": "Bu darsning tushuntirishi, lugʻati va fayllari modul ochilgach koʻrinadi.",
+  "empty": "Bu darsda hali material yoʻq",
+  "emptyHint": "Material qoʻshilgach shu yerda koʻrinadi.",
+  "missing": "Dars topilmadi",
+  "files": {
+    "title": "Fayllar",
+    "size": "{{value}} MB",
+    "failed": "Fayl ochilmadi. Birozdan keyin qayta urinib koʻring."
+  },
+  "video": {
+    "player": "Video: {{title}}",
+    "unavailable": "Bu video hozir ochilmayapti",
+    "unavailableHint": "Uni YouTube’da ochib koʻring. Ochilmasa, pastdagi tugma orqali xabar bering.",
+    "network": "Video yuklanmadi",
+    "networkHint": "Internet aloqasini tekshirib, qayta urinib koʻring.",
+    "retry": "Qayta urinish",
+    "onYouTube": "YouTube’da ochish"
+  }
+}
