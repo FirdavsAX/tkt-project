@@ -3,6 +3,7 @@ import {
   bigint,
   boolean,
   check,
+  date,
   index,
   integer,
   jsonb,
@@ -24,6 +25,8 @@ export const notificationSettings = pgTable('notification_settings', {
   /** Telegram lets the bot write only after the student allows it. */
   botAllowed: boolean().notNull().default(false),
   remindersEnabled: boolean().notNull().default(false),
+  /** The student's calendar day of the last reminder, so a second one never leaves that day. */
+  lastRemindedOn: date({ mode: 'string' }),
   updatedAt: updatedAt(),
 })
 
