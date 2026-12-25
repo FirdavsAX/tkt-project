@@ -11,7 +11,6 @@ tables="select schemaname || '.' || tablename from pg_tables where schemaname in
 
 # Only the app's schemas: Neon may add its own, which another server cannot restore.
 pg_dump "$SOURCE_URL" --format custom --no-owner --no-privileges --schema public --schema drizzle --file "$file"
-psql "$TARGET_URL" -Xqc 'drop schema if exists public cascade'
 "$(dirname "$0")/restore.sh" "$file"
 
 # Separate assignments, because a failing query inside a test would not stop the script.

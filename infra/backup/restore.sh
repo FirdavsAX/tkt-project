@@ -11,4 +11,6 @@ if [ "$tables" != 0 ]; then
   exit 1
 fi
 
+# Every new database has this schema, and the file creates it again. Fails if anything is left in it.
+psql "$TARGET_URL" -Xqc 'drop schema if exists public'
 pg_restore --dbname "$TARGET_URL" --single-transaction --exit-on-error --no-owner --no-privileges "$file"

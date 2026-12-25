@@ -50,8 +50,10 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
 
+      # The step limits end a hanging step while the job can still report it.
       - name: Export and restore into an empty database
         if: steps.secrets.outputs.ready
+        timeout-minutes: 8
         env:
           SOURCE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
           TARGET_URL: postgresql://postgres:local@localhost:5432/postgres
@@ -61,6 +63,7 @@ jobs:
 
       - name: Store
         if: steps.secrets.outputs.ready
+        timeout-minutes: 5
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -72,7 +75,7 @@ jobs:
 
       # GitHub's own email about a scheduled run goes to whoever last changed the schedule.
       - name: Tell the owner
-        if: failure()
+        if: failure() || cancelled()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
