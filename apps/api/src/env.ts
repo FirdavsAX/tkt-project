@@ -5,8 +5,11 @@ export interface Env {
   /** Where errors are reported. Set by the deploy. Not a secret. */
   SENTRY_DSN?: string
   DATABASE_URL: string
-  /** Private lesson files. Students reach them only through signed links. */
-  FILES: R2Bucket
+  /**
+   * Private lesson files. Students reach them only through signed links. Missing while
+   * the environment has no bucket: uploads are then refused.
+   */
+  FILES?: R2Bucket
   /** Signs file links. At least 32 characters. */
   FILE_LINK_SECRET: string
   /** Secret. Signs access and refresh tokens. Changing it signs everybody out. */

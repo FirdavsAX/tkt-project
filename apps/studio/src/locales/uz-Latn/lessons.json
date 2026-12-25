@@ -151,6 +151,7 @@
     "topic_not_in_module": "Modulda bunday mavzu yoʻq. Boshqasini tanlang.",
     "lesson_not_in_module": "Modulda bunday dars yoʻq.",
     "resource_not_found": "Fayllardan biri endi mavjud emas. Uni olib tashlab, qayta yuklang.",
+    "file_storage_off": "Fayl yuklash hali yoqilmagan.",
     "nothing_to_publish": "Chop etiladigan oʻzgarish yoʻq.",
     "question_not_in_module": "Bu savol boshqa modulga tegishli.",
     "question_already_in_deck": "Bu savol toʻplamda bor.",

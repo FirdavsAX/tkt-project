@@ -5,6 +5,7 @@ import { notFound } from '../../../core/errors'
 import { schema } from '../../../db'
 import type { Env } from '../../../env'
 import { signFileLink } from '../domain/file-link'
+import { catalogError } from './errors'
 
 const { resources } = schema
 
@@ -13,16 +14,18 @@ export async function saveResource(
   file: { title: string; fileName: string; contentType: string; body: ReadableStream },
   userId: string,
 ): Promise<Resource> {
+  const bucket = env.FILES
+  if (!bucket) throw catalogError(409, 'file_storage_off', 'File storage is not switched on')
   const id = crypto.randomUUID()
   const objectKey = `resources/${id}`
   const { title, fileName, contentType, body } = file
-  const stored = await env.FILES.put(objectKey, body, { httpMetadata: { contentType } })
+  const stored = await bucket.put(objectKey, body, { httpMetadata: { contentType } })
   try {
     const saved = { id, title, fileName, contentType, sizeBytes: stored.size }
     await db.insert(resources).values({ ...saved, objectKey, createdBy: userId })
     return saved
   } catch (error) {
-    await env.FILES.delete(objectKey)
+    await bucket.delete(objectKey)
     throw error
   }
 }

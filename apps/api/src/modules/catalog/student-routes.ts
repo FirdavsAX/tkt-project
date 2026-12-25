@@ -148,7 +148,7 @@ studentRoutes.openapi(
       throw catalogError(403, 'file_link_expired', 'The link no longer works')
     }
     const resource = await findResource(c.var.db, resourceId)
-    const file = await c.env.FILES.get(resource.objectKey)
+    const file = await c.env.FILES?.get(resource.objectKey)
     if (!file) throw notFound()
     return c.body(file.body, 200, {
       ...fileHeaders(resource),
