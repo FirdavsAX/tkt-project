@@ -74,6 +74,14 @@ function answer(route: string, url: URL): unknown {
     const counts = { cardCount: 12, newCount: 12, dueCount: 0 }
     return { hasAccess: true, decks: [{ ...deck, ...counts, title: 'Terms', description: null }] }
   }
+  if (route === 'GET /v1/assessment/assessments') {
+    const test = { id: uuid(80), kind: 'practice', moduleId: uuid(1), title: 'Word test' }
+    const limits = { timeLimitMinutes: null, attemptLimit: null, attemptWindowHours: null }
+    const state = { hasAccess: true, activeAttemptId: null, nextAttemptAt: null }
+    const target = { passScore: null, passPercent: 70, questionCount: 5, description: null }
+    const lessonId = url.searchParams.get('lessonId')
+    return { assessments: [{ ...test, ...limits, ...state, ...target, lessonId }] }
+  }
   if (route === 'GET /v1/learning/progress') {
     const counts = { lessonCount: 3, completedCount: completed.length }
     const tests = { testedCount: 1, masteredCount: mastery?.isMastered ? 1 : 0 }
@@ -194,7 +202,7 @@ test('home opens the step the server chose and offers waiting cards', async () =
   expect(screen.queryByRole('link', { name: /Module 2/ })).toBeNull()
 })
 
-test('home explains a weak test and leads back to its lesson', async () => {
+test('home explains a weak test and leads to it', async () => {
   steps = [
     {
       type: 'retake_test',
@@ -205,8 +213,8 @@ test('home explains a weak test and leads back to its lesson', async () => {
     },
   ]
   await open('/')
-  const link = await screen.findByRole('link', { name: 'Review the lesson' })
-  expect(href(link)).toBe(`/learn/lessons/${uuid(21)}`)
+  const link = await screen.findByRole('link', { name: 'Retake the test' })
+  expect(href(link)).toBe(`/practice/tests/${uuid(80)}`)
   expect(screen.getByText('Test result 55%, 70% needed to master')).toBeDefined()
 })
 
@@ -282,6 +290,9 @@ test('an open lesson shows its content, the next lesson and the report button', 
   expect(requests.some((path) => path.includes('offers'))).toBe(false)
   expect(href(await screen.findByRole('link', { name: 'Terms' }))).toBe(
     `/practice/decks/${uuid(60)}`,
+  )
+  expect(href(await screen.findByRole('link', { name: 'Word test' }))).toBe(
+    `/practice/tests/${uuid(80)}`,
   )
 
   fireEvent.click(screen.getByRole('button', { name: /Handout/ }))

@@ -29,7 +29,7 @@ export function SessionPage() {
           <h1>{title}</h1>
           <Link
             className={`${buttonClass('quiet')} ui-button-icon`}
-            to="/practice"
+            to="/practice/cards"
             aria-label={t('leave')}
           >
             <Icon name="close" />
@@ -78,7 +78,7 @@ function LoadError({
 function BackLink() {
   const { t } = useTranslation('review')
   return (
-    <Link className={buttonClass()} to="/practice">
+    <Link className={buttonClass()} to="/practice/cards">
       {t('back')}
     </Link>
   )

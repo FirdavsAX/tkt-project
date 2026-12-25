@@ -24,5 +24,7 @@
   "finished": "Dars tugatildi",
   "finishFailed": "Saqlanmadi. Qayta urinib koʻring.",
   "decks": "Kartalar",
-  "cards": "{{value}} ta karta"
+  "cards": "{{value}} ta karta",
+  "tests": "Dars testi",
+  "questions": "{{value}} ta savol"
 }
