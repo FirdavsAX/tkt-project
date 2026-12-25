@@ -26,7 +26,7 @@
   "env": {
     "staging": {
       "vars": { "ENVIRONMENT": "staging" },
-      "r2_buckets": [{ "binding": "FILES", "bucket_name": "exam-prep-files-staging" }],
+      // No file storage yet, so uploads are refused. See "Fayl ombori" in infra/README.md.
       "ratelimits": [
         {
           "name": "PUBLIC_RATE_LIMIT",

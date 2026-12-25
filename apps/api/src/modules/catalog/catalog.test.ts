@@ -148,6 +148,7 @@ async function readLesson(lessonId: string, user: CurrentUser): Promise<LessonVi
 function upload(
   headers: Record<string, string> = {},
   query = { title: 'Handout', fileName: "Mavzu (1) 'дарс'.pdf" },
+  bindings = env,
 ) {
   return app.request(
     `/v1/catalog/studio/resources?${new URLSearchParams(query)}`,
@@ -161,7 +162,7 @@ function upload(
       },
       body: 'file',
     },
-    env,
+    bindings,
   )
 }
 
@@ -520,6 +521,16 @@ test('an upload must have an allowed type, size and name', async () => {
   const query = { title: 'Handout', fileName: '../secret.pdf' }
   await expectError(await upload({}, query), 400, 'invalid_request')
   expect(files.size).toBe(0)
+})
+
+test('without file storage an upload is refused and an existing link finds nothing', async () => {
+  const { FILES: _, ...bindings } = env
+  await expectError(await upload({}, undefined, bindings), 409, 'file_storage_off')
+
+  const resource = await newResource()
+  const staff = await call('POST', `/studio/resources/${resource.id}/link`, methodist)
+  const { url } = fileLinkSchema.parse(await staff.json())
+  await expectError(await app.request(url, {}, bindings), 404, 'not_found')
 })
 
 test('a file whose record is not saved does not stay in the storage', async () => {

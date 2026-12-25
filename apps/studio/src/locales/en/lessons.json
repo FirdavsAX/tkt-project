@@ -151,6 +151,7 @@
     "topic_not_in_module": "The module has no such topic. Choose another one.",
     "lesson_not_in_module": "The module has no such lesson.",
     "resource_not_found": "One of the files no longer exists. Remove it and upload it again.",
+    "file_storage_off": "File uploads are not switched on yet.",
     "nothing_to_publish": "There is nothing new to publish.",
     "question_not_in_module": "This question belongs to another module.",
     "question_already_in_deck": "The deck already has this question.",

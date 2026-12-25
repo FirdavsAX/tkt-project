@@ -12,7 +12,7 @@ Cloudflare Workers'da ishlaydigan bitta TypeScript ilova va Neon'dagi PostgreSQL
 | Contractlar | Zod, undan OpenAPI fayli chiqariladi |
 | Baza | Neon'da PostgreSQL (Frankfurt), Drizzle ORM va migratsiyalar |
 | Web ilovalar | React, TypeScript, Vite, TanStack Query |
-| Fayllar | Cloudflare R2. R2 karta so'rasa va karta bo'lmasa, Neon fayl ombori |
+| Fayllar | Cloudflare R2. R2 karta so'rasa va karta bo'lmasa, Neon fayl ombori. Test muhitida fayl ombori hozircha yoqilmagan, fayl yuklash rad etiladi |
 | Video | YouTube ([03](03-content-and-video.md)) |
 | Vositalar (taklif) | pnpm workspace, Biome (lint va format), Vitest, GitHub Actions |
 | Kutubxonalar (taklif) | React Router (ekran manzillari), i18next (tillar), `@hono/zod-openapi` (OpenAPI) |
