@@ -8,6 +8,8 @@ import {
   Button,
   Dialog,
   LessonText,
+  List,
+  ListItem,
   Matching,
   MultipleChoice,
   ProgressRing,
@@ -203,4 +205,26 @@ test('a success toast leaves by itself and a failure stays until closed', () => 
   screen.getByText('Not sent')
   fireEvent.click(screen.getByRole('button', { name: 'Close' }))
   expect(screen.queryByText('Not sent')).toBeNull()
+})
+
+test('a list row names its item and keeps the action apart from the link', () => {
+  show(
+    <List label="Lessons">
+      <ListItem title={<a href="/one">Nouns</a>} note="12 minutes" end={<Button>Remove</Button>} />
+    </List>,
+  )
+  const row = within(screen.getByRole('list', { name: 'Lessons' })).getByRole('listitem')
+  expect(within(row).getByRole('link').textContent).toBe('Nouns')
+  within(row).getByRole('button', { name: 'Remove' })
+})
+
+test('a busy button keeps its name and ignores clicks', () => {
+  const onClick = vi.fn()
+  show(
+    <Button loading onClick={onClick}>
+      Save
+    </Button>,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+  expect(onClick).not.toHaveBeenCalled()
 })

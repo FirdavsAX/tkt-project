@@ -14,7 +14,65 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 550;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--color-text-muted);
+  mask: var(--chevron) center / contain no-repeat;
+  content: "";
+  transition: rotate var(--motion-duration) var(--ease-out);
+}
+
+[open] > summary::after {
+  rotate: 180deg;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    /* Room for the focus outline of what is inside. */
+    overflow-clip-margin: 4px;
+    opacity: 0;
+    transition:
+      height var(--motion-duration) var(--ease-out),
+      opacity var(--motion-duration),
+      content-visibility var(--motion-duration) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
 }
 
 :focus-visible {

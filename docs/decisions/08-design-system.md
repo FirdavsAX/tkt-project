@@ -12,6 +12,9 @@ Mahsulot sokin, premium va professional ish quroli kabi, yaxshi o'quv ilovasidek
 - Animatsiya yengil, 150–250 ms, `prefers-reduced-motion` hisobga olinadi.
 - Accessibility maqsadi WCAG 2.2 AA.
 - Loading, Empty, Error va Success holatlari bitta standartda.
+- Bitta rang bitta ma'noni bildiradi: asosiy tugma, havola, fokus va joriy bo'lim bir xil rangda. Boshqa tugmalar ramkasiz, och fonda turadi.
+- Holat bitta belgi va bitta-ikki so'z bilan ko'rsatiladi. Belgi javob varaqasidagi katakdan olingan: bo'sh katak qoralama, bo'yalgan katak tayyor. Sahifa nomini yoki yonidagi matnni takrorlaydigan label qo'yilmaydi.
+- Animatsiya faqat o'quvchining amaliga javob beradi: tugma bosilganda, katak belgilanganda, bo'lim ochilganda. O'zidan o'zi harakatlanadigan bezak yo'q.
 - Hech narsa bolalarcha yoki o'yinga o'xshash ko'rinmaydi.
 
 ## O'quvchi navigatsiyasi
@@ -24,7 +27,7 @@ Mahsulot sokin, premium va professional ish quroli kabi, yaxshi o'quv ilovasidek
 
 - Barcha rang, shrift, radius va masofalar `packages/ui` ichida token bo'ladi.
 - Mahsulot nomi, ikona va yordam kontakti bitta konfiguratsiya faylidan olinadi.
-- MVP neytral ranglar va oddiy matnli nom bilan chiqadi. Brend qo'shilganda faqat tokenlar va shu fayl o'zgaradi.
+- MVP neytral fon, bitta asosiy rang va oddiy matnli nom bilan chiqadi. Brend qo'shilganda faqat tokenlar va shu fayl o'zgaradi.
 - Vaqtinchalik shrift: Onest. U ilova bilan birga yuklanadi va uch tilning hamma harfini o'z ichiga oladi.
 - Telegram ichida ilova Telegram'ning light yoki dark sozlamasiga moslashadi, o'z ranglarini saqlaydi.
 

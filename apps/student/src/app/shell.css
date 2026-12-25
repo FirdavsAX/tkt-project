@@ -24,7 +24,7 @@
 
 .app-main h1 {
   margin: 0 0 var(--space-6);
-  font-size: var(--text-title);
+  font-size: 1.75rem;
   font-weight: 650;
   line-height: 1.25;
 }
@@ -70,7 +70,7 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: var(--space-1);
+  gap: 0.125rem;
   min-height: var(--tabs-height);
   color: var(--color-text-muted);
   font-size: 0.75rem;
@@ -87,6 +87,23 @@
 
 .shell-tab[aria-current="page"] {
   color: var(--color-accent);
+}
+
+.shell-tab .ui-icon {
+  box-sizing: content-box;
+  padding: 0.125rem var(--space-3);
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--color-accent-soft), var(--color-accent-soft)) center / 0 100% no-repeat;
+  transition: background-size var(--motion-duration) var(--ease-out);
+}
+
+.shell-tab[aria-current="page"] .ui-icon {
+  background-size: 100% 100%;
+}
+
+.shell-tab:active .ui-icon {
+  scale: 0.92;
 }
 
 .preferences {

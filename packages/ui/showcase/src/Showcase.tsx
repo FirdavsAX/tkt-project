@@ -1,12 +1,15 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
+  Badge,
   Button,
   CheckboxField,
   Dialog,
   EmptyState,
   ErrorState,
   LessonText,
+  List,
+  ListItem,
   LoadingState,
   Matching,
   MultipleChoice,
@@ -124,6 +127,24 @@ export function Showcase() {
           <TextAreaField label={t('form.note')} />
           <CheckboxField label={t('form.shuffle')} defaultChecked />
         </div>
+      </Section>
+      <Section title={t('list.title')}>
+        <List>
+          <ListItem
+            title={<a href="#list">{t('list.lesson')}</a>}
+            note={t('list.lessonNote')}
+            start={<ProgressRing label={t('list.lesson')} value={58} size="2.75rem" />}
+          />
+          <ListItem
+            title={t('list.published')}
+            end={<Badge tone="success">{t('list.publishedState')}</Badge>}
+          />
+          <ListItem title={t('list.draft')} end={<Badge>{t('list.draftState')}</Badge>} />
+          <ListItem
+            title={t('list.archived')}
+            end={<Badge tone="muted">{t('list.archivedState')}</Badge>}
+          />
+        </List>
       </Section>
       <Section title={t('table.title')}>
         <Topics />
