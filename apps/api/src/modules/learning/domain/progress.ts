@@ -38,12 +38,14 @@ const lessonStep = <Type extends 'continue_lesson' | 'start_lesson'>(
 /**
  * What the student could do next, the most useful first. `lessons` are in the course's order. The
  * new lesson is the one after the last finished lesson, so a student who chose another module stays
- * there, and earlier lessons come once nothing is left after it.
+ * there, and earlier lessons come once nothing is left after it. Modules open for the student go
+ * before the others, whose lessons have only a video for them.
  */
 export function nextSteps(
   lessons: LessonState[],
   retake: Step<'retake_test'> | null,
   dueCount: number,
+  open: ReadonlySet<string>,
 ): NextStep[] {
   const unfinished = latest(
     lessons.filter((lesson) => !lesson.completedAt),
@@ -51,9 +53,10 @@ export function nextSteps(
   )
   const last = latest(lessons, 'completedAt')
   const after = last ? lessons.indexOf(last) + 1 : 0
-  const fresh = [...lessons.slice(after), ...lessons.slice(0, after)].find(
+  const unopened = [...lessons.slice(after), ...lessons.slice(0, after)].filter(
     (lesson) => !lesson.startedAt && !lesson.completedAt,
   )
+  const fresh = unopened.find(({ moduleId }) => open.has(moduleId)) ?? unopened[0]
   return [
     ...(unfinished ? [lessonStep('continue_lesson', unfinished)] : []),
     ...(retake ? [retake] : []),

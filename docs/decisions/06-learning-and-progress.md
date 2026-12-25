@@ -29,7 +29,7 @@ Mastery alohida saqlanmaydi. Server uni har safar yopilgan attemptlardan hisobla
 
 ## Keyingi dars
 
-`Continue Learning` nimani ochishini qoida tanlaydi. Taklif qilingan tartib: tugallanmagan dars, keyin qayta topshirishga arziydigan test, keyin vaqti kelgan flashcard'lar, keyin navbatdagi dars. MVPda AI ishlatilmaydi.
+`Continue Learning` nimani ochishini qoida tanlaydi. Taklif qilingan tartib: tugallanmagan dars, keyin qayta topshirishga arziydigan test, keyin vaqti kelgan flashcard'lar, keyin navbatdagi dars. Navbatdagi dars avval o'quvchiga ochiq modullardan olinadi. MVPda AI ishlatilmaydi.
 
 - Tugallanmagan dars ochilgan, lekin yakunlanmagan darsdir. Bir nechta bo'lsa, oxirgi ochilgani olinadi.
 - Test qayta topshirishga arziydi, agar o'quvchi uni topshirgan, mastery chegarasiga yetmagan va hozir boshlay olsa (access va urinish bor).
