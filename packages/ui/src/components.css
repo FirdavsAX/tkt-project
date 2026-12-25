@@ -228,7 +228,9 @@
 
     .ui-select > select {
       align-items: center;
-      overflow: hidden;
+      /* A long choice stops before the arrow instead of running under it. */
+      overflow: clip;
+      overflow-clip-margin: content-box;
       white-space: nowrap;
     }
 
