@@ -1,5 +1,9 @@
 /** Worker bindings and secrets. Local values come from `.dev.vars`. */
 export interface Env {
+  /** The deployed environment. Missing in development. */
+  ENVIRONMENT?: 'staging' | 'production'
+  /** Where errors are reported. Set by the deploy. Not a secret. */
+  SENTRY_DSN?: string
   DATABASE_URL: string
   /** Private lesson files. Students reach them only through signed links. */
   FILES: R2Bucket

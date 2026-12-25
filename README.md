@@ -10,6 +10,7 @@ Ingliz tili o'qituvchilarini kasbiy imtihonlarga tayyorlaydigan platforma. Birin
 | [docs/domain-model.md](docs/domain-model.md) | Entity'lar, ularning egasi va doim amal qiladigan qoidalar |
 | [docs/open-questions.md](docs/open-questions.md) | Loyiha egasidan nima kerak |
 | [docs/work-plan.md](docs/work-plan.md) | Ishlar, tartibi va parallel bajariladiganlari |
+| [infra/README.md](infra/README.md) | Deploy, backup, tiklash va kerakli hisoblar ro'yxati |
 | [CLAUDE.md](CLAUDE.md) | Har bir kod sessiyasi uchun ish qoidalari |
 
 ## Ishga tushirish
