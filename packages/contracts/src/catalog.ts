@@ -11,6 +11,7 @@ export const catalogErrorCodes = [
   /** The topic belongs to another module or does not exist. */
   'topic_not_in_module',
   'resource_not_found',
+  'file_storage_off',
   /** The lesson has no draft and is already published. */
   'nothing_to_publish',
   /** The file link is wrong or its time is over. Ask for a new one. */
