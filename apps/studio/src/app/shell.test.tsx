@@ -30,7 +30,7 @@ const menu = () =>
     .getAllByRole('link')
     .map((link) => link.textContent)
 
-const content = ['Questions', 'Lessons', 'Flashcards', 'Tests and mocks']
+const content = ['Courses', 'Questions', 'Lessons', 'Flashcards', 'Tests and mocks']
 const shared = ['Home', 'Reported issues', 'Analytics']
 const admin = ['Sales', 'Users']
 

@@ -7,6 +7,7 @@ type StudioSection = Section & { roles: readonly Role[]; group?: 'content' | 'ad
 
 export const sections: readonly StudioSection[] = [
   { path: '/', label: 'home', roles: staffRoles },
+  { path: '/courses', label: 'courses', roles: ['methodist'], group: 'content' },
   { path: '/questions', label: 'questions', roles: ['methodist'], group: 'content' },
   { path: '/lessons', label: 'lessons', roles: ['methodist'], group: 'content' },
   { path: '/decks', label: 'decks', roles: ['methodist'], group: 'content' },
