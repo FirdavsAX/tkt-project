@@ -27,4 +27,6 @@ Muallifni ko'rsatish foydalanish huquqini bermaydi. Boshqa manbadan olingan savo
 
 **Taklif:** matching to'plamida bitta xato qator butun to'plamni to'xtatadi. Dublikat savol matni va variantlarini solishtirib topiladi, u ogohlantirish beradi, rad etmaydi.
 
+**Taklif:** bitta fayl bitta modulga yuklanadi, modul ekranda tanlanadi. Faylda 2000 tagacha savol, bitta to'plamda 50 tagacha savol bo'ladi. `set` ustuni to'ldirilgan qator matching, bo'sh qator multiple choice hisoblanadi. To'plamdagi teglar uning hamma savoliga qo'yiladi. Dublikat preview'da belgilanmagan holda turadi, methodist xohlasa belgilab saqlaydi. Mavzu, qiyinlik, izoh yoki manba yo'q bo'lsa, qator ogohlantirish bilan qoralama bo'la oladi, lekin publish qilinmaydi.
+
 AI yordamidagi import keyin qo'shiladi. AI yaratgan yoki o'zgartirgan kontent methodist tasdig'isiz publish qilinmaydi.
