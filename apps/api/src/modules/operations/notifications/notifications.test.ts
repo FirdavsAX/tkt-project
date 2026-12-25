@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { notificationSettingsSchema } from '@exam-prep/contracts/notifications'
+import {
+  type ChangeNotificationSettings,
+  notificationSettingsSchema,
+} from '@exam-prep/contracts/notifications'
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import { notify } from '../../../core/request'
@@ -10,7 +13,7 @@ import { schema } from '../../../db'
 import { createTestDatabase, type TestDatabase } from '../../../db/testing'
 import type { Env } from '../../../env'
 import { createRouter } from '../../../module'
-import { botMessages, getBotAllowed, setBotAllowed } from '.'
+import { botMessages, readSettings, saveSettings } from '.'
 
 const env = { TELEGRAM_BOT_TOKEN: '1:secret-token' } as Env
 const message = { template: 'access_opened', params: { product: 'Course <1>' } }
@@ -45,7 +48,7 @@ test.each([
   ['uz-Cyrl', 'Сиз учун очилди: Course <1>.'],
 ] as const)('writes in the language of the account: %s', async (locale, start) => {
   await db.update(schema.users).set({ locale }).where(eq(schema.users.id, student.id))
-  await setBotAllowed(db, student.id, true)
+  await saveSettings(db, student.id, { botAllowed: true })
   await send()
   expect(telegram).toHaveBeenCalledOnce()
   const [url, init] = telegram.mock.calls[0] ?? []
@@ -56,33 +59,33 @@ test.each([
 
 test('writes only to students who allowed it', async () => {
   await send()
-  await setBotAllowed(db, student.id, true)
-  await setBotAllowed(db, student.id, false)
+  await saveSettings(db, student.id, { botAllowed: true })
+  await saveSettings(db, student.id, { botAllowed: false })
   await send()
   expect(telegram).not.toHaveBeenCalled()
 })
 
 test('stops writing to a student who blocked the bot', async () => {
-  await setBotAllowed(db, student.id, true)
+  await saveSettings(db, student.id, { botAllowed: true })
   telegram.mockImplementation(async () => Response.json({ ok: false }, { status: 403 }))
   await send()
-  expect(await getBotAllowed(db, student.id)).toBe(false)
+  expect(await readSettings(db, student.id)).toMatchObject({ botAllowed: false })
 })
 
 test('a failure keeps the permission and never shows the token', async () => {
-  await setBotAllowed(db, student.id, true)
+  await saveSettings(db, student.id, { botAllowed: true })
   telegram.mockImplementationOnce(async () => Response.json({ ok: false }, { status: 500 }))
   await expect(send()).rejects.toThrow('Telegram answered with status 500')
   telegram.mockRejectedValueOnce(new Error('Failed: bot1:secret-token'))
   const error = await send().catch((reason: Error) => reason)
   expect(error).toEqual(new Error('Telegram could not be reached'))
   expect((error as Error).cause).toBeUndefined()
-  expect(await getBotAllowed(db, student.id)).toBe(true)
+  expect(await readSettings(db, student.id)).toMatchObject({ botAllowed: true })
 })
 
 test('without a bot token nothing is sent', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-  await setBotAllowed(db, student.id, true)
+  await saveSettings(db, student.id, { botAllowed: true })
   await send({} as Env)
   expect(telegram).not.toHaveBeenCalled()
   expect(warn).toHaveBeenCalledOnce()
@@ -95,7 +98,7 @@ test('an unknown message is an error', async () => {
 
 test('the main action succeeds when Telegram is down', async () => {
   const log = vi.spyOn(console, 'error').mockImplementation(() => {})
-  await setBotAllowed(db, student.id, true)
+  await saveSettings(db, student.id, { botAllowed: true })
   telegram.mockRejectedValue(new Error('down'))
   const routes = createRouter()
   const responses = { 204: { description: 'Done' } }
@@ -138,4 +141,21 @@ test('a user reads and changes only their own setting, after signing in', async 
   expect((await request(path, { ...change, user: student })).status).toBe(200)
   expect(await read(student)).toBe(true)
   expect(await read(await createTestUser(db, 'student'))).toBe(false)
+})
+
+test('reminders start off, change alone and stop together with the bot', async () => {
+  const { request } = createTestApp({ db })
+  const change = async (json: ChangeNotificationSettings) => {
+    const path = '/v1/operations/notification-settings'
+    const response = await request(path, { method: 'PUT', user: student, json })
+    return notificationSettingsSchema.parse(await response.json())
+  }
+  expect(await change({ botAllowed: true })).toEqual({ botAllowed: true, remindersEnabled: false })
+  const on = { botAllowed: true, remindersEnabled: true }
+  expect(await change({ remindersEnabled: true })).toEqual(on)
+  expect(await change({ botAllowed: true })).toEqual(on)
+  const off = { botAllowed: false, remindersEnabled: false }
+  expect(await change({ botAllowed: false })).toEqual(off)
+  expect(await change({ botAllowed: true })).toEqual({ botAllowed: true, remindersEnabled: false })
+  expect(await change({})).toEqual({ botAllowed: true, remindersEnabled: false })
 })

@@ -1,4 +1,5 @@
 import type { Attempt } from '@exam-prep/contracts/assessment-attempts'
+import type { Achievements } from '@exam-prep/contracts/learning-achievements'
 import type {
   LessonProgress,
   MistakeList,
@@ -417,4 +418,30 @@ test('an attempt whose time is over counts without being opened', async () => {
     .where(eq(schema.attempts.userId, student.id))
   expect(await readModule()).toMatchObject({ masteredCount: 1 })
   expect((await mistakes()).total).toBe(1)
+})
+
+test('a finished lesson and a submitted test count for the day and earn badges', async () => {
+  const read = () => call<Achievements>(student, 'GET', '/learning/achievements')
+  const earned = async () =>
+    (await read()).badges.filter(({ earnedAt }) => earnedAt).map(({ code }) => code)
+
+  // Opening a lesson or starting a test is not enough.
+  await openLesson(first)
+  const attempt = await start()
+  expect((await read()).streak.current).toBe(0)
+  expect(await earned()).toEqual([])
+
+  await answer(attempt, 'B'.repeat(questionIds.length))
+  await call(student, 'POST', `/assessment/attempts/${attempt.id}/submit`)
+  expect((await read()).streak.current).toBe(1)
+  expect(await earned()).toEqual(['first_test', 'first_mastery'])
+
+  for (const { lessonId } of (await readModule()).lessons) await complete(lessonId)
+  expect((await read()).streak).toMatchObject({ current: 1, best: 1 })
+  expect(await earned()).toEqual([
+    'first_lesson',
+    'first_test',
+    'first_mastery',
+    'module_completed',
+  ])
 })

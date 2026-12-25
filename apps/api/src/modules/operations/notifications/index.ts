@@ -1,3 +1,7 @@
+import type {
+  ChangeNotificationSettings,
+  NotificationSettings,
+} from '@exam-prep/contracts/notifications'
 import { and, eq, isNull } from 'drizzle-orm'
 import type { Database } from '../../../core/database'
 import type { MessageSender } from '../../../core/services'
@@ -16,22 +20,36 @@ const texts: Record<Locale, Texts> = { 'uz-Latn': uzLatn, en, 'uz-Cyrl': uzCyrl 
 
 const isTemplate = (name: string): name is keyof Texts => Object.hasOwn(uzLatn, name)
 
-export async function getBotAllowed(db: Database, userId: string) {
+export async function readSettings(db: Database, userId: string): Promise<NotificationSettings> {
   const [settings] = await db
-    .select({ botAllowed: notificationSettings.botAllowed })
+    .select({
+      botAllowed: notificationSettings.botAllowed,
+      remindersEnabled: notificationSettings.remindersEnabled,
+    })
     .from(notificationSettings)
     .where(eq(notificationSettings.userId, userId))
-  return settings?.botAllowed ?? false
+  return settings ?? { botAllowed: false, remindersEnabled: false }
 }
 
-/** Saves whether the student lets the bot write to them. */
-export async function setBotAllowed(db: Database, userId: string, botAllowed: boolean) {
+/**
+ * Without the bot there are no reminders, so they are turned off with it. They do not come back
+ * until the student asks for them again.
+ */
+export async function saveSettings(
+  db: Database,
+  userId: string,
+  { botAllowed, remindersEnabled }: ChangeNotificationSettings,
+) {
+  const changes = {
+    botAllowed,
+    remindersEnabled: botAllowed === false ? false : remindersEnabled,
+  }
   await db
     .insert(notificationSettings)
-    .values({ userId, botAllowed })
+    .values({ userId, ...changes })
     .onConflictDoUpdate({
       target: notificationSettings.userId,
-      set: { botAllowed, updatedAt: new Date() },
+      set: { ...changes, updatedAt: new Date() },
     })
 }
 
@@ -60,6 +78,6 @@ export const botMessages: MessageSender = {
       return
     }
     const result = await sendTelegramMessage(env.TELEGRAM_BOT_TOKEN, recipient.chatId, text)
-    if (result === 'refused') await setBotAllowed(db, userId, false)
+    if (result === 'refused') await saveSettings(db, userId, { botAllowed: false })
   },
 }

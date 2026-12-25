@@ -1,8 +1,11 @@
-import { notificationSettingsSchema } from '@exam-prep/contracts/notifications'
+import {
+  changeNotificationSettingsSchema,
+  notificationSettingsSchema,
+} from '@exam-prep/contracts/notifications'
 import { currentUser } from '../../../core/guards'
 import { apiRoute } from '../../../core/route'
 import { createRouter } from '../../../module'
-import { getBotAllowed, setBotAllowed } from '.'
+import { readSettings, saveSettings } from '.'
 
 const path = '/notification-settings'
 const settingsResponse = {
@@ -16,7 +19,7 @@ export const notificationRoutes = createRouter()
 
 notificationRoutes.openapi(
   apiRoute({ auth: 'user' }, { method: 'get', path, responses: settingsResponse }),
-  async (c) => c.json({ botAllowed: await getBotAllowed(c.var.db, currentUser(c).id) }, 200),
+  async (c) => c.json(await readSettings(c.var.db, currentUser(c).id), 200),
 )
 
 notificationRoutes.openapi(
@@ -28,15 +31,15 @@ notificationRoutes.openapi(
       request: {
         body: {
           required: true,
-          content: { 'application/json': { schema: notificationSettingsSchema } },
+          content: { 'application/json': { schema: changeNotificationSettingsSchema } },
         },
       },
       responses: settingsResponse,
     },
   ),
   async (c) => {
-    const { botAllowed } = c.req.valid('json')
-    await setBotAllowed(c.var.db, currentUser(c).id, botAllowed)
-    return c.json({ botAllowed }, 200)
+    const userId = currentUser(c).id
+    await saveSettings(c.var.db, userId, c.req.valid('json'))
+    return c.json(await readSettings(c.var.db, userId), 200)
   },
 )

@@ -1,3 +1,5 @@
 {
-  "access_opened": "Siz uchun ochildi: {{product}}. Ilovada oʻrganishni boshlashingiz mumkin."
+  "access_opened": "Siz uchun ochildi: {{product}}. Ilovada oʻrganishni boshlashingiz mumkin.",
+  "reminder_streak": "Ketma-ket oʻqilgan kunlar: {{days}}. Bugun ham davom ettirish uchun bitta dars, bitta test yoki {{cards}} ta karta yetadi.",
+  "reminder": "Bugun hali oʻqimadingiz. Bitta dars, bitta test yoki {{cards}} ta karta yetadi. Eslatmani profilda oʻchirish mumkin."
 }

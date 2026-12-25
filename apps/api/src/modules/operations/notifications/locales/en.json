@@ -1,3 +1,5 @@
 {
-  "access_opened": "Access is open: {{product}}. You can start learning in the app."
+  "access_opened": "Access is open: {{product}}. You can start learning in the app.",
+  "reminder_streak": "Days in a row: {{days}}. To keep going today, finish one lesson, take one test or repeat {{cards}} cards.",
+  "reminder": "You have not studied today yet. One lesson, one test or {{cards}} cards is enough. You can turn reminders off in your profile."
 }
