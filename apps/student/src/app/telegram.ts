@@ -43,9 +43,15 @@ function openedInTelegram() {
   }
 }
 
+let startedInTelegram = false
+
+/** Also true when Telegram's script could not be loaded. The address loses its launch data later. */
+export const isInTelegram = () => startedInTelegram || telegramInitData() !== null
+
 /** Loads Telegram's script, only inside Telegram. Without it the app works as on the web. */
 export async function loadTelegram(): Promise<TelegramWebApp | undefined> {
   if (!openedInTelegram()) return undefined
+  startedInTelegram = true
   await new Promise<void>((resolve) => {
     const script = document.createElement('script')
     script.src = scriptUrl
