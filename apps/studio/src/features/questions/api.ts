@@ -94,7 +94,7 @@ function useTopicOptions() {
     queryOptions({
       queryKey: ['question-catalog', 'topics', moduleId],
       queryFn: moduleId
-        ? () => api(topicListSchema, `/v1/catalog/modules/${moduleId}/topics`)
+        ? () => api(topicListSchema, `/v1/catalog/studio/modules/${moduleId}/topics`)
         : skipToken,
     })
 }
