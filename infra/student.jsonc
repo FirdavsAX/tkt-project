@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Deploys always name an environment below.
+  "name": "exam-prep-student",
+  "main": "web-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../apps/student/dist",
+    "not_found_handling": "single-page-application",
+    // Everything else is a file, and files do not count towards the daily request limit.
+    "run_worker_first": ["/v1/*"]
+  },
+  "env": {
+    "staging": { "services": [{ "binding": "API", "service": "exam-prep-api-staging" }] },
+    "production": { "services": [{ "binding": "API", "service": "exam-prep-api-production" }] }
+  }
+}

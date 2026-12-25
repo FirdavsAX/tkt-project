@@ -1,0 +1,123 @@
+name: Deploy
+
+on:
+  # Staging: every commit on main, once CI has passed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  # Production, or staging again: started by hand.
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+  checks: read
+
+env:
+  ENVIRONMENT: ${{ inputs.environment || 'staging' }}
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+  WRANGLER_SEND_METRICS: "false"
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'staging' }}
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Look for the secrets
+        id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DATABASE_URL: ${{ secrets[inputs.environment == 'production' && 'PRODUCTION_DATABASE_URL' || 'STAGING_DATABASE_URL'] }}
+        run: |
+          missing=
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID DATABASE_URL; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -z "$missing" ]; then
+            echo ready=true >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            echo "::warning::Not deployed to $ENVIRONMENT. Missing secrets:$missing. See infra/README.md."
+          else
+            echo "::error::Missing secrets for $ENVIRONMENT:$missing. See infra/README.md."
+            exit 1
+          fi
+
+      - name: Check that CI passed for this commit
+        if: steps.secrets.outputs.ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=check&status=completed" \
+            --jq '[.check_runs[] | select(.conclusion == "success")] | length')
+          if [ "$passed" = 0 ]; then
+            echo "::error::CI has not passed for $COMMIT."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.ready
+        with:
+          ref: ${{ env.COMMIT }}
+      - uses: pnpm/action-setup@v6
+        if: steps.secrets.outputs.ready
+      - uses: actions/setup-node@v7
+        if: steps.secrets.outputs.ready
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      # Before the migrations, so a broken build changes nothing.
+      - name: Build
+        if: steps.secrets.outputs.ready
+        env:
+          VITE_ENVIRONMENT: ${{ env.ENVIRONMENT }}
+          VITE_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Migrate the database
+        if: steps.secrets.outputs.ready
+        env:
+          DATABASE_URL: ${{ secrets[inputs.environment == 'production' && 'PRODUCTION_DATABASE_URL' || 'STAGING_DATABASE_URL'] }}
+        run: |
+          pnpm --filter @exam-prep/api db:migrate
+          pnpm --filter @exam-prep/api db:seed
+
+      - name: Deploy
+        if: steps.secrets.outputs.ready
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.ndjson
+        run: |
+          pnpm --filter @exam-prep/api exec wrangler deploy --env "$ENVIRONMENT" --var "SENTRY_DSN:$SENTRY_DSN"
+          pnpm --filter @exam-prep/infra deploy:web --env "$ENVIRONMENT"
+          jq -r 'select(.type == "deploy") | .worker_name + " " + first(.targets[] | select(startswith("https://")))' "$WRANGLER_OUTPUT_FILE_PATH" \
+            | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/addresses"
+
+      - name: Check that everything answers
+        if: steps.secrets.outputs.ready
+        run: |
+          while read -r worker address; do
+            case $worker in
+              *-api-*) path=/health ;;
+              *) path=/ ;;
+            esac
+            echo "$worker"
+            curl --fail --silent --show-error --output /dev/null \
+              --retry 6 --retry-delay 5 --retry-all-errors "$address$path"
+          done < "$RUNNER_TEMP/addresses"

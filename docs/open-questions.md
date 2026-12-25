@@ -6,7 +6,7 @@ Loyiha egasidan kerak bo'lgan hamma narsa shu yerda. Javob olingach, tegishli qa
 
 | # | Nima | Izoh | Qachon |
 | --- | --- | --- | --- |
-| 2 | Cloudflare va Neon hisoblari | Ikkalasi bepul tarifda. R2 karta so'rashi mumkin | Birinchi deploy'dan oldin |
+| 2 | Cloudflare va Neon hisoblari | Ikkalasi bepul tarifda. R2 karta so'rashi mumkin. Xatolar uchun Sentry hisobi ham kerak. Qadamlar [infra/README.md](../infra/README.md) da | Birinchi deploy'dan oldin |
 | 3 | Telegram bot va Telegram ID'lar | Bot username'i, birinchi admin va methodistning raqamli ID'si. Bot tokeni chatga yozilmaydi, to'g'ridan-to'g'ri Cloudflare secret'iga kiritiladi | Birinchi deploy'dan oldin |
 | 4 | Mavzular ro'yxati va mavjud savollar fayli | Har modul uchun, savollar manbasi bilan | Kontent kiritishdan oldin |
 
