@@ -133,10 +133,10 @@ async function open(path = '/purchase') {
   return app
 }
 
-test('shows prices, what is open already, and that videos are free', async () => {
+test('shows prices, what is open already, and what a payment opens', async () => {
   await open()
   expect(await screen.findByText('150,000 soʻm')).toBeDefined()
-  expect(screen.getByText(/Video lessons are free/)).toBeDefined()
+  expect(screen.getByText(/Payment opens the module's tests/)).toBeDefined()
   const second = screen.getByRole('heading', { name: 'Second module' }).closest('li')
   expect(second?.textContent).toContain('Open for you')
   expect(second?.textContent).not.toContain('90,000')

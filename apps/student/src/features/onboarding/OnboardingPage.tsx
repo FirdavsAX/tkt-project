@@ -61,7 +61,7 @@ function WelcomeStep({ title, onAgree }: { title: string; onAgree: () => void })
       <h1>{title}</h1>
       <LanguageField />
       <ul className="onboarding-facts">
-        {(['videos', 'order', 'mistakes'] as const).map((fact) => (
+        {(['order', 'mistakes'] as const).map((fact) => (
           <li key={fact}>
             <Icon name="check" />
             {t(fact)}

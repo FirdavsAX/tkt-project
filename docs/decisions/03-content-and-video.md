@@ -22,6 +22,7 @@ Publish qilinganda o'zgarmas versiya yaratiladi. Published kontentni tahrirlash 
 
 - Video oldiga xarid, ball yoki dars tartibi qo'yilmaydi.
 - Sotuv matnida video sotib olinadigan narsa sifatida yozilmaydi.
+- Ilova va Studio matnlarida videoning bepulligi alohida ta'kidlanmaydi.
 - Player ustini hech narsa yopmaydi, video offline berilmaydi.
 - Sotib olinmagan modulning darslari va videolari ochiq. Tushuntirish, fayl, test, mock va flashcard'lari yopiq.
 

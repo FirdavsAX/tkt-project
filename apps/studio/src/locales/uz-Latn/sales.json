@@ -57,7 +57,7 @@
   },
   "products": {
     "caption": "Mahsulotlar",
-    "note": "Oʻquvchi faqat narxi bor va sotuvga yoqilgan mahsulotni koʻradi. Video darslar bepul, ular mahsulotga kirmaydi.",
+    "note": "Oʻquvchi faqat narxi bor va sotuvga yoqilgan mahsulotni koʻradi.",
     "new": "Yangi mahsulot",
     "empty": "Hali mahsulot yoʻq",
     "emptyHint": "Mahsulot yarating, qaysi modullarni ochishini tanlang va narx belgilang.",
@@ -90,7 +90,7 @@
     "name": "Nomi",
     "nameMissing": "Nomini yozing.",
     "description": "Tavsifi",
-    "descriptionHint": "Oʻquvchi buni narx yonida koʻradi. Video darslar bepul, ularni sotilayotgandek yozmang.",
+    "descriptionHint": "Oʻquvchi buni narx yonida koʻradi.",
     "modules": "Qaysi modullarni ochadi",
     "modulesLoading": "Modullar yuklanmoqda…",
     "modulesFailed": "Modullar yuklanmadi. Oynani yopib, qayta oching.",

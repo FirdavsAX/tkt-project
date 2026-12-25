@@ -66,7 +66,7 @@
     "file": "Faylni tanlang."
   },
   "video": {
-    "hint": "Dars videosi hamma uchun bepul. Uni YouTube kanalida Public qilib joylang.",
+    "hint": "Videoni YouTube kanalida Public qilib joylang.",
     "player": "Video: {{title}}",
     "replace": "Video shu yerda ochilmasa, oʻquvchida ham ochilmaydi. Havolani almashtirib, darsni saqlang va chop eting."
   },

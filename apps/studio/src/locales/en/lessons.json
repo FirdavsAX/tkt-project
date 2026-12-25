@@ -66,7 +66,7 @@
     "file": "Choose a file."
   },
   "video": {
-    "hint": "The lesson video is free for everyone. Make it Public on the YouTube channel.",
+    "hint": "Make the video Public on the YouTube channel.",
     "player": "Video: {{title}}",
     "replace": "If the video does not play here, it does not play for students either. Replace the link, then save and publish the lesson."
   },

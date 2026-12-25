@@ -57,7 +57,7 @@
   },
   "products": {
     "caption": "Products",
-    "note": "Students see only products that have a price and are switched on. Video lessons are free and are not part of a product.",
+    "note": "Students see only products that have a price and are switched on.",
     "new": "New product",
     "empty": "No products yet",
     "emptyHint": "Create a product, choose the modules it opens and set a price.",
@@ -90,7 +90,7 @@
     "name": "Name",
     "nameMissing": "Write a name.",
     "description": "Description",
-    "descriptionHint": "Students see it next to the price. Video lessons are free, so do not describe them as sold.",
+    "descriptionHint": "Students see it next to the price.",
     "modules": "Modules it opens",
     "modulesLoading": "Loading modules…",
     "modulesFailed": "The modules did not load. Close this window and open it again.",

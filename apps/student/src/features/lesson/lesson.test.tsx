@@ -249,9 +249,9 @@ test('finishing a lesson is saved and does not claim mastery', async () => {
 test('the catalog marks closed modules and a module lists lessons in order', async () => {
   const { router } = await open('/learn')
   const closed = await screen.findByRole('link', { name: /Module 2/ })
-  expect(closed.closest('li')?.textContent).toContain('Videos are free')
+  expect(closed.closest('li')?.textContent).toContain('Not open yet')
   expect(screen.getByRole('link', { name: /Module 1/ }).closest('li')?.textContent).not.toContain(
-    'closed',
+    'Not open yet',
   )
 
   await act(() => router.navigate(`/learn/modules/${uuid(1)}`))
