@@ -13,6 +13,7 @@ import { ReportIssue } from '../report-issue/ReportIssue'
 import { FinishLesson } from './FinishLesson'
 import { LessonDecks } from './LessonDecks'
 import { LessonFiles } from './LessonFiles'
+import { LessonTests } from './LessonTests'
 import { LessonVideo } from './LessonVideo'
 import { useOpenLesson, useSavePosition } from './progress'
 
@@ -70,6 +71,7 @@ function LessonContent({ lesson }: { lesson: LessonView }) {
         <>
           <PaidContent lessonId={lessonId} content={paidContent} hasVideo={video !== null} />
           <LessonDecks lessonId={lessonId} moduleId={moduleId} />
+          <LessonTests lessonId={lessonId} moduleId={moduleId} />
         </>
       ) : (
         <ClosedPart moduleId={moduleId}>{t('closed')}</ClosedPart>

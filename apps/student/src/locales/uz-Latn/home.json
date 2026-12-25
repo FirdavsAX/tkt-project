@@ -8,7 +8,7 @@
   "noLessons": "Darslar tez orada qoʻshiladi",
   "empty": "Hozircha modul yoʻq",
   "emptyHint": "Yangi modullar shu yerda paydo boʻladi.",
-  "retake": "Darsni takrorlash",
+  "retake": "Testni qayta topshirish",
   "review": "Takrorlash",
   "cards": "Kartalarni takrorlash",
   "cardsDue": "Takrorlanadigan kartalar: {{value}}",

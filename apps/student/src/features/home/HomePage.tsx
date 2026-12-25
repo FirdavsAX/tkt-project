@@ -70,8 +70,11 @@ function MainStep({
       return { note, title: t('cards'), to: reviewPath, action: t('review') }
     }
     const note = modules.find(({ id }) => id === step.moduleId)?.title
-    // Reading the lesson again comes before another attempt at its test.
-    const actions = { continue_lesson: 'continue', start_lesson: 'start', retake_test: 'retake' }
+    if (step.type === 'retake_test') {
+      const to = `/practice/tests/${step.assessmentId}`
+      return { note, title: step.title, to, action: t('retake') }
+    }
+    const actions = { continue_lesson: 'continue', start_lesson: 'start' }
     const to = `/learn/lessons/${step.lessonId}`
     return { note, title: step.title, to, action: t(actions[step.type]) }
   }
