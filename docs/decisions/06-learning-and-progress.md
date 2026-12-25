@@ -19,9 +19,22 @@
 
 Testi yo'q dars tugallanadi, lekin mastery holati bo'lmaydi. Course Completion va Knowledge Mastery ikki alohida ko'rsatkich. Ikkalasini server hisoblaydi, qayta hisoblash attemptlarni o'chirmaydi.
 
+Mastery alohida saqlanmaydi. Server uni har safar yopilgan attemptlardan hisoblaydi, shuning uchun chegara o'zgarsa, natija darhol yangilanadi. Darsda bir nechta test bo'lsa, ularning eng yaxshi natijasi olinadi. Mock dars mastery'siga kirmaydi.
+
+## Xatolar
+
+- Xatolar ro'yxati ham yopilgan attemptlardan olinadi. Savolga berilgan oxirgi javob xato bo'lsa, u ro'yxatda turadi, keyin to'g'ri javob berilsa chiqadi.
+- **Taklif:** javobsiz qolgan savol xato hisoblanmaydi.
+- Ro'yxat to'g'ri javobni ko'rsatadi. Shuning uchun u faqat ochiq modullardan keladi va o'quvchining ochiq attemptidagi savolni ko'rsatmaydi.
+
 ## Keyingi dars
 
 `Continue Learning` nimani ochishini qoida tanlaydi. Taklif qilingan tartib: tugallanmagan dars, keyin qayta topshirishga arziydigan test, keyin vaqti kelgan flashcard'lar, keyin navbatdagi dars. MVPda AI ishlatilmaydi.
+
+- Tugallanmagan dars ochilgan, lekin yakunlanmagan darsdir. Bir nechta bo'lsa, oxirgi ochilgani olinadi.
+- Test qayta topshirishga arziydi, agar o'quvchi uni topshirgan, mastery chegarasiga yetmagan va hozir boshlay olsa (access va urinish bor).
+- Navbatdagi dars oxirgi yakunlangan darsdan keyingi ochilmagan darsdir. Undan keyin dars qolmasa, oldin o'tkazib yuborilgani taklif qilinadi.
+- Server qolgan variantlarni ham qaytaradi, shunda o'quvchi bitta testda qolib ketmaydi.
 
 ## Flashcard
 

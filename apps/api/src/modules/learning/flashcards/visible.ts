@@ -1,6 +1,7 @@
-import { and, eq, isNull, or, type SQL, sql } from 'drizzle-orm'
+import { and, eq, isNull, or, type SQL } from 'drizzle-orm'
 import type { Database } from '../../../core/database'
 import { schema } from '../../../db'
+import { isNotBeingAnswered } from '../data/open-questions'
 
 const { cards, decks, questions } = schema
 
@@ -28,13 +29,5 @@ export const visibleTo = (userId: string) =>
     eq(decks.status, 'published'),
     isNull(cards.archivedAt),
     hasContent,
-    sql`not exists (
-      select 1 from attempts a
-      join attempt_questions aq on aq.attempt_id = a.id
-      join question_versions qv on qv.id = aq.question_version_id
-      where a.user_id = ${userId}
-        and a.status = 'in_progress'
-        and (a.deadline_at is null or a.deadline_at > now())
-        and qv.question_id = ${cards.questionId}
-    )`,
+    isNotBeingAnswered(userId, cards.questionId),
   )
