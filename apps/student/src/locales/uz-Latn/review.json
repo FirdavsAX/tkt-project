@@ -37,5 +37,14 @@
   "finished": "{{count}} ta karta takrorlandi",
   "finishedNone": "Takrorlash tugadi",
   "finishedNext": "Ularning birinchisi qaytadi: {{date}}",
-  "continue": "Davom etish"
+  "continue": "Davom etish",
+  "mistakes": {
+    "title": "Xatolarim",
+    "open": "Xatolar ustida ishlash",
+    "count": "{{count}} ta savol",
+    "hint": "Keyingi testda toʻgʻri javob bersangiz, savol bu yerdan chiqadi.",
+    "times": "{{count}} marta xato javob berilgan",
+    "empty": "Hozir xato yoʻq",
+    "emptyHint": "Testdagi xato javoblar izohi bilan shu yerda chiqadi."
+  }
 }

@@ -9,7 +9,14 @@ import {
   dueCardsSchema,
   type StudentCard,
 } from '@exam-prep/contracts/learning-flashcards'
-import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { mistakeListSchema } from '@exam-prep/contracts/learning-progress'
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { useRef } from 'react'
 
 const overviewKey = ['review'] as const
@@ -24,12 +31,14 @@ export const earliest = (dates: (string | null | undefined)[]): string | null =>
     null,
   )
 
+const mistakesPageSize = 20
+
 const nextDueAt = (cards: StudentCard[]) => earliest(cards.map(({ schedule }) => schedule?.dueAt))
 
 /** Every module with its decks. `data` is there only when all of it has loaded. */
 export function useOverview() {
   const api = useApi()
-  const [courses, due] = useQueries({
+  const [courses, due, mistakes] = useQueries({
     queries: [
       {
         queryKey: [...overviewKey, 'courses'],
@@ -38,6 +47,10 @@ export function useOverview() {
       {
         queryKey: [...overviewKey, 'due'],
         queryFn: () => api(dueCardsSchema, '/v1/learning/cards/due?limit=1'),
+      },
+      {
+        queryKey: [...overviewKey, 'mistake-count'],
+        queryFn: () => api(mistakeListSchema, '/v1/learning/mistakes?limit=1'),
       },
     ],
   })
@@ -49,14 +62,15 @@ export function useOverview() {
       queryFn: () => api(deckListSchema, `/v1/learning/decks?moduleId=${id}`),
     })),
   })
-  const queries = [courses, due, ...lists]
+  const queries = [courses, due, mistakes, ...lists]
   const decksOf = new Map(open.map(({ id }, index) => [id, lists[index]?.data?.decks]))
   const isLoaded = lists.every(({ data }) => data !== undefined)
   return {
     data:
-      modules && due.data && isLoaded
+      modules && due.data && mistakes.data && isLoaded
         ? {
             dueCount: due.data.total,
+            mistakeCount: mistakes.data.total,
             modules: modules.map(({ id, title, hasAccess }) => ({
               id,
               title,
@@ -88,6 +102,22 @@ export function useNextDue(decks: DeckSummary[]): string | null {
   // A part of the answer could name a date that is too late.
   if (!queries.every(({ data }) => data)) return null
   return earliest(queries.map(({ data }) => data && nextDueAt(data.cards)))
+}
+
+/** The latest mistakes first. `data` is one flat list. */
+export function useMistakes() {
+  const api = useApi()
+  return useInfiniteQuery({
+    queryKey: ['review-mistakes'],
+    initialPageParam: 0,
+    queryFn: ({ pageParam }) =>
+      api(mistakeListSchema, `/v1/learning/mistakes?limit=${mistakesPageSize}&offset=${pageParam}`),
+    getNextPageParam: ({ total, mistakes }, _pages, offset) => {
+      const next = offset + mistakes.length
+      return mistakes.length > 0 && next < total ? next : undefined
+    },
+    select: ({ pages }) => pages.flatMap(({ mistakes }) => mistakes),
+  })
 }
 
 export type Session = {

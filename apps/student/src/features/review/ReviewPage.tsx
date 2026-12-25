@@ -1,11 +1,11 @@
 import { QueryContent, useFormatDate } from '@exam-prep/app-core'
-import { buttonClass, EmptyState, Icon } from '@exam-prep/ui/components'
+import { buttonClass, EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { type DeckSummary, type Overview, useNextDue, useOverview } from './api'
 
-/** What waits to be repeated first, then every deck. */
+/** What waits to be repeated first, then mistakes from tests and every deck. */
 export function ReviewPage() {
   const { t } = useTranslation('review')
   return (
@@ -16,13 +16,13 @@ export function ReviewPage() {
   )
 }
 
-function Decks({ overview: { dueCount, modules } }: { overview: Overview }) {
+function Decks({ overview: { dueCount, mistakeCount, modules } }: { overview: Overview }) {
   const { t } = useTranslation('review')
   const decks = modules.flatMap((module) => module.decks)
   if (!modules.some(({ hasAccess }) => hasAccess)) {
     return <EmptyState title={t('closed.title')} description={t('closed.hint')} />
   }
-  if (decks.length === 0) {
+  if (decks.length === 0 && mistakeCount === 0) {
     return <EmptyState title={t('empty.title')} description={t('empty.hint')} />
   }
   return (
@@ -35,7 +35,17 @@ function Decks({ overview: { dueCount, modules } }: { overview: Overview }) {
           </Link>
         </section>
       ) : (
-        <NothingDue decks={decks} />
+        decks.length > 0 && <NothingDue decks={decks} />
+      )}
+      {mistakeCount > 0 && (
+        <List>
+          <ListItem
+            title={<Link to="/practice/mistakes">{t('mistakes.open')}</Link>}
+            end={
+              <span className="review-state">{t('mistakes.count', { count: mistakeCount })}</span>
+            }
+          />
+        </List>
       )}
       {modules.map((module) => (
         <ModuleDecks key={module.id} module={module} />
@@ -66,16 +76,15 @@ function ModuleDecks({ module }: { module: Overview['modules'][number] }) {
     <section className="review-module" aria-labelledby={headingId}>
       <h2 id={headingId}>{module.title}</h2>
       {module.decks.length > 0 ? (
-        <ul className="review-decks">
+        <List>
           {module.decks.map((deck) => (
-            <li key={deck.id}>
-              <Link className="review-deck" to={`/practice/decks/${deck.id}`}>
-                <span className="review-deck-title">{deck.title}</span> <DeckState deck={deck} />
-                <Icon name="arrow" />
-              </Link>
-            </li>
+            <ListItem
+              key={deck.id}
+              title={<Link to={`/practice/decks/${deck.id}`}>{deck.title}</Link>}
+              end={<DeckState deck={deck} />}
+            />
           ))}
-        </ul>
+        </List>
       ) : (
         <p className="review-note">{t(module.hasAccess ? 'empty.title' : 'moduleClosed')}</p>
       )}
@@ -88,13 +97,13 @@ function DeckState({ deck: { cardCount, newCount, dueCount } }: { deck: DeckSumm
   const { t } = useTranslation('review')
   if (dueCount > 0) {
     return (
-      <span className="review-deck-state" data-due="">
+      <span className="review-state" data-due="">
         {t('deckDue', { count: dueCount })}
       </span>
     )
   }
   return (
-    <span className="review-deck-state">
+    <span className="review-state">
       {newCount > 0 ? t('deckNew', { count: newCount }) : t('deckCards', { count: cardCount })}
     </span>
   )

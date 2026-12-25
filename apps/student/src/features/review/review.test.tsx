@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { createTestApp } from '@exam-prep/app-core/testing'
 import type { StudentCard } from '@exam-prep/contracts/learning-flashcards'
+import type { Mistake } from '@exam-prep/contracts/learning-progress'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Outlet } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -46,6 +47,7 @@ let hasAccess: boolean
 let cards: StudentCard[]
 let due: StudentCard[]
 let dueTotal: number
+let mistakes: Mistake[]
 let review: (cardId: string, rating: string) => Response | Promise<Response>
 let sent: { cardId: string; rating: string; key: string | null }[]
 let paths: string[]
@@ -66,13 +68,14 @@ beforeEach(() => {
   cards = []
   due = []
   dueTotal = 0
+  mistakes = []
   sent = []
   paths = []
   review = () => Response.json(schedule(later))
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
     paths.push(path)
-    const { pathname } = new URL(path, 'http://localhost')
+    const { pathname, searchParams } = new URL(path, 'http://localhost')
     if (pathname === '/v1/catalog/courses') {
       const module = { id: uuid(100), slug: 'm', title: 'First module', description: null }
       const course = { id: uuid(9), slug: 'c', title: 'Course', description: null }
@@ -88,6 +91,11 @@ beforeEach(() => {
     }
     if (pathname === '/v1/learning/cards/due') {
       return Response.json({ total: dueTotal, cards: due })
+    }
+    if (pathname === '/v1/learning/mistakes') {
+      const offset = Number(searchParams.get('offset'))
+      const page = mistakes.slice(offset, offset + Number(searchParams.get('limit')))
+      return Response.json({ total: mistakes.length, mistakes: page })
     }
     const cardId = /cards\/(.+)\/reviews$/.exec(pathname)?.[1]
     if (!cardId) return refuse(404, 'not_found')
@@ -129,9 +137,9 @@ test('offers waiting cards first and lists the decks', async () => {
   await open('/practice')
   expect(await screen.findByText('1 card is ready to review')).toBeDefined()
   expect(screen.getByRole('link', { name: 'Start' }).getAttribute('href')).toBe('/practice/review')
-  expect(screen.getByRole('link', { name: 'Parts of speech 1 due' }).getAttribute('href')).toBe(
-    deckPath,
-  )
+  expect(screen.getByRole('link', { name: 'Parts of speech' }).getAttribute('href')).toBe(deckPath)
+  expect(screen.getByText('1 due')).toBeDefined()
+  expect(screen.queryByRole('link', { name: 'Work on mistakes' })).toBeNull()
 })
 
 test('says when the next card comes back if nothing waits', async () => {
@@ -273,4 +281,57 @@ test('a question card checks the chosen answer', async () => {
   expect(shown().getByText('It names a thing.')).toBeDefined()
   await click('Hard')
   expect(await screen.findByText('1 card reviewed')).toBeDefined()
+})
+
+const mistake = (number: number, wrongCount = 1): Mistake => ({
+  questionId: uuid(200 + number),
+  moduleId: uuid(100),
+  topicId: null,
+  attemptId: uuid(300),
+  type: 'multiple_choice',
+  instruction: null,
+  prompt: `Question ${number}`,
+  options: [
+    { key: 'A', text: 'run' },
+    { key: 'B', text: 'table' },
+    { key: 'C', text: 'slowly' },
+  ],
+  selectedOptionKey: 'A',
+  correctOptionKey: 'B',
+  explanation: `Because ${number}`,
+  wrongCount,
+  lastWrongAt: '2026-01-01T10:00:00.000Z',
+})
+
+test('opens mistakes from the overview, also without any deck', async () => {
+  mistakes = [mistake(1), mistake(2)]
+  await open('/practice')
+  const link = await screen.findByRole('link', { name: 'Work on mistakes' })
+  expect(screen.getByText('2 questions')).toBeDefined()
+  fireEvent.click(link)
+  expect(await screen.findByRole('heading', { name: 'My mistakes' })).toBeDefined()
+})
+
+test('a mistake shows both answers and the explanation, and more load on request', async () => {
+  mistakes = Array.from({ length: 25 }, (_, index) => mistake(index + 1, index === 0 ? 3 : 1))
+  await open('/practice/mistakes')
+  const row = (await screen.findByText('Question 1')).closest('li')
+  if (!row) throw new Error('No row')
+  expect(row.querySelector('details')?.open).toBe(false)
+  expect(row.textContent).toContain('Your answer: run')
+  expect(row.textContent).toContain('Correct answer: table')
+  expect(row.textContent).toContain('Because 1')
+  expect(row.textContent).toContain('Answered wrong 3 times')
+  expect(screen.getByText('Question 2').closest('li')?.textContent).not.toContain('Answered wrong')
+  expect(screen.getAllByRole('listitem')).toHaveLength(20)
+  const [more] = screen.getAllByRole('button')
+  if (more) fireEvent.click(more)
+  await screen.findByText('Question 25')
+  expect(screen.getAllByRole('listitem')).toHaveLength(25)
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
+test('says when there are no mistakes', async () => {
+  await open('/practice/mistakes')
+  expect(await screen.findByText('No mistakes right now')).toBeDefined()
 })

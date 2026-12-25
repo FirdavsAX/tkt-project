@@ -40,5 +40,16 @@
   "finished_other": "{{count}} cards reviewed",
   "finishedNone": "Review finished",
   "finishedNext": "The first of them comes back: {{date}}",
-  "continue": "Continue"
+  "continue": "Continue",
+  "mistakes": {
+    "title": "My mistakes",
+    "open": "Work on mistakes",
+    "count_one": "{{count}} question",
+    "count_other": "{{count}} questions",
+    "hint": "A question leaves this list when you answer it right in a later test.",
+    "times_one": "Answered wrong {{count}} time",
+    "times_other": "Answered wrong {{count}} times",
+    "empty": "No mistakes right now",
+    "emptyHint": "Wrong answers from tests appear here with explanations."
+  }
 }
