@@ -73,7 +73,6 @@ export function LessonDecks({ lesson }: { lesson: StudioLesson }) {
     <Links
       kind="decks"
       path="/decks"
-      itemPath={(id) => `/decks/${id}`}
       pending={attach.isPending}
       onChange={(id, isAttached) => attach.mutate({ id, isAttached })}
     >
@@ -96,14 +95,12 @@ export function LessonDecks({ lesson }: { lesson: StudioLesson }) {
 function Links({
   kind,
   path,
-  itemPath,
   pending,
   onChange,
   children,
 }: {
   kind: 'tests' | 'decks'
   path: string
-  itemPath?: (id: string) => string
   pending: boolean
   onChange: (id: string, isAttached: boolean) => void
   children: (list: (attached: Item[], free: Item[]) => ReactNode) => ReactNode
@@ -124,13 +121,9 @@ function Links({
             {attached.map(({ id, title, status, hasDraft = false }) => (
               <li key={id}>
                 <span className="builder-tight">
-                  {itemPath ? (
-                    <Link className="builder-link" to={itemPath(id)}>
-                      {title}
-                    </Link>
-                  ) : (
-                    <span>{title}</span>
-                  )}
+                  <Link className="builder-link" to={`${path}/${id}`}>
+                    {title}
+                  </Link>
                   <StatusBadge status={status} hasDraft={hasDraft} />
                 </span>
                 <IconButton
