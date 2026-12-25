@@ -1,0 +1,431 @@
+/* Decks */
+
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.app-main .review h1,
+.review :is(h2, p) {
+  margin: 0;
+}
+
+.review :is(h2, .review-deck-title) {
+  overflow-wrap: anywhere;
+}
+
+.review h2 {
+  font-size: var(--text-large);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.review-note {
+  color: var(--color-text-muted);
+}
+
+.review-now {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.review-now:not(:has(a)) {
+  gap: var(--space-1);
+}
+
+.review-now-title {
+  font-size: var(--text-large);
+  text-wrap: balance;
+}
+
+.review-module {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.review-decks {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.review-decks li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.review-deck {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--motion-duration);
+}
+
+.review-deck:focus-visible {
+  border-radius: var(--radius-large);
+  outline-offset: -2px;
+}
+
+.review-deck-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+}
+
+.review-deck-state {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.review-deck-state[data-due] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.review-deck .ui-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-text-muted);
+  rotate: -90deg;
+  transition: translate var(--motion-duration) ease-out;
+}
+
+.review-deck:active {
+  background: var(--color-surface-muted);
+}
+
+@media (hover: hover) {
+  .review-deck:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .review-deck:hover .ui-icon {
+    translate: 0.1875rem 0;
+  }
+}
+
+/* One sitting. It fills the screen, so the buttons stay under the thumb. */
+
+.app-main:has(> .review-session) {
+  /* A card that flies off must not make the page scroll sideways. */
+  overflow-x: clip;
+  padding-block: calc(var(--space-2) + var(--safe-top)) 0;
+}
+
+.review-session {
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+  min-height: calc(100dvh - var(--space-2) - var(--safe-top));
+  margin-inline: auto;
+}
+
+.review-session :is(h1, p) {
+  margin: 0;
+}
+
+.review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.app-main .review-bar h1 {
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-bar .ui-button {
+  margin-inline-end: calc(var(--space-3) * -1);
+}
+
+.review-run {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.review-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-progress-track {
+  flex: 1;
+  overflow: hidden;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--color-border);
+}
+
+.review-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transform-origin: left;
+  transition: scale var(--motion-duration) ease-out;
+}
+
+.review-count {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pile shows how many cards wait: none, one, or more behind the open one. */
+
+.review-pile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: var(--space-6) var(--space-8);
+}
+
+.review-pile::before,
+.review-pile::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0.75rem -0.5rem;
+  height: 3rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  content: "";
+  transition:
+    opacity var(--motion-duration),
+    translate var(--motion-duration) ease-out;
+}
+
+.review-pile::after {
+  z-index: -2;
+  inset: auto 1.5rem -1rem;
+}
+
+.review-pile[data-behind="0"]::before,
+.review-pile:not([data-behind="2"])::after {
+  opacity: 0;
+  translate: 0 -0.5rem;
+}
+
+.review-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: min(22rem, 45dvh);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  animation: review-rise var(--motion-duration) ease-out;
+}
+
+.review-card:focus {
+  outline: none;
+}
+
+.review-card-leaving {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  pointer-events: none;
+  animation: review-away var(--motion-duration) ease-in forwards;
+}
+
+.review-card-leaving[data-to="under"] {
+  z-index: -1;
+  animation-name: review-under;
+}
+
+@keyframes review-rise {
+  from {
+    translate: 0 0.5rem;
+    scale: 0.97;
+  }
+}
+
+/* It stays solid at first, so its text does not mix with the text of the next card. */
+@keyframes review-away {
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    rotate: -4deg;
+    translate: -75% -0.5rem;
+  }
+}
+
+@keyframes review-under {
+  from {
+    translate: 0 1.5rem;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 0.75rem;
+  }
+}
+
+.review-text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.review-sides {
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+.review-front {
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.review-front[data-large] {
+  font-size: var(--text-title);
+  line-height: 1.3;
+}
+
+.review-answer {
+  display: grid;
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+  text-wrap: pretty;
+  animation: review-open var(--motion-duration) ease-out;
+}
+
+/* Only the card that is being read opens its answer with a movement. */
+.review-card-leaving .review-answer {
+  animation: none;
+}
+
+@keyframes review-open {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+.review-question {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.review-question > .review-text {
+  color: var(--color-text-muted);
+}
+
+/* On a narrow card the result goes under the answer instead of squeezing it. */
+.review-question .ui-choice {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.review-question .ui-choice-text {
+  flex-basis: 55%;
+}
+
+.review-question .ui-choice .ui-result {
+  margin-inline-start: calc(2.125rem + var(--space-3));
+}
+
+.review-controls {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: auto;
+  padding-block: var(--space-3) calc(var(--space-4) + var(--safe-bottom));
+  background: var(--color-background);
+}
+
+.review-ratings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-ratings .ui-button {
+  padding-inline: var(--space-1);
+}
+
+.review-controls .ui-button {
+  min-height: 3rem;
+}
+
+@media (min-width: 23rem) {
+  .review-ratings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* There is no thumb to serve on a wide screen, so the buttons follow the card. */
+@media (min-width: 48rem) {
+  .review-pile {
+    margin-block-end: var(--space-6);
+  }
+
+  .review-controls {
+    margin-block-start: 0;
+  }
+}
+
+/* End */
+
+.review-finish,
+.review-session > .ui-state {
+  margin-block: auto;
+}
+
+.review-finish:focus {
+  outline: none;
+}
+
+.review-finish .ui-icon path {
+  stroke-dasharray: 60;
+  animation: review-draw calc(var(--motion-duration) * 1.25) ease-out;
+}
+
+@keyframes review-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

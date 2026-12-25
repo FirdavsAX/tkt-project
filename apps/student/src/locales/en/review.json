@@ -1,0 +1,44 @@
+{
+  "title": "Review",
+  "due_one": "{{count}} card is ready to review",
+  "due_other": "{{count}} cards are ready to review",
+  "start": "Start",
+  "nothingDue": "Nothing to review right now",
+  "next": "Next card: {{date}}",
+  "notStarted": "Choose your first deck",
+  "notStartedHint": "Cards you have learned come back here before you forget them.",
+  "deckDue": "{{count}} due",
+  "deckNew": "{{count}} new",
+  "deckCards_one": "{{count}} card",
+  "deckCards_other": "{{count}} cards",
+  "empty": {
+    "title": "No cards yet",
+    "hint": "Cards appear here once they are added."
+  },
+  "closed": {
+    "title": "Cards are not open yet",
+    "hint": "They appear here when a module opens for you."
+  },
+  "moduleClosed": "This module is not open for you yet",
+  "deckGone": "Deck not found",
+  "cardGone": "That card is not available now, so it was skipped.",
+  "leave": "Leave the review",
+  "back": "Back to decks",
+  "ahead": "Review anyway",
+  "progress": "Reviewed cards",
+  "showAnswer": "Show answer",
+  "check": "Check",
+  "rate": "How well did you remember the card?",
+  "ratings": {
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy"
+  },
+  "saveFailed": "The rating was not saved. Check your connection and press it again.",
+  "finished_one": "{{count}} card reviewed",
+  "finished_other": "{{count}} cards reviewed",
+  "finishedNone": "Review finished",
+  "finishedNext": "The first of them comes back: {{date}}",
+  "continue": "Continue"
+}
