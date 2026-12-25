@@ -154,7 +154,7 @@ export function QuestionPicker({ moduleId, chosen, onAdd, onClose }: QuestionPic
                         present && t('alreadyChosen'),
                       ]
                         .filter(Boolean)
-                        .join(' · ')}
+                        .join(', ')}
                     </span>
                   </span>
                 </label>

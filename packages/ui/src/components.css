@@ -55,13 +55,48 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--motion-duration);
+  transition:
+    background-color var(--motion-duration),
+    color var(--motion-duration),
+    scale var(--motion-duration) var(--ease-settle);
 }
 
 .ui-button:disabled,
-.ui-button[aria-disabled="true"] {
+.ui-button[aria-disabled="true"]:not([aria-busy="true"]) {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.5;
+}
+
+/* Gives under the finger at once and settles back on release. */
+.ui-button:not(:disabled, [aria-disabled="true"]):active {
+  scale: 0.97;
+  transition-duration: var(--motion-duration), var(--motion-duration), 60ms;
+}
+
+/* The spinner takes the place of the text, so the button and its neighbors do not move. */
+.ui-button[aria-busy="true"] {
+  position: relative;
+  color: transparent;
+  cursor: progress;
+}
+
+.ui-button[aria-busy="true"] > :not(.ui-spinner) {
+  opacity: 0;
+}
+
+.ui-button > .ui-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--color-text);
+}
+
+.ui-button-primary > .ui-spinner {
+  color: var(--color-on-primary);
+}
+
+.ui-button-danger > .ui-spinner {
+  color: var(--color-on-danger);
 }
 
 .ui-button-primary {
@@ -70,8 +105,7 @@
 }
 
 .ui-button-secondary {
-  border-color: var(--color-control);
-  background: var(--color-surface);
+  background: var(--color-tonal);
 }
 
 .ui-button-danger {
@@ -94,8 +128,12 @@
     background: var(--color-danger-hover);
   }
 
-  :is(.ui-button-secondary, .ui-button-quiet):not(:disabled, [aria-disabled="true"]):hover {
-    background: var(--color-surface-muted);
+  .ui-button-secondary:not(:disabled, [aria-disabled="true"]):hover {
+    background: var(--color-tonal-hover);
+  }
+
+  .ui-button-quiet:not(:disabled, [aria-disabled="true"]):hover {
+    background: var(--color-tonal);
   }
 }
 
@@ -107,7 +145,14 @@
 }
 
 .ui-field-label {
+  width: fit-content;
+  font-size: var(--text-small);
   font-weight: 550;
+  transition: color var(--motion-duration);
+}
+
+.ui-field:focus-within > .ui-field-label {
+  color: var(--color-accent);
 }
 
 .ui-field-hint {
@@ -122,6 +167,7 @@
   margin: 0;
   color: var(--color-danger);
   font-size: var(--text-small);
+  animation: ui-drop var(--motion-duration) var(--ease-out);
 }
 
 .ui-field-error .ui-icon {
@@ -138,6 +184,95 @@
   color: var(--color-text);
   /* 16px or more, otherwise iOS zooms the page when the field gets focus. */
   font: inherit;
+  transition:
+    border-color var(--motion-duration),
+    box-shadow var(--motion-duration);
+}
+
+.ui-input:focus-visible {
+  border-color: var(--color-accent);
+  outline: 1px solid var(--color-accent);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+
+.ui-select {
+  position: relative;
+  display: block;
+}
+
+.ui-select::after {
+  position: absolute;
+  inset: 0 var(--space-3) 0 auto;
+  width: 1.25rem;
+  background: var(--color-text-muted);
+  mask: var(--chevron) center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.ui-select > select {
+  padding-inline-end: calc(var(--space-3) * 2 + 1rem);
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* A styled list where the browser has it. Touch devices keep their own picker. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    .ui-select > select,
+    .ui-select > select::picker(select) {
+      appearance: base-select;
+    }
+
+    .ui-select > select {
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ui-select > select::picker-icon {
+      display: none;
+    }
+
+    .ui-select > select::picker(select) {
+      max-height: 20rem;
+      margin-block: var(--space-1);
+      padding: var(--space-1);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-raised);
+    }
+
+    .ui-select > select:open::picker(select) {
+      animation: ui-drop var(--motion-duration) var(--ease-out);
+    }
+
+    .ui-select option {
+      display: flex;
+      justify-content: space-between;
+      min-height: 2.25rem;
+      padding: var(--space-1) var(--space-3);
+      border-radius: calc(var(--radius) - var(--space-1));
+      white-space: normal;
+    }
+
+    .ui-select option:is(:hover, :focus-visible) {
+      outline: none;
+      background: var(--color-surface-muted);
+    }
+
+    .ui-select option:checked {
+      color: var(--color-accent);
+      font-weight: 550;
+    }
+
+    .ui-select option::checkmark {
+      order: 1;
+    }
+  }
 }
 
 textarea.ui-input {
@@ -170,10 +305,58 @@ textarea.ui-input {
 
 .ui-checkbox input {
   flex: none;
+}
+
+input[type="checkbox"] {
+  display: inline-grid;
+  place-items: center;
   width: 1.25rem;
   height: 1.25rem;
   margin: 0;
-  accent-color: var(--color-accent);
+  border: 1.5px solid var(--color-control);
+  border-radius: 0.3125rem;
+  appearance: none;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration),
+    border-color var(--motion-duration);
+}
+
+input[type="checkbox"]::before {
+  width: 0.625rem;
+  height: 0.3125rem;
+  border: solid var(--color-on-primary);
+  border-width: 0 0 2px 2px;
+  content: "";
+  opacity: 0;
+  rotate: -45deg;
+  scale: 0.4;
+  translate: 0 -1px;
+  transition:
+    opacity var(--motion-duration),
+    scale var(--motion-duration) var(--ease-settle);
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+input[type="checkbox"]:checked::before {
+  opacity: 1;
+  scale: 1;
+}
+
+input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
 }
 
 /* Table */
@@ -188,13 +371,18 @@ textarea.ui-input {
 .ui-table {
   width: 100%;
   border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
 }
 
 .ui-table caption {
-  padding: var(--space-3) var(--space-4);
-  font-weight: 550;
+  padding: var(--space-3) var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
   text-align: start;
+}
+
+.ui-table caption:has(> .ui-visually-hidden) {
+  position: relative;
+  padding: 0;
 }
 
 .ui-table :is(th, td) {
@@ -205,13 +393,44 @@ textarea.ui-input {
 }
 
 .ui-table thead th {
+  border-block-start: 0;
   color: var(--color-text-muted);
   font-size: var(--text-small);
   white-space: nowrap;
 }
 
+.ui-table tbody tr {
+  transition: background-color var(--motion-duration);
+}
+
+@media (hover: hover) {
+  .ui-table tbody tr:hover {
+    background: color-mix(in srgb, var(--color-surface-muted) 55%, transparent);
+  }
+}
+
+.ui-table tbody tr:has(input[type="checkbox"]:checked) {
+  background: var(--color-accent-soft);
+}
+
 .ui-table :is(th, td)[data-align="end"] {
   text-align: end;
+}
+
+/* The name of a row opens it. The column already looks like names, so the line waits for a hover. */
+.ui-table tbody th :any-link {
+  color: var(--color-text);
+  font-weight: 550;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--motion-duration),
+    text-decoration-color var(--motion-duration);
+}
+
+.ui-table tbody th :any-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentcolor;
 }
 
 .ui-table-sort {
@@ -227,17 +446,37 @@ textarea.ui-input {
   cursor: pointer;
 }
 
+/* The arrow stays on the outer side of the numbers, so they line up with their title. */
+[data-align="end"] > .ui-table-sort {
+  flex-direction: row-reverse;
+}
+
 .ui-table-sort .ui-icon {
   width: 1rem;
   height: 1rem;
+  opacity: var(--arrow, 1);
+  transition:
+    rotate var(--motion-duration) var(--ease-out),
+    opacity var(--motion-duration);
 }
 
 [aria-sort="ascending"] .ui-icon {
   rotate: 180deg;
 }
 
-[aria-sort="none"] .ui-icon {
-  opacity: 0.45;
+/* Only the column in use shows its arrow. The others show it when pointed at or focused. */
+[aria-sort="none"] .ui-table-sort {
+  --arrow: 0;
+}
+
+[aria-sort="none"] .ui-table-sort:is(:hover, :focus-visible) {
+  --arrow: 0.6;
+}
+
+@media (hover: none) {
+  [aria-sort="none"] .ui-table-sort {
+    --arrow: 0.4;
+  }
 }
 
 [aria-sort]:not([aria-sort="none"]) .ui-table-sort {
@@ -253,6 +492,7 @@ textarea.ui-input {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
   background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
   color: var(--color-text);
 }
 
@@ -260,7 +500,10 @@ textarea.ui-input {
   background: var(--color-backdrop);
 }
 
-.ui-dialog[open],
+.ui-dialog[open] {
+  animation: ui-rise var(--motion-duration) var(--ease-out);
+}
+
 .ui-dialog[open]::backdrop {
   animation: ui-appear var(--motion-duration) ease-out;
 }
@@ -268,6 +511,27 @@ textarea.ui-input {
 @keyframes ui-appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes ui-drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+@keyframes ui-settle {
+  from {
+    opacity: 0;
+    scale: 0.6;
   }
 }
 
@@ -361,13 +625,14 @@ textarea.ui-input {
   align-items: center;
   width: min(28rem, 100%);
   padding-block: var(--space-1);
-  border: 1px solid var(--tone);
-  animation: ui-appear var(--motion-duration) ease-out;
+  box-shadow: var(--shadow-raised);
+  animation: ui-rise var(--motion-duration) var(--ease-out);
   pointer-events: auto;
 }
 
 .ui-toast > .ui-icon {
   margin: 0;
+  animation: ui-settle calc(var(--motion-duration) * 1.25) var(--ease-settle);
 }
 
 /* Progress ring */
@@ -380,7 +645,6 @@ textarea.ui-input {
   width: var(--ring-size);
   height: var(--ring-size);
   font-size: calc(var(--ring-size) * 0.24);
-  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
@@ -418,6 +682,15 @@ textarea.ui-input {
   height: 2rem;
   margin-block-end: var(--space-1);
   color: var(--color-text-muted);
+}
+
+/* A fast answer should not flash a spinner. */
+.ui-state[data-kind="loading"] {
+  animation: ui-appear var(--motion-duration) 250ms both;
+}
+
+.ui-state[data-kind="success"] > .ui-icon {
+  animation: ui-settle calc(var(--motion-duration) * 1.25) var(--ease-settle);
 }
 
 .ui-state[data-kind="error"] > .ui-icon {
@@ -483,7 +756,15 @@ textarea.ui-input {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
-  transition: border-color var(--motion-duration);
+  transition:
+    border-color var(--motion-duration),
+    background-color var(--motion-duration);
+}
+
+@media (hover: hover) {
+  .ui-choice:has(:enabled:not(:checked)):hover {
+    border-color: var(--color-control);
+  }
 }
 
 .ui-letter {
@@ -507,7 +788,7 @@ textarea.ui-input {
 }
 
 .ui-choice:has(:checked) {
-  border-color: var(--color-primary);
+  border-color: var(--color-text);
 }
 
 /* The real radio covers its lozenge, so touch exploration and focus land in the right place. */
@@ -529,6 +810,8 @@ textarea.ui-input {
 }
 
 .ui-lozenge {
+  position: relative;
+  z-index: 0;
   display: grid;
   flex: none;
   place-items: center;
@@ -540,14 +823,29 @@ textarea.ui-input {
   font-weight: 600;
   line-height: 1;
   transition:
-    background-color var(--motion-duration),
+    border-color var(--motion-duration),
     color var(--motion-duration);
 }
 
+/* The pencil mark. It spreads from the middle, as when a lozenge is shaded by hand. */
+.ui-lozenge::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--color-text);
+  content: "";
+  scale: 0;
+  transition: scale var(--motion-duration) var(--ease-out);
+}
+
 input:checked + .ui-lozenge {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  border-color: var(--color-text);
+  color: var(--color-surface);
+}
+
+input:checked + .ui-lozenge::before {
+  scale: 1;
 }
 
 .ui-choice[data-result="correct"] {
@@ -649,6 +947,10 @@ input:checked + .ui-lozenge {
   flex-wrap: wrap;
   margin-block-start: var(--space-1);
   margin-inline-start: calc(var(--space-1) * -1);
+}
+
+.ui-letter[data-result] .ui-lozenge::before {
+  scale: 0;
 }
 
 .ui-letter[data-result="correct"] .ui-lozenge {
@@ -770,4 +1072,204 @@ input:checked + .ui-lozenge {
 
 .ui-lesson thead tr:first-child th {
   border-block-start: 0;
+}
+
+/* Status. A small lozenge from the same answer sheet: empty while in work, shaded when settled. */
+
+.ui-badge {
+  --tone: var(--color-text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.ui-badge::before {
+  flex: none;
+  width: 0.75rem;
+  height: 0.5625rem;
+  border: 1.5px solid var(--tone);
+  border-radius: 1rem;
+  content: "";
+  transition:
+    background-color var(--motion-duration),
+    border-color var(--motion-duration);
+}
+
+.ui-badge[data-tone="success"] {
+  --tone: var(--color-success);
+}
+
+.ui-badge[data-tone="warning"] {
+  --tone: var(--color-warning);
+}
+
+.ui-badge[data-tone="danger"] {
+  --tone: var(--color-danger);
+}
+
+.ui-badge:not([data-tone="neutral"])::before {
+  background: var(--tone);
+}
+
+/* Tabs made of links. The app marks the current one with aria-current. */
+
+.ui-tabs {
+  display: flex;
+  gap: var(--space-6);
+  overflow-x: auto;
+  border-block-end: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.ui-tabs > a {
+  position: relative;
+  flex: none;
+  padding-block: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: 550;
+  text-decoration: none;
+  transition: color var(--motion-duration);
+}
+
+.ui-tabs > a::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-accent);
+  content: "";
+  scale: 0 1;
+  transition: scale var(--motion-duration) var(--ease-out);
+}
+
+.ui-tabs > a:hover {
+  color: var(--color-text);
+}
+
+.ui-tabs > a:focus-visible {
+  outline-offset: -2px;
+}
+
+.ui-tabs > a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.ui-tabs > a[aria-current="page"]::after {
+  scale: 1;
+}
+
+/* List */
+
+.ui-list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.ui-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  transition: background-color var(--motion-duration);
+}
+
+.ui-list-item:first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.ui-list-item:last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* Starts at the text, so the rows read as one list and not as stacked boxes. */
+.ui-list-item + .ui-list-item::before {
+  position: absolute;
+  inset: 0 0 auto var(--space-4);
+  height: 1px;
+  background: var(--color-border);
+  content: "";
+}
+
+.ui-list-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-list-title {
+  font-weight: 550;
+}
+
+.ui-list-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.ui-list-end {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A link in the title opens from anywhere on the row. */
+.ui-list-title :any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-list-title a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.ui-list-title a:focus-visible {
+  outline: none;
+}
+
+.ui-list-title a:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.ui-list-item:has(.ui-list-title a)::after {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--color-text-muted);
+  mask: var(--chevron) center / contain no-repeat;
+  content: "";
+  rotate: -90deg;
+  transition: translate var(--motion-duration) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .ui-list-item:has(.ui-list-title a):hover {
+    background: var(--color-surface-muted);
+  }
+
+  .ui-list-item:has(.ui-list-title a):hover::after {
+    translate: 0.1875rem 0;
+  }
+}
+
+.ui-list-item:has(.ui-list-title a:active) {
+  background: var(--color-surface-muted);
 }

@@ -61,4 +61,4 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 - Route'ning `handle` qiymati qobiqni boshqaradi: `{ public: true }` kirishsiz ochiladi, `{ bare: true }` menyusiz ochiladi (masalan, mock paytida), `{ first: (user) => boolean }` rost bo'lsa boshqa hamma ekrandan oldin ochiladi (onboarding).
 - Kirish ekrani `/login` manzilida. `features/auth/session.ts` dagi `sessionSource` sessiyani boshqaradi: `signOut`, `resume` va `isPaused` ham unda.
 - `VITE_FAKE_USER=true pnpm dev` ilovani serversiz, soxta foydalanuvchi bilan ochadi. Manzilga `?roles=methodist` qo'shilsa roli almashadi, `?roles=` bo'lsa akkauntdan chiqadi. Bu rejim production buildga kirmaydi.
-- Testda butun ilova `@exam-prep/app-core/testing` ichidagi `createTestApp` bilan ochiladi.
+- Testda butun ilova `@exam-prep/app-core/testing` ichidagi `createTestApp` bilan ochiladi. U ekran chaqirgan har manzil va metodni `apps/api/openapi.json` bilan solishtiradi, unda yo'q manzil testni yiqitadi.

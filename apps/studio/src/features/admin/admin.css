@@ -10,19 +10,6 @@
   border-block-end: 1px solid var(--color-border);
 }
 
-.admin-tabs a {
-  padding-block: var(--space-2);
-  border-block-end: 2px solid transparent;
-  color: var(--color-text-muted);
-  font-weight: 550;
-  text-decoration: none;
-}
-
-.admin-tabs a[aria-current="page"] {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
 .admin-back a,
 .admin-stack a:not(.ui-button) {
   color: var(--color-accent);

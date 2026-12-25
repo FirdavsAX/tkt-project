@@ -8,6 +8,7 @@ import {
   useUser,
 } from '@exam-prep/app-core'
 import { brand } from '@exam-prep/ui/brand'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { allowed, sections, staffRoles } from './sections'
@@ -19,7 +20,15 @@ export function Shell() {
   const user = useUser()
   const section = sectionAt(sections, useLocation().pathname)
   const visible = sections.filter(({ roles }) => allowed(roles, user.roles))
+  const nav = useRef<HTMLElement>(null)
   const canOpen = allowed(section?.roles ?? staffRoles, user.roles)
+
+  // On a phone the menu is one row, and the current section may be outside of it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: another section moves the mark
+  useEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (nav.current && current) nav.current.scrollLeft = current.offsetLeft - 16
+  }, [section?.path])
 
   return (
     <div className="shell">
@@ -27,7 +36,7 @@ export function Shell() {
       <div className="shell-side">
         <span className="shell-brand">{brand.name}</span>
         {visible.length > 0 && (
-          <nav className="shell-nav" aria-label={t('menu')}>
+          <nav className="shell-nav" ref={nav} aria-label={t('menu')}>
             {groups.map((group) => {
               const items = visible.filter((item) => item.group === group)
               if (items.length === 0) return null
@@ -48,11 +57,13 @@ export function Shell() {
             })}
           </nav>
         )}
-        <div className="shell-account">
-          <span>{user.name}</span>
-          <LanguageField />
-          <ThemeField />
-        </div>
+        <details className="shell-account">
+          <summary>{user.name || t('account')}</summary>
+          <div>
+            <LanguageField />
+            <ThemeField />
+          </div>
+        </details>
       </div>
       <PageMain title={canOpen && section ? t(`sections.${section.label}`) : undefined}>
         {canOpen ? <Outlet /> : <Forbidden />}

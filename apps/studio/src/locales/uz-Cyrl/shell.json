@@ -1,11 +1,13 @@
 {
   "menu": "Асосий меню",
+  "account": "Аккаунт",
   "groups": {
     "content": "Контент",
     "admin": "Бошқарув"
   },
   "sections": {
     "home": "Бош саҳифа",
+    "courses": "Курслар",
     "questions": "Саволлар",
     "lessons": "Дарслар",
     "decks": "Флешкардлар",

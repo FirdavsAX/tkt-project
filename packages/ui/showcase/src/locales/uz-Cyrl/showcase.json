@@ -75,5 +75,16 @@
   },
   "lesson": {
     "title": "Дарс матни"
+  },
+  "list": {
+    "title": "Рўйхат ва ҳолат",
+    "lesson": "Отлар ва от бирикмалари",
+    "lessonNote": "12 дақиқа",
+    "published": "Сўз туркумлари тести",
+    "publishedState": "Чоп этилган",
+    "draft": "Дарс босқичлари тести",
+    "draftState": "Қоралама",
+    "archived": "Эски тест",
+    "archivedState": "Архивда"
   }
 }

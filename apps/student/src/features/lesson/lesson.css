@@ -1,0 +1,76 @@
+.lesson-video {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lesson-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--color-surface-muted);
+}
+
+.lesson-video-help {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.lesson-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.lesson-glossary {
+  margin: 0;
+}
+
+.lesson-glossary > div {
+  display: grid;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.lesson-glossary :is(dt, dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.lesson-glossary dt {
+  font-weight: 600;
+}
+
+.lesson-file {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lesson-file > .ui-icon {
+  rotate: none;
+}
+
+.lesson-report {
+  justify-self: start;
+  margin-inline-start: calc(var(--space-4) * -1);
+}
+
+@media (hover: hover) {
+  .lesson-file:hover > .ui-icon {
+    translate: 0 0.1875rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .lesson-glossary > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

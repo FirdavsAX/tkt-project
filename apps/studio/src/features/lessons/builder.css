@@ -136,25 +136,6 @@
   text-decoration: underline;
 }
 
-.builder-badge {
-  width: fit-content;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-muted);
-  font-size: var(--text-small);
-  white-space: nowrap;
-}
-
-.builder-badge[data-status="published"] {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.builder-badge[data-status="archived"] {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-
 .builder-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -17,7 +17,7 @@ import { authoringError } from './errors'
 import {
   type AssessmentRow,
   checkSavedVersion,
-  drawForAttempt,
+  drawForPreview,
   loadBlueprint,
   loadQuestions,
   type VersionRow,
@@ -296,7 +296,7 @@ export async function previewAssessment(
   assessmentId: string,
 ): Promise<AssessmentPreview> {
   const { version } = await findNewest(db, assessmentId)
-  const drawn = await drawForAttempt(db, version.id)
+  const drawn = await drawForPreview(db, version.id)
   return {
     ...settingsOf(version),
     questions: drawn.map(({ question, version: { id, instruction, prompt, options } }) => ({

@@ -13451,6 +13451,1736 @@
         }
       }
     },
+    "/v1/assessment/assessments": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "moduleId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "practice",
+                "mock"
+              ]
+            },
+            "required": false,
+            "name": "kind",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "lessonId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published tests of the module",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "assessments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "practice",
+                              "mock"
+                            ]
+                          },
+                          "moduleId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "lessonId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uuid"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "questionCount": {
+                            "type": "integer"
+                          },
+                          "timeLimitMinutes": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "passScore": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "passPercent": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "attemptLimit": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "attemptWindowHours": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "hasAccess": {
+                            "type": "boolean"
+                          },
+                          "activeAttemptId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uuid"
+                          },
+                          "nextAttemptAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "moduleId",
+                          "lessonId",
+                          "title",
+                          "description",
+                          "questionCount",
+                          "timeLimitMinutes",
+                          "passScore",
+                          "passPercent",
+                          "attemptLimit",
+                          "attemptWindowHours",
+                          "hasAccess",
+                          "activeAttemptId",
+                          "nextAttemptAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "assessments"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/assessments/{assessmentId}": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "assessmentId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The published test, without its questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "practice",
+                        "mock"
+                      ]
+                    },
+                    "moduleId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "lessonId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "questionCount": {
+                      "type": "integer"
+                    },
+                    "timeLimitMinutes": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "passScore": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "passPercent": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "attemptLimit": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "attemptWindowHours": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "hasAccess": {
+                      "type": "boolean"
+                    },
+                    "activeAttemptId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "nextAttemptAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "moduleId",
+                    "lessonId",
+                    "title",
+                    "description",
+                    "questionCount",
+                    "timeLimitMinutes",
+                    "passScore",
+                    "passPercent",
+                    "attemptLimit",
+                    "attemptWindowHours",
+                    "hasAccess",
+                    "activeAttemptId",
+                    "nextAttemptAt"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/assessments/{assessmentId}/attempts": {
+      "post": {
+        "description": "Needs access to the module. An open attempt continues instead of a new one",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "assessmentId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "idempotency-key",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The attempt, new or already open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "assessmentId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "moduleId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "practice",
+                            "mock"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "passScore": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "passPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "startedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "deadlineAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "in_progress"
+                          ]
+                        },
+                        "serverTime": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "questions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "questionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "multiple_choice",
+                                  "matching"
+                                ]
+                              },
+                              "setId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "instruction": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 5
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "text"
+                                  ]
+                                }
+                              },
+                              "selectedOptionKey": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "questionId",
+                              "type",
+                              "setId",
+                              "instruction",
+                              "prompt",
+                              "options",
+                              "selectedOptionKey"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "assessmentId",
+                        "moduleId",
+                        "kind",
+                        "title",
+                        "passScore",
+                        "passPercent",
+                        "startedAt",
+                        "deadlineAt",
+                        "status",
+                        "serverTime",
+                        "questions"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "assessmentId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "moduleId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "practice",
+                            "mock"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "passScore": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "passPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "startedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "deadlineAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "submitted",
+                            "expired"
+                          ]
+                        },
+                        "closedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer"
+                            },
+                            "maxScore": {
+                              "type": "integer"
+                            },
+                            "passed": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "score",
+                            "maxScore",
+                            "passed"
+                          ]
+                        },
+                        "topics": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "topicId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "score": {
+                                "type": "integer"
+                              },
+                              "maxScore": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "topicId",
+                              "title",
+                              "score",
+                              "maxScore"
+                            ]
+                          }
+                        },
+                        "questions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "questionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "multiple_choice",
+                                  "matching"
+                                ]
+                              },
+                              "setId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "instruction": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 5
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "text"
+                                  ]
+                                }
+                              },
+                              "selectedOptionKey": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "topicId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "review": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "isCorrect": {
+                                    "type": "boolean"
+                                  },
+                                  "correctOptionKey": {
+                                    "type": "string"
+                                  },
+                                  "explanation": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "isCorrect",
+                                  "correctOptionKey",
+                                  "explanation"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "questionId",
+                              "type",
+                              "setId",
+                              "instruction",
+                              "prompt",
+                              "options",
+                              "selectedOptionKey",
+                              "topicId",
+                              "review"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "assessmentId",
+                        "moduleId",
+                        "kind",
+                        "title",
+                        "passScore",
+                        "passPercent",
+                        "startedAt",
+                        "deadlineAt",
+                        "status",
+                        "closedAt",
+                        "result",
+                        "topics",
+                        "questions"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/attempts": {
+      "get": {
+        "description": "Scores stay visible after access to the module ends",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "moduleId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "assessmentId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "default": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The student's attempts, newest first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "attempts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "assessmentId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "moduleId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "practice",
+                              "mock"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "passScore": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "passPercent": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "startedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "deadlineAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "in_progress",
+                              "submitted",
+                              "expired"
+                            ]
+                          },
+                          "closedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          },
+                          "result": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "score": {
+                                "type": "integer"
+                              },
+                              "maxScore": {
+                                "type": "integer"
+                              },
+                              "passed": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "score",
+                              "maxScore",
+                              "passed"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "assessmentId",
+                          "moduleId",
+                          "kind",
+                          "title",
+                          "passScore",
+                          "passPercent",
+                          "startedAt",
+                          "deadlineAt",
+                          "status",
+                          "closedAt",
+                          "result"
+                        ]
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "attempts",
+                    "total"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/attempts/{attemptId}": {
+      "get": {
+        "description": "Needs access to the module. Correct answers come only after the attempt closes",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "attemptId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The attempt with its questions and saved answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "assessmentId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "moduleId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "practice",
+                            "mock"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "passScore": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "passPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "startedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "deadlineAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "in_progress"
+                          ]
+                        },
+                        "serverTime": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "questions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "questionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "multiple_choice",
+                                  "matching"
+                                ]
+                              },
+                              "setId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "instruction": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 5
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "text"
+                                  ]
+                                }
+                              },
+                              "selectedOptionKey": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "questionId",
+                              "type",
+                              "setId",
+                              "instruction",
+                              "prompt",
+                              "options",
+                              "selectedOptionKey"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "assessmentId",
+                        "moduleId",
+                        "kind",
+                        "title",
+                        "passScore",
+                        "passPercent",
+                        "startedAt",
+                        "deadlineAt",
+                        "status",
+                        "serverTime",
+                        "questions"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "assessmentId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "moduleId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "practice",
+                            "mock"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "passScore": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "passPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "startedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "deadlineAt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "date-time"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "submitted",
+                            "expired"
+                          ]
+                        },
+                        "closedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer"
+                            },
+                            "maxScore": {
+                              "type": "integer"
+                            },
+                            "passed": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "score",
+                            "maxScore",
+                            "passed"
+                          ]
+                        },
+                        "topics": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "topicId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "score": {
+                                "type": "integer"
+                              },
+                              "maxScore": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "topicId",
+                              "title",
+                              "score",
+                              "maxScore"
+                            ]
+                          }
+                        },
+                        "questions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "questionId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "multiple_choice",
+                                  "matching"
+                                ]
+                              },
+                              "setId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "instruction": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "options": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 5
+                                    },
+                                    "text": {
+                                      "type": "string",
+                                      "maxLength": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "text"
+                                  ]
+                                }
+                              },
+                              "selectedOptionKey": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "topicId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "format": "uuid"
+                              },
+                              "review": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "isCorrect": {
+                                    "type": "boolean"
+                                  },
+                                  "correctOptionKey": {
+                                    "type": "string"
+                                  },
+                                  "explanation": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "isCorrect",
+                                  "correctOptionKey",
+                                  "explanation"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "questionId",
+                              "type",
+                              "setId",
+                              "instruction",
+                              "prompt",
+                              "options",
+                              "selectedOptionKey",
+                              "topicId",
+                              "review"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "assessmentId",
+                        "moduleId",
+                        "kind",
+                        "title",
+                        "passScore",
+                        "passPercent",
+                        "startedAt",
+                        "deadlineAt",
+                        "status",
+                        "closedAt",
+                        "result",
+                        "topics",
+                        "questions"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/attempts/{attemptId}/answers": {
+      "put": {
+        "description": "Send only what changed. Refused once the attempt is closed or its time is over",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "attemptId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "attemptQuestionId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "optionKey": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 5
+                        }
+                      },
+                      "required": [
+                        "attemptQuestionId",
+                        "optionKey"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 500
+                  }
+                },
+                "required": [
+                  "answers"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assessment/attempts/{attemptId}/submit": {
+      "post": {
+        "description": "Grades the saved answers. Repeating it returns the same result",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "attemptId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The closed attempt with its result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "assessmentId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "moduleId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "practice",
+                        "mock"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "passScore": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "passPercent": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "deadlineAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "in_progress",
+                        "submitted",
+                        "expired"
+                      ]
+                    },
+                    "closedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "result": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "score": {
+                          "type": "integer"
+                        },
+                        "maxScore": {
+                          "type": "integer"
+                        },
+                        "passed": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "score",
+                        "maxScore",
+                        "passed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "assessmentId",
+                    "moduleId",
+                    "kind",
+                    "title",
+                    "passScore",
+                    "passPercent",
+                    "startedAt",
+                    "deadlineAt",
+                    "status",
+                    "closedAt",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/learning/decks": {
       "get": {
         "security": [
@@ -15221,6 +16951,855 @@
         "responses": {
           "204": {
             "description": "Archived"
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/progress": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "moduleId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Completion and mastery of each module and its lessons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "modules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "moduleId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "lessonCount": {
+                            "type": "integer"
+                          },
+                          "completedCount": {
+                            "type": "integer"
+                          },
+                          "testedCount": {
+                            "type": "integer"
+                          },
+                          "masteredCount": {
+                            "type": "integer"
+                          },
+                          "lessons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "lessonId": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "startedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                },
+                                "completedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                },
+                                "mastery": {
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "properties": {
+                                    "bestPercent": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ]
+                                    },
+                                    "masteryPercent": {
+                                      "type": "integer"
+                                    },
+                                    "isMastered": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "bestPercent",
+                                    "masteryPercent",
+                                    "isMastered"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "lessonId",
+                                "startedAt",
+                                "completedAt",
+                                "mastery"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "moduleId",
+                          "lessonCount",
+                          "completedCount",
+                          "testedCount",
+                          "masteredCount",
+                          "lessons"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "modules"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/next-steps": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What to do next. The first step is the main one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "continue_lesson"
+                                ]
+                              },
+                              "lessonId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "moduleId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "lessonId",
+                              "moduleId",
+                              "title"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "retake_test"
+                                ]
+                              },
+                              "assessmentId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "lessonId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "moduleId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "bestPercent": {
+                                "type": "integer"
+                              },
+                              "masteryPercent": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "assessmentId",
+                              "lessonId",
+                              "moduleId",
+                              "title",
+                              "bestPercent",
+                              "masteryPercent"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "review_cards"
+                                ]
+                              },
+                              "dueCount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "dueCount"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "start_lesson"
+                                ]
+                              },
+                              "lessonId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "moduleId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "lessonId",
+                              "moduleId",
+                              "title"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "steps"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/lessons/{lessonId}/open": {
+      "post": {
+        "description": "Call it whenever the lesson screen opens. It marks the lesson as started",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "lessonId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress in the lesson and where its video stopped",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lessonId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "startedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "mastery": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "bestPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "masteryPercent": {
+                          "type": "integer"
+                        },
+                        "isMastered": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "bestPercent",
+                        "masteryPercent",
+                        "isMastered"
+                      ]
+                    },
+                    "videoSeconds": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "lessonId",
+                    "startedAt",
+                    "completedAt",
+                    "mastery",
+                    "videoSeconds"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/lessons/{lessonId}/complete": {
+      "post": {
+        "description": "Finishes the lesson, whatever the test score. Repeating it changes nothing",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "lessonId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress in the finished lesson",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lessonId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "startedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "mastery": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "bestPercent": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "masteryPercent": {
+                          "type": "integer"
+                        },
+                        "isMastered": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "bestPercent",
+                        "masteryPercent",
+                        "isMastered"
+                      ]
+                    },
+                    "videoSeconds": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "lessonId",
+                    "startedAt",
+                    "completedAt",
+                    "mastery",
+                    "videoSeconds"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/lessons/{lessonId}/video-position": {
+      "put": {
+        "description": "Send it from time to time and on pause, not every second",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "lessonId",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "videoKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "seconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 86400
+                  }
+                },
+                "required": [
+                  "videoKey",
+                  "seconds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/mistakes": {
+      "get": {
+        "description": "A question leaves the list once a later test has the right answer to it",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "moduleId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "default": 0
+            },
+            "required": false,
+            "name": "offset",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Questions to work on, from open modules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "mistakes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "questionId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "moduleId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "topicId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uuid"
+                          },
+                          "attemptId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "multiple_choice",
+                              "matching"
+                            ]
+                          },
+                          "instruction": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "prompt": {
+                            "type": "string"
+                          },
+                          "options": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 5
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 1000
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "text"
+                              ]
+                            }
+                          },
+                          "selectedOptionKey": {
+                            "type": "string"
+                          },
+                          "correctOptionKey": {
+                            "type": "string"
+                          },
+                          "explanation": {
+                            "type": "string"
+                          },
+                          "wrongCount": {
+                            "type": "integer"
+                          },
+                          "lastWrongAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "questionId",
+                          "moduleId",
+                          "topicId",
+                          "attemptId",
+                          "type",
+                          "instruction",
+                          "prompt",
+                          "options",
+                          "selectedOptionKey",
+                          "correctOptionKey",
+                          "explanation",
+                          "wrongCount",
+                          "lastWrongAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "mistakes"
+                  ]
+                }
+              }
+            }
           },
           "default": {
             "description": "The request failed",

@@ -64,7 +64,7 @@ function LessonEditor({ lesson }: { lesson: StudioLesson }) {
 
   const save = useChange(
     (next: LessonForm) =>
-      api(noContent, `/v1/catalog/lessons/${lesson.id}/draft`, {
+      api(noContent, `/v1/catalog/studio/lessons/${lesson.id}/draft`, {
         method: 'PUT',
         body: toContent(next),
       }),
@@ -158,11 +158,11 @@ function LessonToolbar({ lesson, disabled }: { lesson: StudioLesson; disabled: b
   const [isArchiving, setIsArchiving] = useState(false)
   const isArchived = lesson.status === 'archived'
   const publish = useChange(
-    () => api(noContent, `/v1/catalog/lessons/${lesson.id}/publish`, { method: 'POST' }),
+    () => api(noContent, `/v1/catalog/studio/lessons/${lesson.id}/publish`, { method: 'POST' }),
     { done: t('done.publish') },
   )
   const archive = useChange(
-    () => api(noContent, `/v1/catalog/lessons/${lesson.id}/archive`, { method: 'POST' }),
+    () => api(noContent, `/v1/catalog/studio/lessons/${lesson.id}/archive`, { method: 'POST' }),
     { done: t('done.archive'), inDialog: true, onDone: () => setIsArchiving(false) },
   )
   const canPublish = lesson.draft !== null || isArchived
@@ -335,7 +335,7 @@ function MasteryDialog({ lesson, onClose }: { lesson: StudioLesson; onClose: () 
   const parsed = updateLessonSchema.safeParse({ masteryPercent: toNumber(value) })
   const change = useChange(
     (body: unknown) =>
-      api(noContent, `/v1/catalog/lessons/${lesson.id}`, { method: 'PATCH', body }),
+      api(noContent, `/v1/catalog/studio/lessons/${lesson.id}`, { method: 'PATCH', body }),
     { done: t('done.mastery'), inDialog: true, onDone: onClose },
   )
   return (

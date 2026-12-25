@@ -5,8 +5,22 @@
 }
 
 .auth {
-  max-width: 26rem;
+  max-width: 24rem;
   margin-inline: auto;
+}
+
+/* The first screen has little on it, so it stands where the eyes and the thumb already are. */
+.auth:has(> .auth-brand) {
+  align-content: center;
+  min-height: calc(100dvh - 12rem);
+}
+
+.auth-brand + h1 {
+  font-size: var(--text-display);
+}
+
+.auth > .ui-button {
+  margin-block: var(--space-2);
 }
 
 .app-main .auth h1,
@@ -15,6 +29,7 @@
 }
 
 .auth-brand {
+  color: var(--color-accent);
   font-weight: 650;
 }
 

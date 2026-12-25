@@ -32,6 +32,7 @@ flowchart LR
 - **Attempt question** o'quvchi ko'rgan aniq versiyaga ishora qiladi. Shu tufayli tahrirdan keyin ham eski natija to'g'ri qoladi.
 - **Grant module** access berilgan paytda ochilgan modullarni saqlaydi. Access shu ro'yxatdan tekshiriladi, mahsulotning hozirgi tarkibidan emas.
 - **Question set** matching savollarining umumiy ko'rsatmasi va variantlari. U o'zgarsa, ichidagi har bir savolning yangi versiyasi chiqadi.
+- **Mistake** va mastery alohida jadvalda saqlanmaydi, ular yopilgan attemptlardan hisoblanadi.
 - **App setting** admin o'zgartiradigan qiymatlarni saqlaydi: limitlar, to'lov ko'rsatmasi, sotuv kaliti.
 - **Idempotency key** takroriy so'rovni taniydi. U himoya qilayotgan amal bilan bitta tranzaksiyada yoziladi.
 

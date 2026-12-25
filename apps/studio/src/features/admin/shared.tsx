@@ -16,7 +16,7 @@ export function toQuery(values: Record<string, string | number | undefined>) {
 export function AdminTabs() {
   const { t } = useTranslation('admin')
   return (
-    <nav className="admin-tabs" aria-label={t('tabs.label')}>
+    <nav className="ui-tabs admin-tabs" aria-label={t('tabs.label')}>
       <NavLink to="/admin" end>
         {t('tabs.users')}
       </NavLink>

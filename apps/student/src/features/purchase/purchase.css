@@ -72,28 +72,13 @@
   white-space: pre-line;
 }
 
+.purchase-reason {
+  display: block;
+}
+
 .purchase-price {
   font-size: var(--text-large);
-  font-variant-numeric: tabular-nums;
   font-weight: 650;
-}
-
-.purchase-badge {
-  width: fit-content;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-muted);
-  font-size: var(--text-small);
-}
-
-.purchase-badge[data-status="confirmed"] {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.purchase-badge[data-status="rejected"] {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
 }
 
 .purchase-facts {
@@ -116,7 +101,6 @@
 
 .purchase-facts dd {
   margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 .purchase-total {
@@ -124,9 +108,16 @@
   border-block: 1px solid var(--color-border);
 }
 
+/* The button belongs to the field, so it stands next to it and stays there when an error appears. */
 .purchase-promo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--space-2);
+}
+
+.purchase-promo > button {
+  margin-block-start: calc(var(--text-small) * 1.5 + var(--space-1));
 }
 
 .purchase-steps {
@@ -146,4 +137,9 @@
 
 .purchase-steps a {
   color: var(--color-accent);
+}
+
+/* Its text starts on the same line as the rest of the card. */
+.purchase-card > div > .ui-button-quiet {
+  margin-inline-start: calc(var(--space-4) * -1);
 }

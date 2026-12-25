@@ -100,7 +100,7 @@ export function QuestionsPage() {
       current.topicId && topicTitles.get(current.topicId),
     ]
       .filter(Boolean)
-      .join(' · ')
+      .join(', ')
 
   const create = (
     <div className="questions-actions">

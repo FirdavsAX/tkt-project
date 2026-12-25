@@ -75,5 +75,16 @@
   },
   "lesson": {
     "title": "Dars matni"
+  },
+  "list": {
+    "title": "Roʻyxat va holat",
+    "lesson": "Otlar va ot birikmalari",
+    "lessonNote": "12 daqiqa",
+    "published": "Soʻz turkumlari testi",
+    "publishedState": "Chop etilgan",
+    "draft": "Dars bosqichlari testi",
+    "draftState": "Qoralama",
+    "archived": "Eski test",
+    "archivedState": "Arxivda"
   }
 }

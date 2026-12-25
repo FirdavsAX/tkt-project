@@ -14,30 +14,6 @@
   font-weight: 600;
 }
 
-.sales-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  border-block-end: 1px solid var(--color-border);
-}
-
-.sales-tab {
-  padding-block: var(--space-2);
-  border-block-end: 2px solid transparent;
-  color: var(--color-text-muted);
-  text-decoration: none;
-}
-
-.sales-tab:hover {
-  color: var(--color-text);
-}
-
-.sales-tab[aria-current="page"] {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
 .sales-filter {
   max-width: 16rem;
 }
@@ -103,30 +79,6 @@
 .sales-amount,
 .sales-nowrap {
   white-space: nowrap;
-}
-
-.sales-badge {
-  width: fit-content;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-muted);
-  font-size: var(--text-small);
-  white-space: nowrap;
-}
-
-.sales-badge:is([data-status="confirmed"], [data-status="on"], [data-status="active"]) {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.sales-badge:is([data-status="open"], [data-status="noPrice"], [data-status="planned"]) {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-
-.sales-badge[data-status="rejected"] {
-  background: var(--color-danger-soft);
-  color: var(--color-danger);
 }
 
 .sales-facts {

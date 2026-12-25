@@ -1,11 +1,13 @@
 {
   "menu": "Main menu",
+  "account": "Account",
   "groups": {
     "content": "Content",
     "admin": "Administration"
   },
   "sections": {
     "home": "Home",
+    "courses": "Courses",
     "questions": "Questions",
     "lessons": "Lessons",
     "decks": "Flashcards",

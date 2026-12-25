@@ -56,9 +56,9 @@ const row = (id: string, title: string, status = 'published') => ({
   masteryPercent: 65,
   hasDraft: false,
 })
-const list = `GET /v1/catalog/modules/${moduleId}/lessons`
-const order = `PUT /v1/catalog/modules/${moduleId}/lesson-order`
-const lessonPath = `/v1/catalog/lessons/${lessonId}`
+const list = `GET /v1/catalog/studio/modules/${moduleId}/lessons`
+const order = `PUT /v1/catalog/studio/modules/${moduleId}/lesson-order`
+const lessonPath = `/v1/catalog/studio/lessons/${lessonId}`
 const deck = {
   id: deckId,
   moduleId,
@@ -106,7 +106,7 @@ beforeEach(() => {
         },
       ],
     }),
-    [`GET /v1/catalog/modules/${moduleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${moduleId}/topics`]: () => ({
       topics: [{ id: topicId, title: 'Grammar' }],
     }),
     [list]: () => ({
@@ -221,7 +221,7 @@ test('puts the old order back when the list has changed elsewhere', async () => 
 })
 
 test('creates a lesson with the threshold of the last one', async () => {
-  const create = `POST /v1/catalog/modules/${moduleId}/lessons`
+  const create = `POST /v1/catalog/studio/modules/${moduleId}/lessons`
   answers[create] = () => Response.json({ id: lessonId }, { status: 201 })
   const { router } = await open('/lessons')
   await screen.findByRole('table')
@@ -302,7 +302,7 @@ test('checks and saves the glossary', async () => {
 })
 
 test('uploads a file with the type of its extension and adds it to the lesson', async () => {
-  const upload = 'POST /v1/catalog/resources'
+  const upload = 'POST /v1/catalog/studio/resources'
   answers[upload] = () => Response.json({ ...file, id: uuid(20), title: 'Slides' }, { status: 201 })
   answers[`PUT ${lessonPath}/draft`] = () => undefined
   await open(`/lessons/${lessonId}`)

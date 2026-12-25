@@ -75,5 +75,16 @@
   },
   "lesson": {
     "title": "Lesson text"
+  },
+  "list": {
+    "title": "List and state",
+    "lesson": "Nouns and noun phrases",
+    "lessonNote": "12 minutes",
+    "published": "Parts of speech test",
+    "publishedState": "Published",
+    "draft": "Lesson stages test",
+    "draftState": "Draft",
+    "archived": "Old test",
+    "archivedState": "Archived"
   }
 }

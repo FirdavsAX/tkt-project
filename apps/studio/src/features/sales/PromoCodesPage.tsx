@@ -5,6 +5,7 @@ import {
   type UpdatePromoCode,
 } from '@exam-prep/contracts/commerce-promo'
 import {
+  Badge,
   Button,
   Dialog,
   EmptyState,
@@ -49,6 +50,14 @@ function useUpdatePromo() {
   })
 }
 
+const stateTone = {
+  active: 'success',
+  planned: 'warning',
+  disabled: 'neutral',
+  expired: 'muted',
+  usedUp: 'muted',
+} as const
+
 export function PromoCodesPage() {
   const { t } = useTranslation('sales')
   const { data, isError, isFetching, refetch } = usePromoCodes()
@@ -81,6 +90,7 @@ export function PromoCodesPage() {
         <EmptyState title={t('promo.empty')} description={t('promo.emptyHint')} />
       ) : (
         <Table
+          captionHidden
           caption={t('promo.caption')}
           rows={data}
           rowKey={({ id }) => id}
@@ -119,9 +129,9 @@ export function PromoCodesPage() {
               id: 'status',
               header: t('promo.status'),
               cell: (promo) => (
-                <span className="sales-badge" data-status={promoState(promo)}>
+                <Badge tone={stateTone[promoState(promo)]}>
                   {t(`promo.state.${promoState(promo)}`)}
-                </span>
+                </Badge>
               ),
             },
             {

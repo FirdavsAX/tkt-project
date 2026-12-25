@@ -1,7 +1,13 @@
 import type { Assessment } from '@exam-prep/contracts/assessment-authoring'
-import { Button, Dialog } from '@exam-prep/ui/components'
+import { Badge, Button, Dialog } from '@exam-prep/ui/components'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+
+export const statusTone = {
+  draft: 'neutral',
+  published: 'success',
+  archived: 'muted',
+} as const
 
 export function StatusBadge({
   status,
@@ -13,11 +19,9 @@ export function StatusBadge({
   const { t } = useTranslation('assessments')
   return (
     <span className="assessment-badges">
-      <span className="assessment-badge" data-status={status}>
-        {t(`statuses.${status}`)}
-      </span>
+      <Badge tone={statusTone[status]}>{t(`statuses.${status}`)}</Badge>
       {status !== 'draft' && hasDraft && (
-        <span className="assessment-badge">{t('hasChanges')}</span>
+        <span className="assessment-muted">{t('hasChanges')}</span>
       )}
     </span>
   )
@@ -60,10 +64,4 @@ export function ConfirmDialog({
       {children}
     </Dialog>
   )
-}
-
-export function useDateFormat() {
-  const { i18n } = useTranslation()
-  const format = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' })
-  return (iso: string) => format.format(new Date(iso))
 }

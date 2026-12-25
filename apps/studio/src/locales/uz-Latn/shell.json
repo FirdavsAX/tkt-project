@@ -1,11 +1,13 @@
 {
   "menu": "Asosiy menyu",
+  "account": "Akkaunt",
   "groups": {
     "content": "Kontent",
     "admin": "Boshqaruv"
   },
   "sections": {
     "home": "Bosh sahifa",
+    "courses": "Kurslar",
     "questions": "Savollar",
     "lessons": "Darslar",
     "decks": "Flashcardlar",

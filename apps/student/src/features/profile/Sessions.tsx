@@ -1,6 +1,6 @@
 import { ApiError, noContent, QueryContent, useApi, useFormatDate } from '@exam-prep/app-core'
 import { type SessionList, sessionListSchema } from '@exam-prep/contracts/identity'
-import { Button, EmptyState, useToast } from '@exam-prep/ui/components'
+import { Button, EmptyState, List, ListItem, useToast } from '@exam-prep/ui/components'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
@@ -19,11 +19,11 @@ export function Sessions() {
         sessions.length === 0 ? (
           <EmptyState title={t('sessions.empty')} />
         ) : (
-          <ul className="profile-list">
+          <List>
             {sessions.map((session) => (
               <SessionItem key={session.id} session={session} />
             ))}
-          </ul>
+          </List>
         )
       }
     </QueryContent>
@@ -55,25 +55,27 @@ function SessionItem({ session }: { session: SessionList['sessions'][number] }) 
   })
 
   return (
-    <li>
-      <span className="profile-item">
-        <span>{device}</span>
-        <span className="profile-note">
+    <ListItem
+      title={device}
+      note={
+        <>
           {session.isCurrent
             ? t('sessions.current')
             : t('lastUsed', { date: formatDate(session.lastUsedAt) })}
-          {session.status === 'paused' && ` · ${t('sessions.paused')}`}
-        </span>
-      </span>
-      {!session.isCurrent && (
-        <Button
-          aria-label={t('sessions.closeNamed', { device })}
-          loading={close.isPending}
-          onClick={() => close.mutate()}
-        >
-          {t('sessions.close')}
-        </Button>
-      )}
-    </li>
+          {session.status === 'paused' && `, ${t('sessions.paused')}`}
+        </>
+      }
+      end={
+        !session.isCurrent && (
+          <Button
+            aria-label={t('sessions.closeNamed', { device })}
+            loading={close.isPending}
+            onClick={() => close.mutate()}
+          >
+            {t('sessions.close')}
+          </Button>
+        )
+      }
+    />
   )
 }

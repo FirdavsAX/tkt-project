@@ -108,10 +108,10 @@ beforeEach(() => {
         },
       ],
     }),
-    [`GET /v1/catalog/modules/${moduleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${moduleId}/topics`]: () => ({
       topics: [{ id: topicId, title: 'Nouns' }],
     }),
-    [`GET /v1/catalog/modules/${otherModuleId}/topics`]: () => ({
+    [`GET /v1/catalog/studio/modules/${otherModuleId}/topics`]: () => ({
       topics: [{ id: otherTopicId, title: 'Planning' }],
     }),
     'GET /v1/question-bank/tags': () => ({ items: [] }),
@@ -184,7 +184,7 @@ const bulk = 'POST /v1/question-bank/questions'
 
 test('lists questions with their topic, tags and unpublished changes', async () => {
   await open('/questions')
-  expect(await screen.findAllByText('Multiple choice · First module · Nouns')).toHaveLength(2)
+  expect(await screen.findAllByText('Multiple choice, First module, Nouns')).toHaveLength(2)
   expect(screen.getByText('grammar')).toBeDefined()
   expect(screen.getByText('Has unpublished changes')).toBeDefined()
   expect(screen.getByText('Page 1 of 3')).toBeDefined()
