@@ -1,0 +1,149 @@
+.purchase,
+.purchase-section,
+.purchase-list,
+.purchase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.purchase {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.app-main .purchase h1,
+.purchase :is(h2, h3, p) {
+  margin: 0;
+}
+
+.purchase :is(h1, h2, h3, p, dd) {
+  overflow-wrap: anywhere;
+}
+
+.purchase :is(h2, h3) {
+  font-size: var(--text-large);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.purchase h3 {
+  font-size: var(--text-body);
+}
+
+.purchase-section {
+  margin-block-start: var(--space-4);
+}
+
+.purchase-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.purchase-card {
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.purchase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.purchase-row > h3 {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.purchase-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.purchase-text,
+.purchase-instructions {
+  white-space: pre-line;
+}
+
+.purchase-price {
+  font-size: var(--text-large);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.purchase-badge {
+  width: fit-content;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-muted);
+  font-size: var(--text-small);
+}
+
+.purchase-badge[data-status="confirmed"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.purchase-badge[data-status="rejected"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.purchase-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.purchase-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.purchase-facts dt {
+  color: var(--color-text-muted);
+}
+
+.purchase-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.purchase-total {
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-border);
+}
+
+.purchase-promo {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.purchase-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+
+.purchase-instructions {
+  margin-block-start: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+  user-select: text;
+}
+
+.purchase-steps a {
+  color: var(--color-accent);
+}

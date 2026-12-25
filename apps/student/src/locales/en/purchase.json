@@ -1,0 +1,81 @@
+{
+  "title": "Open a module",
+  "intro": "Payment opens the module's tests, mock exams and other practice. Video lessons are free for everyone.",
+  "money": "{{amount}} soʻm",
+  "waiting": "Waiting for payment",
+  "offers": "Modules",
+  "history": "Earlier requests",
+  "choose": "Choose",
+  "chooseNamed": "Choose: {{name}}",
+  "owned": "Open for you",
+  "closed": "Not open yet",
+  "empty": "No modules yet",
+  "emptyHint": "New modules will appear here.",
+  "back": "Back to modules",
+  "notForSale": "This module is not on sale now",
+  "notForSaleHint": "Have a look at the other modules.",
+  "opened": "The module is open",
+  "openedHint": "You can use its tests and practice.",
+  "reason": "Reason: {{reason}}",
+  "promo": {
+    "label": "Promo code (optional)",
+    "apply": "Apply",
+    "missing": "Type a promo code first.",
+    "notApplied": "The promo code is not applied yet. Press “Apply” or clear the field."
+  },
+  "total": {
+    "list": "Price",
+    "discount": "Discount: {{code}}, {{percent}}%",
+    "final": "To pay"
+  },
+  "send": {
+    "request": "Send a request",
+    "free": "Open for free",
+    "note": "You will see how to pay after the request. Nothing is charged automatically.",
+    "freeNote": "The promo code covers the whole price. The module opens at once."
+  },
+  "request": {
+    "title": "Payment",
+    "amount": "To pay",
+    "promo": "Promo code",
+    "number": "Request number",
+    "expires": "Valid until",
+    "free": "There is nothing to pay. The module opens after an administrator confirms the request."
+  },
+  "pay": {
+    "step": "Pay as described here",
+    "receipt": "Send the receipt and the request number to the administrator",
+    "wait": "The module opens after the administrator checks the payment.",
+    "missing": "The payment instructions are not ready yet. Do not pay now, check again a little later."
+  },
+  "cancel": {
+    "open": "Cancel the request",
+    "title": "Cancel the request?",
+    "note": "If you have already paid, do not cancel: wait for the administrator's answer. After cancelling, the promo code is returned and you can send a new request.",
+    "keep": "Keep it",
+    "submit": "Cancel the request",
+    "done": "The request is cancelled"
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "expired": "Expired"
+  },
+  "errors": {
+    "promo_not_valid": "This promo code does not work. Check the spelling.",
+    "promo_expired": "The promo code has expired.",
+    "promo_not_for_product": "This promo code is for another module.",
+    "promo_used_up": "This promo code has reached its limit.",
+    "promo_user_limit": "You have already used this promo code.",
+    "sales_closed": "Requests cannot be sent now.",
+    "not_for_sale": "This module is not on sale now.",
+    "request_already_open": "You already have an open request for this module.",
+    "request_closed": "This request is already closed.",
+    "request_not_found": "The request was not found.",
+    "access_already_open": "This module is already open for you.",
+    "rate_limited": "Too many attempts. Try again in a minute.",
+    "network": "The server could not be reached. Check your connection and try again.",
+    "other": "That did not work. Try again a little later."
+  }
+}
