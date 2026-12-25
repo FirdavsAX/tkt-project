@@ -3,10 +3,11 @@ import type { StudentAssessment } from '@exam-prep/contracts/assessment-attempts
 import { Button, buttonClass, EmptyState, List, Notice } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
+import { BackLink } from '../catalog/BackLink'
+import { ClosedPart } from '../catalog/ClosedPart'
 import { AttemptRow } from './AttemptRow'
 import { useErrorText, useRecentAttempts, useStartAttempt, useTest } from './api'
 import { useFacts } from './facts'
-import { ModuleClosed } from './ModuleClosed'
 
 /** What to know before starting, then the button, then earlier attempts. */
 export function TestPage() {
@@ -30,6 +31,9 @@ export function TestPage() {
   }
   return (
     <div className="tests">
+      <BackLink to={test.data ? `/practice?module=${test.data.moduleId}` : '/practice'}>
+        {t('title')}
+      </BackLink>
       <h1>{test.data?.title ?? t('title')}</h1>
       <QueryContent query={test}>{(data) => <Test key={data.id} test={data} />}</QueryContent>
     </div>
@@ -77,7 +81,7 @@ function Start({ test }: { test: StudentAssessment }) {
   const errorText = useErrorText()
   const start = useStartAttempt(test.id)
 
-  if (!test.hasAccess) return <ModuleClosed />
+  if (!test.hasAccess) return <ClosedPart moduleId={test.moduleId}>{t('closed')}</ClosedPart>
   if (test.activeAttemptId) {
     return (
       <Link

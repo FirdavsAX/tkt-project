@@ -12,7 +12,6 @@
   "emptyHint": "They appear here as soon as they are ready.",
   "notFound": "This test is not available",
   "closed": "This module is not open yet",
-  "openModule": "See modules",
   "inProgress": "In progress",
   "openUntil": "Open until {{time}}",
   "answersSaved": "Your answers are saved",

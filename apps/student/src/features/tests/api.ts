@@ -9,6 +9,7 @@ import {
   studentAssessmentSchema,
 } from '@exam-prep/contracts/assessment-attempts'
 import { courseListSchema } from '@exam-prep/contracts/catalog'
+import { dueCardsSchema } from '@exam-prep/contracts/learning-flashcards'
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -50,6 +51,16 @@ export function useTest(id: string) {
     queryKey: [...testsKey, 'one', id],
     queryFn: ({ signal }) =>
       api(studentAssessmentSchema, `/v1/assessment/assessments/${id}`, { signal }),
+  })
+}
+
+/** The review screens load the same under this key. */
+export function useDueCards() {
+  const api = useApi()
+  return useQuery({
+    queryKey: ['review', 'due'],
+    queryFn: () => api(dueCardsSchema, '/v1/learning/cards/due?limit=1'),
+    select: ({ total }) => total,
   })
 }
 

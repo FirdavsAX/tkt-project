@@ -2,6 +2,7 @@ import { LoadMore, QueryContent } from '@exam-prep/app-core'
 import { buttonClass, EmptyState, List } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { BackLink } from '../catalog/BackLink'
 import { AttemptRow } from './AttemptRow'
 import { useHistory } from './api'
 
@@ -10,6 +11,7 @@ export function HistoryPage() {
   const history = useHistory()
   return (
     <div className="tests">
+      <BackLink to="/practice">{t('title')}</BackLink>
       <h1>{t('history')}</h1>
       <QueryContent query={history}>
         {({ pages }) => {

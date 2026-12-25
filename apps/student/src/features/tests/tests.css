@@ -67,6 +67,10 @@
   white-space: pre-line;
 }
 
+.tests > .catalog-back + h1 {
+  margin-block-start: calc(var(--space-4) * -1);
+}
+
 .tests-continue {
   display: flex;
   flex-wrap: wrap;
@@ -433,4 +437,18 @@
 
 .result-question > p {
   margin-block-end: var(--space-3);
+}
+
+/* On a narrow screen the verdict goes under the answer instead of squeezing it. */
+.result-question .ui-choice {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.result-question .ui-choice-text {
+  flex-basis: 55%;
+}
+
+.result-question .ui-choice .ui-result {
+  margin-inline-start: calc(2.125rem + var(--space-3));
 }

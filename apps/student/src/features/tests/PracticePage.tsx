@@ -3,9 +3,9 @@ import type { AttemptSummary, StudentAssessment } from '@exam-prep/contracts/ass
 import { Badge, buttonClass, EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
-import { useModules, useRecentAttempts, useTests } from './api'
+import { ClosedPart } from '../catalog/ClosedPart'
+import { useDueCards, useModules, useRecentAttempts, useTests } from './api'
 import { useFacts } from './facts'
-import { ModuleClosed } from './ModuleClosed'
 import { attemptPath } from './steps'
 
 type Module = { id: string; title: string; hasAccess: boolean }
@@ -29,6 +29,7 @@ export function PracticePage() {
         .map((attempt) => (
           <Continue key={attempt.id} attempt={attempt} />
         ))}
+      <Cards />
       <QueryContent query={modules}>
         {(list) => <Modules modules={list} attempts={attempts.data ?? []} />}
       </QueryContent>
@@ -53,6 +54,19 @@ function Continue({ attempt }: { attempt: AttemptSummary }) {
         {t('continue')}
       </Link>
     </section>
+  )
+}
+
+function Cards() {
+  const { t } = useTranslation('review')
+  const due = useDueCards()
+  return (
+    <List>
+      <ListItem
+        title={<Link to="/practice/cards">{t('title')}</Link>}
+        note={due.data ? t('due', { count: due.data }) : undefined}
+      />
+    </List>
   )
 }
 
@@ -96,7 +110,7 @@ function ModuleTests({ module, attempts }: { module: Module; attempts: AttemptSu
           <EmptyState title={t('empty')} description={t('emptyHint')} />
         ) : (
           <>
-            {!module.hasAccess && <ModuleClosed />}
+            {!module.hasAccess && <ClosedPart moduleId={module.id}>{t('closed')}</ClosedPart>}
             {(['mock', 'practice'] as const).map((kind) => (
               <TestList
                 key={kind}

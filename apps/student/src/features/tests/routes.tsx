@@ -5,6 +5,7 @@ import { HistoryPage } from './HistoryPage'
 import { PracticePage } from './PracticePage'
 import { ResultPage } from './ResultPage'
 import { TestPage } from './TestPage'
+import '../catalog/catalog.css'
 import './tests.css'
 
 export const routes: RouteObject[] = [

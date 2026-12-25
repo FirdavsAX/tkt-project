@@ -132,9 +132,22 @@ beforeEach(() => {
       Response.json({
         courses: [{ id: uuid(9), slug: 'c', title: 'Course', description: null, modules }],
       }),
-    'GET /v1/commerce/offers': () => Response.json({ salesOpen, offers: [] }),
-    'GET /v1/commerce/requests/mine': () =>
-      Response.json({ salesOpen, paymentInstructions: null, paymentContact: null, requests: [] }),
+    'GET /v1/commerce/offers': () =>
+      Response.json({
+        salesOpen,
+        offers: salesOpen
+          ? [
+              {
+                productId: uuid(8),
+                name: 'P',
+                description: null,
+                moduleIds: [uuid(101)],
+                amount: 1,
+              },
+            ]
+          : [],
+      }),
+    'GET /v1/learning/cards/due': () => Response.json({ cards: [], total: 5 }),
     'GET /v1/assessment/assessments': () => Response.json({ assessments: [assessment] }),
     [`GET /v1/assessment/assessments/${uuid(1)}`]: () => Response.json(assessment),
     [`POST /v1/assessment/assessments/${uuid(1)}/attempts`]: () => Response.json(attempt),
@@ -196,6 +209,7 @@ test('lists the tests of a module with the best result and the open attempt', as
   const list = await screen.findByRole('list', { name: 'Mock exams' })
   expect(list.textContent).toContain('4 questions · 30 minutes')
   await waitFor(() => expect(list.textContent).toContain('3/4'))
+  expect(await screen.findByText('5 cards are ready to review')).toBeDefined()
   const running = screen.getByRole('region', { name: 'In progress' })
   expect(within(running).getByRole('link').getAttribute('href')).toBe(
     `/practice/attempts/${uuid(501)}`,
@@ -236,10 +250,10 @@ test.each([true, false])(
     await visit(`/practice/tests/${uuid(1)}`)
     await screen.findByText('This module is not open yet')
     await waitFor(() =>
-      expect(sent.some(({ route }) => route === 'GET /v1/commerce/requests/mine')).toBe(true),
+      expect(sent.some(({ route }) => route === 'GET /v1/commerce/offers')).toBe(true),
     )
-    if (isOpen) expect(await screen.findByRole('link', { name: 'See modules' })).toBeDefined()
-    else expect(screen.queryByRole('link', { name: 'See modules' })).toBeNull()
+    if (isOpen) expect(await screen.findByRole('link', { name: 'Open the module' })).toBeDefined()
+    else expect(screen.queryByRole('link', { name: 'Open the module' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Start' })).toBeNull()
   },
 )
