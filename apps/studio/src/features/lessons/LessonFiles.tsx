@@ -33,9 +33,13 @@ export function FileLink({ resource }: { resource: Resource }) {
     // Browsers allow a new tab only at the moment of the click, before the link arrives.
     const tab = window.open('about:blank', '_blank')
     try {
-      const { url } = await api(fileLinkSchema, `/v1/catalog/resources/${resource.id}/link`, {
-        method: 'POST',
-      })
+      const { url } = await api(
+        fileLinkSchema,
+        `/v1/catalog/studio/resources/${resource.id}/link`,
+        {
+          method: 'POST',
+        },
+      )
       if (tab) {
         tab.opener = null
         tab.location.href = url
@@ -130,7 +134,7 @@ function UploadDialog({
   const isClosed = useRef(false)
   const upload = useChange(
     ({ file, query }: { file: Blob; query: Record<string, string> }) =>
-      api(resourceSchema, `/v1/catalog/resources?${new URLSearchParams(query)}`, {
+      api(resourceSchema, `/v1/catalog/studio/resources?${new URLSearchParams(query)}`, {
         method: 'POST',
         body: file,
       }),
