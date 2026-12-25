@@ -139,13 +139,25 @@
       "question_archived": "Savol arxivlandi",
       "question_restored": "Savol arxivdan qaytarildi",
       "assessment_published": "Test nashr qilindi",
-      "assessment_archived": "Test arxivlandi"
+      "assessment_archived": "Test arxivlandi",
+      "price_changed": "Narx oʻzgardi",
+      "sales_settings_updated": "Sotuv sozlamasi oʻzgardi",
+      "promo_code_created": "Promokod yaratildi",
+      "promo_code_updated": "Promokod oʻzgardi",
+      "purchase_request_confirmed": "Xarid soʻrovi tasdiqlandi",
+      "purchase_request_rejected": "Xarid soʻrovi rad etildi",
+      "question_moved": "Savol koʻchirildi",
+      "deck_published": "Flashcard toʻplami nashr qilindi",
+      "deck_archived": "Flashcard toʻplami arxivlandi"
     },
     "entities": {
       "product": "Mahsulot",
       "lesson": "Dars",
       "question": "Savol",
-      "assessment": "Test"
+      "assessment": "Test",
+      "promo_code": "Promokod",
+      "app_setting": "Sozlama",
+      "deck": "Flashcard toʻplami"
     }
   }
 }

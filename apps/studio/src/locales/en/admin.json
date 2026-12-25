@@ -139,13 +139,25 @@
       "question_archived": "Question archived",
       "question_restored": "Question restored",
       "assessment_published": "Test published",
-      "assessment_archived": "Test archived"
+      "assessment_archived": "Test archived",
+      "price_changed": "Price changed",
+      "sales_settings_updated": "Sales settings changed",
+      "promo_code_created": "Promo code created",
+      "promo_code_updated": "Promo code changed",
+      "purchase_request_confirmed": "Purchase request confirmed",
+      "purchase_request_rejected": "Purchase request rejected",
+      "question_moved": "Question moved",
+      "deck_published": "Flashcard deck published",
+      "deck_archived": "Flashcard deck archived"
     },
     "entities": {
       "product": "Product",
       "lesson": "Lesson",
       "question": "Question",
-      "assessment": "Test"
+      "assessment": "Test",
+      "promo_code": "Promo code",
+      "app_setting": "Setting",
+      "deck": "Flashcard deck"
     }
   }
 }

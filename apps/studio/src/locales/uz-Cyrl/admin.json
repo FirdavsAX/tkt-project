@@ -139,13 +139,25 @@
       "question_archived": "Савол архивланди",
       "question_restored": "Савол архивдан қайтарилди",
       "assessment_published": "Тест нашр қилинди",
-      "assessment_archived": "Тест архивланди"
+      "assessment_archived": "Тест архивланди",
+      "price_changed": "Нарх ўзгарди",
+      "sales_settings_updated": "Сотув созламаси ўзгарди",
+      "promo_code_created": "Промокод яратилди",
+      "promo_code_updated": "Промокод ўзгарди",
+      "purchase_request_confirmed": "Харид сўрови тасдиқланди",
+      "purchase_request_rejected": "Харид сўрови рад этилди",
+      "question_moved": "Савол кўчирилди",
+      "deck_published": "Флешкард тўплами нашр қилинди",
+      "deck_archived": "Флешкард тўплами архивланди"
     },
     "entities": {
       "product": "Маҳсулот",
       "lesson": "Дарс",
       "question": "Савол",
-      "assessment": "Тест"
+      "assessment": "Тест",
+      "promo_code": "Промокод",
+      "app_setting": "Созлама",
+      "deck": "Флешкард тўплами"
     }
   }
 }
