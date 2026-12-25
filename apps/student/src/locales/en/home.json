@@ -7,5 +7,11 @@
   "allModules": "All modules",
   "noLessons": "Lessons are coming soon",
   "empty": "No modules yet",
-  "emptyHint": "New modules will appear here."
+  "emptyHint": "New modules will appear here.",
+  "retake": "Review the lesson",
+  "review": "Review",
+  "cards": "Review your flashcards",
+  "cardsDue": "Cards to review: {{value}}",
+  "allDone": "All lessons are completed",
+  "allDoneHint": "You can open any lesson again."
 }

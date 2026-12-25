@@ -68,5 +68,5 @@ export async function readNextSteps(
   const lessons = await loadLessons(db, userId)
   const retake = await findRetake(db, userId, open, lessons)
   const { total } = await listDueCards(db, userId, open, { limit: 1 })
-  return nextSteps(lessons, retake, total)
+  return nextSteps(lessons, retake, total, open)
 }

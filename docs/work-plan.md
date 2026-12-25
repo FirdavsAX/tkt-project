@@ -267,7 +267,7 @@ topilganini tuzat. CI yashil bo'lsa main'ga merge qil.
 - **O'qiydi:** 03, 06, 08, 02-paket natijasi
 - **Egallaydi:** `apps/student/src/features/home`, `apps/student/src/features/catalog`, `apps/student/src/features/lesson`
 - **Tayyor:** bosh sahifadagi asosiy tugma `Continue Learning` to'g'ri joyni ochadi. Sotib olinmagan modulda video ochiq, pullik qism belgilangan. Video to'xtagan joyidan davom etadi, ustini hech narsa yopmaydi, ishlamasa tushunarli xabar chiqadi. Completed va Mastered alohida ko'rinadi. Darsda `Report an Issue` bor.
-- **24 dan keyin qoladi:** hozir oxirgi ochilgan dars va video pozitsiyasi faqat qurilmada saqlanadi (`features/lesson/progress.ts`). Server tanlagan keyingi qadam, "Darsni yakunlash" tugmasi hamda Completed va Mastered holatlari 24 tayyor bo'lgach ulanadi. Player Telegram ichida 02 bilan birga sinaladi.
+- **Qolgani:** player Telegram ichida 02 bilan birga sinaladi. 25 tayyor bo'lgach, bosh sahifadagi qayta topshirish qadami darsni emas, testni ochadi.
 
 ### 28 Analitika
 - **Maqsad:** kichik dashboard, API va ekran birga.

@@ -1,14 +1,14 @@
-import { QueryContent, useUser } from '@exam-prep/app-core'
+import { QueryContent } from '@exam-prep/app-core'
 import type { ModuleDetail } from '@exam-prep/contracts/catalog'
-import { EmptyState } from '@exam-prep/ui/components'
+import { EmptyState, Icon, List, ListItem } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router'
-import { readLastLesson } from '../lesson/progress'
+import { Link, useParams } from 'react-router'
 import { isMissing, useModule } from './api'
 import { BackLink } from './BackLink'
 import { ClosedPart } from './ClosedPart'
+import { MasteryNote } from './MasteryNote'
 import { Missing } from './Missing'
-import { ListRow, Rows } from './Rows'
+import { useProgress } from './progress'
 
 export function ModulePage() {
   const { t } = useTranslation('catalog')
@@ -39,11 +39,24 @@ function groupByTopic({ lessons, topics }: ModuleDetail) {
 
 function ModuleContent({ module }: { module: ModuleDetail }) {
   const { t } = useTranslation('catalog')
-  const last = readLastLesson(useUser().id)
+  const { data } = useProgress()
+  const progress = data?.modules.find(({ moduleId }) => moduleId === module.id)
   return (
     <>
       <h1>{module.title}</h1>
       {module.description && <p className="catalog-lead">{module.description}</p>}
+      {progress && progress.lessonCount > 0 && (
+        <p className="catalog-lead catalog-counts">
+          <span>
+            {t('completedCount', { value: progress.completedCount, all: progress.lessonCount })}
+          </span>
+          {progress.testedCount > 0 && (
+            <span>
+              {t('masteredCount', { value: progress.masteredCount, all: progress.testedCount })}
+            </span>
+          )}
+        </p>
+      )}
       {!module.hasAccess && <ClosedPart moduleId={module.id}>{t('moduleClosed')}</ClosedPart>}
       {module.lessons.length === 0 && (
         <EmptyState title={t('noLessons')} description={t('noLessonsHint')} />
@@ -51,27 +64,30 @@ function ModuleContent({ module }: { module: ModuleDetail }) {
       {groupByTopic(module).map(({ topic, lessons }) => (
         <section className="catalog-section" key={lessons[0]?.lesson.id}>
           {topic && <h2>{topic}</h2>}
-          <Rows>
+          <List>
             {lessons.map(({ lesson, index }) => {
-              const current = lesson.id === last?.lessonId
+              const own = progress?.lessons.find(({ lessonId }) => lessonId === lesson.id)
               return (
-                <ListRow
+                <ListItem
                   key={lesson.id}
-                  index={index}
-                  to={`/learn/lessons/${lesson.id}`}
-                  current={current}
-                  leading={
-                    <span className="catalog-number" aria-hidden="true">
-                      {index + 1}
+                  start={
+                    <span className="catalog-number" data-completed={!!own?.completedAt}>
+                      {own?.completedAt ? (
+                        <>
+                          <Icon name="check" />
+                          <span className="ui-visually-hidden">{t('completed')}</span>
+                        </>
+                      ) : (
+                        <span aria-hidden="true">{index + 1}</span>
+                      )}
                     </span>
                   }
-                >
-                  <span className="catalog-row-title">{lesson.title}</span>
-                  {current && <span className="ui-visually-hidden">, {t('current')}</span>}
-                </ListRow>
+                  title={<Link to={`/learn/lessons/${lesson.id}`}>{lesson.title}</Link>}
+                  note={own?.mastery && <MasteryNote mastery={own.mastery} />}
+                />
               )
             })}
-          </Rows>
+          </List>
         </section>
       ))}
     </>

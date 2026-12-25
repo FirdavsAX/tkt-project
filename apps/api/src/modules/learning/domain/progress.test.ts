@@ -18,8 +18,15 @@ const retake = {
   bestPercent: 40,
   masteryPercent: 60,
 }
-const order = (...args: Parameters<typeof nextSteps>) =>
-  nextSteps(...args).map((step) => ('lessonId' in step ? [step.type, step.lessonId] : [step.type]))
+const order = (
+  lessons: LessonState[],
+  test: typeof retake | null,
+  dueCount: number,
+  open: string[] = [],
+) =>
+  nextSteps(lessons, test, dueCount, new Set(open)).map((step) =>
+    'lessonId' in step ? [step.type, step.lessonId] : [step.type],
+  )
 
 test('mastery needs a test and the best attempt at the level of the lesson', () => {
   expect(masteryOf(60, false, null)).toBeNull()
@@ -42,6 +49,16 @@ test('an unfinished lesson comes first, then a test, cards and a new lesson', ()
   expect(order(finished, retake, 4)[0]).toEqual(['retake_test', 'a'])
   expect(order(finished, null, 4)[0]).toEqual(['review_cards'])
   expect(order(finished, null, 0)).toEqual([['start_lesson', 'c']])
+})
+
+test('a new lesson of an open module goes before the ones of closed modules', () => {
+  const lessons = [lesson('a'), { ...lesson('b'), moduleId: 'bought' }]
+  expect(order(lessons, null, 0)).toEqual([['start_lesson', 'a']])
+  expect(order(lessons, null, 0, ['bought'])).toEqual([['start_lesson', 'b']])
+  // Nothing new is left in the open module.
+  expect(
+    order([lesson('a'), { ...lesson('b', 1, 2), moduleId: 'bought' }], null, 0, ['bought']),
+  ).toEqual([['start_lesson', 'a']])
 })
 
 test('the unfinished lesson opened last wins', () => {

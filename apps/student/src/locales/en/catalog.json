@@ -3,12 +3,17 @@
   "closed": "Videos are free, the rest is closed",
   "moduleClosed": "Video lessons are free for everyone. Explanations, files and tests appear when the module is open.",
   "open": "Open the module",
-  "current": "last opened lesson",
   "allModules": "All modules",
   "noLessons": "This module has no lessons yet",
   "noLessonsHint": "New lessons will appear here.",
   "moduleMissing": "Module not found",
   "missingHint": "The link may be old or wrong.",
   "empty": "No modules yet",
-  "emptyHint": "New modules will appear here."
+  "emptyHint": "New modules will appear here.",
+  "completed": "Completed",
+  "mastered": "Mastered",
+  "bestResult": "Test result {{best}}%, {{needed}}% needed to master",
+  "completedLessons": "Completed lessons",
+  "completedCount": "Completed: {{value}} / {{all}}",
+  "masteredCount": "Mastered: {{value}} / {{all}}"
 }

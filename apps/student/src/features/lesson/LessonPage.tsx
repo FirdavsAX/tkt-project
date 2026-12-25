@@ -1,19 +1,20 @@
-import { QueryContent, useApi, useUser } from '@exam-prep/app-core'
+import { QueryContent, useApi } from '@exam-prep/app-core'
 import { type LessonView, lessonViewSchema } from '@exam-prep/contracts/catalog'
-import { EmptyState, LessonText } from '@exam-prep/ui/components'
+import { EmptyState, LessonText, List, ListItem } from '@exam-prep/ui/components'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { isMissing, useModule } from '../catalog/api'
 import { BackLink } from '../catalog/BackLink'
 import { ClosedPart } from '../catalog/ClosedPart'
 import { Missing } from '../catalog/Missing'
-import { ListRow, Rows } from '../catalog/Rows'
 import { ReportIssue } from '../report-issue/ReportIssue'
+import { FinishLesson } from './FinishLesson'
+import { LessonDecks } from './LessonDecks'
 import { LessonFiles } from './LessonFiles'
 import { LessonVideo } from './LessonVideo'
-import { saveLastLesson } from './progress'
+import { useOpenLesson, useSavePosition } from './progress'
 
 export function LessonPage() {
   const { t } = useTranslation('lesson')
@@ -38,33 +39,49 @@ export function LessonPage() {
 
 function LessonContent({ lesson }: { lesson: LessonView }) {
   const { t } = useTranslation('lesson')
-  const userId = useUser().id
   const { id: lessonId, moduleId, video, paidContent } = lesson
   const { data: module } = useModule(moduleId)
   const place = module?.lessons.findIndex(({ id }) => id === lessonId) ?? -1
   const next = place < 0 ? undefined : module?.lessons[place + 1]
 
-  useEffect(() => saveLastLesson(userId, { lessonId, moduleId }), [userId, lessonId, moduleId])
+  const opened = useOpenLesson(lessonId)
+  // The saved place belongs to the video of this visit, not to one that replaces it meanwhile.
+  const [firstVideoKey] = useState(video?.key)
+  const savePosition = useSavePosition(lessonId, video?.key)
 
   return (
     <>
       <BackLink to={`/learn/modules/${moduleId}`}>{module?.title ?? t('module')}</BackLink>
       <h1>{lesson.title}</h1>
-      {video && <LessonVideo key={video.key} videoKey={video.key} title={lesson.title} />}
+      {video &&
+        // The player takes its starting place only once, so it waits for the answer.
+        (opened.isPending ? (
+          <div className="lesson-video-loading" />
+        ) : (
+          <LessonVideo
+            key={video.key}
+            videoKey={video.key}
+            title={lesson.title}
+            startSeconds={(video.key === firstVideoKey && opened.data?.videoSeconds) || 0}
+            onPosition={savePosition}
+          />
+        ))}
       {paidContent ? (
-        <PaidContent lessonId={lessonId} content={paidContent} hasVideo={video !== null} />
+        <>
+          <PaidContent lessonId={lessonId} content={paidContent} hasVideo={video !== null} />
+          <LessonDecks lessonId={lessonId} moduleId={moduleId} />
+        </>
       ) : (
         <ClosedPart moduleId={moduleId}>{t('closed')}</ClosedPart>
       )}
+      {!opened.isPending && <FinishLesson lessonId={lessonId} progress={opened.data} />}
       <footer className="catalog-section">
         {next && (
           <>
             <h2>{t('next')}</h2>
-            <Rows>
-              <ListRow index={0} to={`/learn/lessons/${next.id}`}>
-                <span className="catalog-row-title">{next.title}</span>
-              </ListRow>
-            </Rows>
+            <List>
+              <ListItem title={<Link to={`/learn/lessons/${next.id}`}>{next.title}</Link>} />
+            </List>
           </>
         )}
         <div className="lesson-report">

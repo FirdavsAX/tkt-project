@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createTestApp } from '@exam-prep/app-core/testing'
+import type { Mastery, NextStep } from '@exam-prep/contracts/learning-progress'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Outlet } from 'react-router'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { routes as catalogRoutes } from '../catalog/routes'
 import { routes as homeRoutes } from '../home/routes'
-import { readVideoPosition, saveVideoPosition } from './progress'
 import { routes as lessonRoutes } from './routes'
 import { playerState } from './youtube'
 
@@ -30,6 +30,12 @@ let owned: string[]
 let offers: { productId: string; moduleIds: string[] }[]
 let salesOpen: (channel: string | null) => boolean
 let requests: string[]
+let positions: unknown[]
+let steps: NextStep[]
+let completed: string[]
+let mastery: Mastery | null
+let videoSeconds: number | null
+let openFails: boolean
 
 const module = (id: number) => ({
   id: uuid(id),
@@ -44,6 +50,14 @@ const lessons = [
   { id: uuid(22), topicId: null, title: 'Phonology' },
 ].map((lesson) => ({ ...lesson, masteryPercent: 70, hasVideo: true }))
 
+const now = '2026-01-02T10:00:00.000Z'
+const progressOf = (lessonId: string) => ({
+  lessonId,
+  startedAt: now,
+  completedAt: completed.includes(lessonId) ? now : null,
+  mastery: lessonId === uuid(20) ? mastery : null,
+})
+
 function answer(route: string, url: URL): unknown {
   if (route === 'GET /v1/catalog/courses') {
     const modules = [module(1), module(2)]
@@ -53,6 +67,30 @@ function answer(route: string, url: URL): unknown {
     const open = salesOpen(url.searchParams.get('channel'))
     const list = offers.map((offer) => ({ name: 'P', description: null, amount: 1000, ...offer }))
     return { salesOpen: open, offers: open ? list : [] }
+  }
+  if (route === 'GET /v1/learning/next-steps') return { steps }
+  if (route === 'GET /v1/learning/decks') {
+    const deck = { id: uuid(60), moduleId: uuid(1), topicId: null, lessonIds: [uuid(20)] }
+    const counts = { cardCount: 12, newCount: 12, dueCount: 0 }
+    return { hasAccess: true, decks: [{ ...deck, ...counts, title: 'Terms', description: null }] }
+  }
+  if (route === 'GET /v1/learning/progress') {
+    const counts = { lessonCount: 3, completedCount: completed.length }
+    const tests = { testedCount: 1, masteredCount: mastery?.isMastered ? 1 : 0 }
+    return {
+      modules: [1, 2].map((number) => ({
+        moduleId: uuid(number),
+        ...counts,
+        ...tests,
+        lessons: lessons.map(({ id }) => progressOf(id)),
+      })),
+    }
+  }
+  const [, lessonId, action] = route.match(/^POST \/v1\/learning\/lessons\/(.+)\/(.+)$/) ?? []
+  if (lessonId) {
+    if (action === 'open' && openFails) return undefined
+    if (action === 'complete') completed.push(lessonId)
+    return { ...progressOf(lessonId), videoSeconds }
   }
   const [, kind, id] = route.match(/^GET \/v1\/catalog\/(modules|lessons)\/(.+)$/) ?? []
   if (kind === 'modules' && [uuid(1), uuid(2)].includes(id ?? '')) {
@@ -100,12 +138,22 @@ beforeEach(() => {
   offers = [{ productId: uuid(70), moduleIds: [uuid(1)] }]
   salesOpen = () => true
   requests = []
+  positions = []
+  steps = []
+  completed = []
+  mastery = null
+  videoSeconds = null
+  openFails = false
   events = undefined
   seconds = 0
   vi.stubGlobal('scrollTo', () => {})
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
     const url = new URL(path, 'http://localhost')
     requests.push(url.pathname + url.search)
+    if (url.pathname.endsWith('/video-position')) {
+      positions.push(JSON.parse(String(init.body)))
+      return new Response(null, { status: 204 })
+    }
     const body = answer(`${init.method} ${url.pathname}`, url)
     if (body) return Response.json(body)
     return Response.json({ error: { code: 'not_found', message: '' } }, { status: 404 })
@@ -131,25 +179,72 @@ async function open(path: string) {
 const lessonPath = `/learn/lessons/${uuid(20)}`
 const href = (element: HTMLElement) => element.getAttribute('href')
 
-test('home starts with the first lesson of an owned module, then continues the last one', async () => {
-  owned = [uuid(2)]
-  const { router } = await open('/')
-  expect(href(await screen.findByRole('link', { name: 'Start learning' }))).toBe(lessonPath)
-  expect(requests).toContain(`/v1/catalog/modules/${uuid(2)}`)
-  expect(screen.queryByRole('link', { name: /Module 1/ })).toBeNull()
+const lessonStep = { lessonId: uuid(21), moduleId: uuid(1), title: 'Verb forms' }
 
-  await act(() => router.navigate(`/learn/lessons/${uuid(21)}`))
-  await screen.findByRole('heading', { name: 'Verb forms' })
-  await act(() => router.navigate('/'))
+test('home opens the step the server chose and offers waiting cards', async () => {
+  steps = [
+    { type: 'continue_lesson', ...lessonStep },
+    { type: 'review_cards', dueCount: 4 },
+  ]
+  await open('/')
   const next = await screen.findByRole('link', { name: 'Continue learning' })
   expect(href(next)).toBe(`/learn/lessons/${uuid(21)}`)
+  expect(screen.getByRole('heading', { name: 'Verb forms' })).toBeDefined()
+  expect(href(screen.getByRole('link', { name: 'Cards to review: 4' }))).toBe('/practice/review')
+  expect(screen.queryByRole('link', { name: /Module 2/ })).toBeNull()
+})
+
+test('home explains a weak test and leads back to its lesson', async () => {
+  steps = [
+    {
+      type: 'retake_test',
+      assessmentId: uuid(80),
+      bestPercent: 55,
+      masteryPercent: 70,
+      ...lessonStep,
+    },
+  ]
+  await open('/')
+  const link = await screen.findByRole('link', { name: 'Review the lesson' })
+  expect(href(link)).toBe(`/learn/lessons/${uuid(21)}`)
+  expect(screen.getByText('Test result 55%, 70% needed to master')).toBeDefined()
+})
+
+test('home says so when every lesson is completed', async () => {
+  await open('/')
+  expect(await screen.findByText('All lessons are completed')).toBeDefined()
+})
+
+test('a module shows completion and mastery apart', async () => {
+  completed = [uuid(20), uuid(21)]
+  mastery = { bestPercent: 80, masteryPercent: 70, isMastered: true }
+  await open(`/learn/modules/${uuid(1)}`)
+  expect(await screen.findByText('Completed: 2 / 3')).toBeDefined()
+  expect(screen.getByText('Mastered: 1 / 1')).toBeDefined()
+  const row = (name: string) => screen.getByRole('link', { name }).closest('li')?.textContent
+  expect(row('Word classes')).toBe('CompletedWord classesMastered')
+  expect(row('Verb forms')).toBe('CompletedVerb forms')
+  expect(row('Phonology')).toBe('3Phonology')
+})
+
+test('finishing a lesson is saved and does not claim mastery', async () => {
+  mastery = { bestPercent: 40, masteryPercent: 70, isMastered: false }
+  await open(lessonPath)
+  fireEvent.click(await screen.findByRole('button', { name: 'Finish the lesson' }))
+  expect(await screen.findByText('Lesson completed')).toBeDefined()
+  expect(completed).toEqual([uuid(20)])
+  expect(screen.getByText('Test result 40%, 70% needed to master')).toBeDefined()
+  expect(screen.queryByText('Mastered')).toBeNull()
+  expect(document.activeElement?.textContent).toContain('Lesson completed')
 })
 
 test('the catalog marks closed modules and a module lists lessons in order', async () => {
   const { router } = await open('/learn')
   const closed = await screen.findByRole('link', { name: /Module 2/ })
-  expect(closed.textContent).toContain('Videos are free')
-  expect(screen.getByRole('link', { name: /Module 1/ }).textContent).not.toContain('closed')
+  expect(closed.closest('li')?.textContent).toContain('Videos are free')
+  expect(screen.getByRole('link', { name: /Module 1/ }).closest('li')?.textContent).not.toContain(
+    'closed',
+  )
 
   await act(() => router.navigate(`/learn/modules/${uuid(1)}`))
   expect(await screen.findAllByRole('heading', { name: 'Grammar' })).toHaveLength(1)
@@ -185,6 +280,9 @@ test('an open lesson shows its content, the next lesson and the report button', 
   const next = await screen.findByRole('link', { name: 'Verb forms' })
   expect(href(next)).toBe(`/learn/lessons/${uuid(21)}`)
   expect(requests.some((path) => path.includes('offers'))).toBe(false)
+  expect(href(await screen.findByRole('link', { name: 'Terms' }))).toBe(
+    `/practice/decks/${uuid(60)}`,
+  )
 
   fireEvent.click(screen.getByRole('button', { name: /Handout/ }))
   expect(await screen.findByText(/The file did not open/)).toBeDefined()
@@ -192,7 +290,7 @@ test('an open lesson shows its content, the next lesson and the report button', 
 })
 
 test('the video resumes, saves its place and explains a failure', async () => {
-  saveVideoPosition('test', videoKey, 95.7)
+  videoSeconds = 95
   const { unmount } = await open(lessonPath)
   const frame = await screen.findByTitle<HTMLIFrameElement>('Video: Word classes')
   expect(new URL(frame.src).searchParams.get('start')).toBe('95')
@@ -203,10 +301,10 @@ test('the video resumes, saves its place and explains a failure', async () => {
   seconds = 200
   // Not played yet, so the saved place stays.
   document.dispatchEvent(new Event('visibilitychange'))
-  expect(readVideoPosition('test', videoKey)).toBe(95)
+  expect(positions).toEqual([])
   act(() => events?.onStateChange({ data: playerState.playing }))
   act(() => events?.onStateChange({ data: playerState.paused }))
-  expect(readVideoPosition('test', videoKey)).toBe(200)
+  expect(positions).toEqual([{ videoKey, seconds: 200 }])
 
   act(() => events?.onError({ data: 150 }))
   expect(screen.getByRole('alert').textContent).toContain('cannot be played')
@@ -216,18 +314,30 @@ test('the video resumes, saves its place and explains a failure', async () => {
   expect(screen.queryByRole('alert')).toBeNull()
   seconds = 300
   unmount()
-  expect(readVideoPosition('test', videoKey)).toBe(300)
+  expect(positions.at(-1)).toEqual({ videoKey, seconds: 300 })
 })
 
 test('a video watched to the end starts over next time', async () => {
-  saveVideoPosition('test', videoKey, 500)
+  videoSeconds = 500
   await open(lessonPath)
   await screen.findByTitle('Video: Word classes')
   await waitFor(() => expect(events).toBeDefined())
   act(() => events?.onStateChange({ data: playerState.playing }))
   seconds = 600
   act(() => events?.onStateChange({ data: playerState.ended }))
-  expect(readVideoPosition('test', videoKey)).toBe(0)
+  expect(positions).toEqual([{ videoKey, seconds: 0 }])
+})
+
+test('keeps the saved place on the server when it could not be read', async () => {
+  openFails = true
+  await open(lessonPath)
+  await screen.findByTitle('Video: Word classes', undefined, { timeout: 3000 })
+  await waitFor(() => expect(events).toBeDefined())
+  act(() => events?.onStateChange({ data: playerState.playing }))
+  seconds = 30
+  act(() => events?.onStateChange({ data: playerState.paused }))
+  expect(positions).toEqual([])
+  expect(screen.getByRole('button', { name: 'Finish the lesson' })).toBeDefined()
 })
 
 test('a wrong address leads back to the modules', async () => {
