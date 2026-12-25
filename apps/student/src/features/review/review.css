@@ -47,6 +47,11 @@
   gap: var(--space-3);
 }
 
+/* The text at the end lies over the row's link, so a tap on it must reach the link. */
+.review .ui-list-end {
+  pointer-events: none;
+}
+
 .review-state {
   color: var(--color-text-muted);
   font-size: var(--text-small);
@@ -75,7 +80,7 @@
   outline-offset: -2px;
 }
 
-.review-mistake summary .review-text {
+.review-mistake summary > :first-child {
   min-width: 0;
 }
 
