@@ -126,7 +126,7 @@
     "status": "Status",
     "editNamed": "Edit: {{code}}",
     "history": "History",
-    "usesOf": "Uses of {{code}}",
+    "usesOf": "History: {{code}}",
     "usesCaption": "Newest first",
     "noUses": "Not used yet",
     "enable": "Switch on",

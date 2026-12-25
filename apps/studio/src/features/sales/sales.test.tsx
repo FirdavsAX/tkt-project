@@ -307,7 +307,7 @@ test('shows every use of a code', async () => {
   })
   await open('/sales/promo-codes')
   await screen.findByText('NEW20')
-  click('Uses of NEW20')
+  click('History: NEW20')
   expect(await dialog().findByText('Returned')).toBeDefined()
 })
 
