@@ -1,0 +1,125 @@
+.analytics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 64rem;
+  transition: opacity var(--motion-duration);
+}
+
+/* The numbers of the last period stay, slightly faded, until the new ones arrive. */
+.analytics[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.analytics > .ui-button {
+  justify-self: start;
+}
+
+.app-main .analytics :is(h1, h2),
+.analytics-note {
+  margin: 0;
+}
+
+.analytics h2 {
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+.analytics-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.analytics-header > .ui-field {
+  width: 11rem;
+}
+
+.analytics-filter {
+  max-width: 18rem;
+}
+
+.analytics-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.analytics-note {
+  max-width: var(--reading-width);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.analytics .ui-list-note {
+  max-width: 34rem;
+}
+
+.analytics .ui-list-item {
+  gap: var(--space-4);
+}
+
+.analytics-amount {
+  display: grid;
+  max-width: 9rem;
+  font-weight: 550;
+  text-align: end;
+}
+
+.analytics-amount small {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.analytics-count {
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+.analytics td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics tbody th {
+  min-width: 6.5rem;
+}
+
+.analytics-prompt {
+  display: -webkit-box;
+  min-width: 14rem;
+  max-width: 32rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* On a phone the numbers go under the text and start where it starts. */
+@media (max-width: 40rem) {
+  .analytics .ui-list-item:has(.ui-ring) {
+    flex-wrap: wrap;
+  }
+
+  .analytics .ui-list-item:has(.ui-ring) > .ui-list-text {
+    flex-basis: calc(100% - 4.5rem);
+  }
+
+  .analytics .ui-list-item:has(.ui-ring) > .ui-list-end {
+    margin-block-start: calc(var(--space-3) * -1);
+    margin-inline-start: 4.5rem;
+    flex: 1 1 calc(100% - 4.5rem);
+    min-width: 0;
+  }
+
+  .analytics-amount {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    max-width: none;
+    text-align: start;
+  }
+}

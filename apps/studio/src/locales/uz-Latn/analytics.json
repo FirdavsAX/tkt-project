@@ -1,0 +1,80 @@
+{
+  "title": "Analitika",
+  "period": {
+    "label": "Davr",
+    "days": "Oxirgi {{days}} kun"
+  },
+  "pages": {
+    "label": "Analitika sahifalari",
+    "overview": "Umumiy",
+    "questions": "Savollar natijasi"
+  },
+  "scope": "Xodimlar akkaunti hisobga kirmaydi. Chiziqcha sanaydigan narsa boʻlmaganini bildiradi.",
+  "attempts_one": "{{count}} ta urinish",
+  "attempts_other": "{{count}} ta urinish",
+  "passed": "{{total}} tadan {{count}} tasi maqsadga yetdi",
+  "metrics": {
+    "activation": {
+      "name": "Faollashish",
+      "definition": "Shu davrda qoʻshilgan oʻquvchilarning qanchasi kamida bitta dars yoki testni tugatgan."
+    },
+    "lessonCompletion": {
+      "name": "Darsni tugatish",
+      "definition": "Oʻquvchilar shu davrda birinchi marta ochgan darslarning qanchasi tugatilgan."
+    },
+    "retention": {
+      "name": "Qaytish",
+      "definition": "Bundan oldingi xuddi shuncha kunda oʻqigan oʻquvchilarning qanchasi shu davrda ham oʻqigan."
+    },
+    "practice": {
+      "name": "Test bali",
+      "definition": "Shu davrda tugatilgan testlarning oʻrtacha bali, mock imtihonlarsiz."
+    },
+    "mock": {
+      "name": "Mock imtihon bali",
+      "definition": "Shu davrda tugatilgan mock imtihonlarning oʻrtacha bali."
+    },
+    "conversion": {
+      "name": "Xaridga oʻtish",
+      "definition": "Shu davrda qoʻshilgan oʻquvchilarning qanchasi pul toʻlab access olgan."
+    }
+  },
+  "modules": {
+    "title": "Modullar faolligi",
+    "definition": "Faol oʻquvchi dars ochgan yoki tugatgan, test boshlagan yoki tugatgan boʻladi.",
+    "module": "Modul",
+    "students": "Faol oʻquvchilar",
+    "lessons": "Tugatilgan darslar",
+    "tests": "Tugatilgan testlar",
+    "average": "Oʻrtacha ball",
+    "empty": "Hali modul yoʻq"
+  },
+  "sales": {
+    "title": "Sotuv",
+    "source": {
+      "manual_payment": {
+        "name": "Toʻlov bilan ochilgan",
+        "definition": "Shu davrda toʻlovdan keyin ochilgan accesslar. Bekor qilingani sanalmaydi."
+      },
+      "promo_code": {
+        "name": "Bepul promokod bilan ochilgan",
+        "definition": "Shu davrda 100% chegirmali kod bilan ochilgan accesslar."
+      },
+      "admin": {
+        "name": "Admin ochgan",
+        "definition": "Shu davrda xarid soʻrovisiz ochilgan accesslar."
+      }
+    }
+  },
+  "questions": {
+    "definition": "Shu davrda tugatilgan testlardagi javoblar, har bir savolning hozirgi versiyasi boʻyicha. Javobsiz qolgan savol toʻgʻri hisoblanmaydi.",
+    "question": "Savol",
+    "correct": "Toʻgʻri",
+    "skipped": "Javobsiz",
+    "asked": "Necha marta tushgan",
+    "allModules": "Hamma modul",
+    "modulesFailed": "Modullar yuklanmadi. Sahifani yangilang.",
+    "empty": "Hali natija yoʻq",
+    "emptyHint": "Natijalar oʻquvchilar test tugatgandan keyin chiqadi. Uzunroq davrni tanlab koʻring."
+  }
+}

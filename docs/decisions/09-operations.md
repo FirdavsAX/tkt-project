@@ -14,6 +14,23 @@ Har bir dars va savolda `Report an Issue` bor. Xabarda kontent ID'si va versiyas
 
 Kichik dashboard activation, lesson completion, test performance, retention, free-to-paid conversion va modullar faolligini ko'rsatadi. Methodist har bir savolning natijasini ham ko'radi. **Taklif:** hodisalar o'z bazamizda saqlanadi, tashqi tracker yo'q. Video bepul bo'lgani uchun "free" foydalanuvchi bu hech narsa sotib olmasdan kirgan o'quvchi.
 
+**Taklif:** davr oxirgi 7, 30 yoki 90 kun. Xodimlar hisobga kirmaydi, foizlar pastga yaxlitlanadi. Har bir ta'rif ekranda ham yozilgan.
+
+| Ko'rsatkich | Ta'rif |
+| --- | --- |
+| Activation | Davrda qo'shilganlardan kamida bitta dars yoki testni tugatganlar |
+| Lesson completion | Davrda birinchi marta ochilgan darslardan tugatilganlari |
+| Test performance | Davrda yopilgan attemptlarning o'rtacha bali, test va mock alohida |
+| Retention | Oldingi xuddi shuncha kunda faol bo'lganlardan shu davrda ham faol bo'lganlar |
+| Conversion | Davrda qo'shilganlardan to'lov bilan ochilgan, bekor qilinmagan accessi borlar. Bepul promokod va admin bergan access alohida sanaladi |
+| Modul faolligi | Faol o'quvchilar, tugatilgan darslar, yopilgan attemptlar va o'rtacha ball |
+| Savol natijasi | Savolning hozirgi published versiyasiga berilgan javoblar. Javobsiz savol to'g'ri emas |
+
+- Faol o'quvchi dars ochgan yoki tugatgan, test boshlagan yoki topshirgan bo'ladi. Ilovaga kirishning o'zi va flashcard takrorlash hozircha sanalmaydi.
+- Muddati o'tib, hali yopilmagan attempt sanalmaydi. U yopilgach, muddati tugagan kunga yoziladi.
+- Faollik hodisalardan, qolgan sonlar asosiy jadvallardan olinadi. Buning uchun analitika boshqa modullarning jadvallarini faqat o'qiydi.
+- Methodist sotuv ko'rsatkichlarini ko'rmaydi, ularni server faqat adminga beradi.
+
 ## Audit log
 
 Kim, nima, qachon va nega: access berish va bekor qilish, so'rov qarorlari, promokod o'zgarishi va avtomatik access, rol o'zgarishi, qurilma limitini tiklash, publish. Yozuvlar tahrirlanmaydi.
