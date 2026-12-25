@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "build": "wrangler deploy --dry-run --outdir dist",
+    "build": "wrangler deploy --dry-run --env staging --outdir dist && wrangler deploy --dry-run --env production --outdir dist",
     "typecheck": "tsc",
     "openapi": "tsx scripts/openapi.ts",
     "check:openapi": "tsx scripts/openapi.ts --check",
@@ -16,6 +16,7 @@
     "@exam-prep/contracts": "workspace:*",
     "@hono/zod-openapi": "^1.7.0",
     "@neondatabase/serverless": "^1.2.2",
+    "@sentry/cloudflare": "^11.29.0",
     "drizzle-orm": "^0.45.4",
     "hono": "^5.0.5",
     "zod": "^4.6.7"

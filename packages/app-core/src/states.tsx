@@ -2,6 +2,7 @@ import { buttonClass, EmptyState, ErrorState } from '@exam-prep/ui/components'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useRouteError } from 'react-router'
+import { reportError } from './error-reports'
 
 export function NotFound() {
   const { t } = useTranslation('app')
@@ -37,7 +38,7 @@ export function SignedOut() {
 export function RouteCrash() {
   const { t } = useTranslation('app')
   const error = useRouteError()
-  useEffect(() => console.error(error), [error])
+  useEffect(() => reportError(error), [error])
   return (
     <ErrorState
       title={t('crashTitle')}
