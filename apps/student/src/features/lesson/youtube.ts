@@ -23,19 +23,30 @@ declare global {
 
 export const playerState = { ended: 0, playing: 1, paused: 2 } as const
 
+const loadTimeoutMs = 15_000
+
 let loading: Promise<YouTubeApi> | null = null
 
 /** Loads the script once. After a failure the next call tries again. */
 export function loadYouTube(): Promise<YouTubeApi> {
   loading ??= new Promise((resolve, reject) => {
-    window.onYouTubeIframeAPIReady = () => resolve(window.YT as YouTubeApi)
     const script = document.createElement('script')
-    script.src = 'https://www.youtube.com/iframe_api'
-    script.onerror = () => {
+    const fail = () => {
+      clearTimeout(timer)
       script.remove()
+      // A half-loaded script would not load its second part again.
+      delete window.YT
       loading = null
       reject(new Error('The YouTube script did not load'))
     }
+    // The script loads a second one, whose failure it does not report.
+    const timer = setTimeout(fail, loadTimeoutMs)
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timer)
+      resolve(window.YT as YouTubeApi)
+    }
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.onerror = fail
     document.head.append(script)
   })
   return loading
