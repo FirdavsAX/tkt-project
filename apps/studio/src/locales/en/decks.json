@@ -1,0 +1,77 @@
+{
+  "list": {
+    "title": "Flashcard decks",
+    "create": "New deck",
+    "caption": "Last changed first",
+    "empty": "This module has no decks yet",
+    "emptyHint": "Create the first deck."
+  },
+  "fields": {
+    "title": "Title",
+    "description": "Description (optional)",
+    "cards": "Cards",
+    "lessons": "Lessons",
+    "updatedAt": "Changed"
+  },
+  "done": {
+    "publish": "Deck published",
+    "archive": "Deck archived",
+    "save": "Deck saved",
+    "edit": "Card saved",
+    "remove": "Card removed"
+  },
+  "archive": {
+    "title": "Archive the deck?",
+    "note": "Students will no longer see the deck. Its cards and review schedules stay, and you can restore it later."
+  },
+  "editor": {
+    "back": "Back to decks",
+    "title": "Flashcard deck",
+    "details": "Deck details",
+    "atOnce": "The deck is published. Students see every change at once.",
+    "archived": "This deck is archived, so students do not see it.",
+    "outdated": "The deck was changed elsewhere while you were editing. Saving replaces those changes.",
+    "failed": "The deck was not saved",
+    "noLessons": "The module has no lessons yet."
+  },
+  "cards": {
+    "title": "Cards: {{count}}",
+    "add": "Add a card",
+    "addSubmit": "Add",
+    "finish": "Done",
+    "added": "Cards added: {{count}}. You can add another one.",
+    "empty": "No cards yet",
+    "emptyHint": "Write your own text or add a question from the bank.",
+    "type": "Card type",
+    "types": {
+      "text": "My own text",
+      "question": "A question from the bank"
+    },
+    "front": "Front",
+    "back": "Back",
+    "frontNeeded": "Fill in the front.",
+    "backNeeded": "Fill in the back.",
+    "question": "Question from the bank",
+    "hidden": "The question is not published, so students do not see this card",
+    "used": "Already in the deck",
+    "search": "Search questions",
+    "chooseQuestion": "Choose a question",
+    "questionNeeded": "Choose a question.",
+    "nothingFound": "No questions found.",
+    "more": "Showing {{shown}} of {{count}}. Search to find the rest.",
+    "edit": "Edit",
+    "editNamed": "Edit: {{name}}",
+    "editTitle": "Edit the card",
+    "remove": "Remove: {{name}}",
+    "removeTitle": "Remove the card?",
+    "removeNote": "The card leaves the deck and cannot be brought back. The review history of students stays.",
+    "removeSubmit": "Remove"
+  },
+  "preview": {
+    "title": "As a student sees it",
+    "place": "Card {{place}} of {{count}}",
+    "previous": "Previous",
+    "next": "Next",
+    "answer": "Show the answer"
+  }
+}

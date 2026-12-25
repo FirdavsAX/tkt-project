@@ -75,6 +75,16 @@ test('sends JSON and accepts an empty answer', async () => {
   expect(fetchSpy.mock.calls[0]?.[1]).toMatchObject({ method: 'POST', body: '{"x":1}' })
 })
 
+test('sends a file as it is with its own type', async () => {
+  const fetchSpy = vi.fn(async (_path: string, _init: RequestInit) => json(201, { id: 'a' }))
+  vi.stubGlobal('fetch', fetchSpy)
+  const body = new Blob(['x'], { type: 'application/pdf' })
+  await plainApi()(schema, '/v1/a', { method: 'POST', body })
+  const init = fetchSpy.mock.calls[0]?.[1]
+  expect(init?.body).toBe(body)
+  expect(new Headers(init?.headers).get('Content-Type')).toBe('application/pdf')
+})
+
 test.each([
   ['an answer that breaks the contract', () => json(200, { id: 1 }), 'invalid_response', 200],
   [
