@@ -1,0 +1,272 @@
+/* Shared by the lesson and deck screens. */
+.builder-stack,
+.builder-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.builder-stack :is(h1, h2) {
+  margin: 0;
+}
+
+.builder-stack h2 {
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+.builder-stack h2:focus {
+  outline: none;
+}
+
+.builder-stack summary {
+  width: fit-content;
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.builder-reading {
+  max-width: var(--reading-width);
+}
+
+.builder-picker {
+  max-width: 24rem;
+}
+
+.builder-columns {
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.builder-plain,
+.builder-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.builder-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.builder-group legend {
+  margin-block-end: var(--space-2);
+  padding: 0;
+  font-weight: 550;
+}
+
+.builder-row,
+.builder-tools,
+.builder-move,
+.builder-name,
+.builder-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Does not stick to the screen, because it would cover the video player. */
+.builder-row {
+  gap: var(--space-3);
+}
+
+.builder-tools,
+.builder-move,
+.builder-name {
+  flex-wrap: nowrap;
+}
+
+.builder-tools {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* Keeps the hidden text inside the table's scroll area, so it cannot widen the page. */
+.builder-move {
+  position: relative;
+  gap: 0;
+}
+
+.builder-up .ui-icon {
+  rotate: 180deg;
+}
+
+.builder-name {
+  align-items: baseline;
+  min-width: 12rem;
+}
+
+.builder-tight {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.builder-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.builder-back,
+.builder-note a {
+  width: fit-content;
+  color: var(--color-accent);
+}
+
+.builder-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.builder-link:hover {
+  text-decoration: underline;
+}
+
+.builder-badge {
+  width: fit-content;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-muted);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.builder-badge[data-status="published"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.builder-badge[data-status="archived"] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.builder-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.builder-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.builder-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.builder-list > li:has(.builder-tools) {
+  flex-wrap: wrap;
+}
+
+.builder-list > li:has(.builder-tools) > .builder-tight {
+  flex: 1 1 12rem;
+}
+
+.builder-attach {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.builder-attach > .ui-field {
+  width: 100%;
+}
+
+.builder-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-2);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.builder-entry > .ui-field {
+  grid-column: 1;
+}
+
+.builder-entry > button {
+  grid-area: 1 / 2;
+  margin-block-start: var(--space-6);
+}
+
+.builder-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.builder-glossary {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.builder-glossary dt {
+  font-weight: 600;
+}
+
+.builder-glossary dd {
+  margin: 0;
+}
+
+.builder-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.builder-choices {
+  display: grid;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+
+@media (min-width: 80rem) {
+  .builder-columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .builder-entry {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  }
+
+  .builder-entry > .ui-field:nth-child(2) {
+    grid-column: 2;
+  }
+
+  .builder-entry > button {
+    grid-area: 1 / 3;
+  }
+}

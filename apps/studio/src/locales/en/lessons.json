@@ -1,0 +1,160 @@
+{
+  "module": "Module",
+  "noModules": "No modules yet",
+  "notFound": "There is nothing here",
+  "choose": "Choose",
+  "cancel": "Cancel",
+  "create": "Create",
+  "save": "Save",
+  "attach": "Attach",
+  "detach": "Detach: {{name}}",
+  "percent": "{{value}}%",
+  "noTopic": "No topic",
+  "masteryHint": "A student who reaches this percentage in the lesson test has mastered the lesson.",
+  "explanationHint": "You can use Markdown. HTML does not run and is shown as plain text.",
+  "explanationPreview": "How it looks",
+  "list": {
+    "title": "Lessons",
+    "create": "New lesson",
+    "caption": "Students see the lessons in this order",
+    "empty": "This module has no lessons yet",
+    "emptyHint": "Create the first lesson.",
+    "showArchived": "Show archived too"
+  },
+  "fields": {
+    "title": "Title",
+    "topic": "Topic",
+    "mastery": "Threshold",
+    "masteryPercent": "Mastery threshold, %",
+    "status": "Status",
+    "order": "Order",
+    "video": "YouTube link",
+    "explanation": "Explanation",
+    "files": "Files",
+    "glossary": "Glossary"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "archived": "Archived",
+    "changed": "Has unpublished changes"
+  },
+  "actions": {
+    "publish": "Publish",
+    "restore": "Restore and publish",
+    "preview": "View as a student",
+    "archive": "Archive",
+    "change": "Change"
+  },
+  "done": {
+    "publish": "Lesson published",
+    "archive": "Lesson archived",
+    "mastery": "Threshold changed",
+    "links": "Attachments updated"
+  },
+  "move": {
+    "up": "Move up: {{name}}",
+    "down": "Move down: {{name}}",
+    "place": "{{name}}: {{place}} of {{count}}"
+  },
+  "needed": {
+    "title": "Enter a title.",
+    "mastery": "Enter a whole number from 1 to 100.",
+    "video": "Enter the full link of a YouTube video.",
+    "term": "Enter the term.",
+    "definition": "Enter the meaning.",
+    "file": "Choose a file."
+  },
+  "video": {
+    "hint": "The lesson video is free for everyone. Make it Public on the YouTube channel.",
+    "player": "Video: {{title}}",
+    "replace": "If the video does not play here, it does not play for students either. Replace the link, then save and publish the lesson."
+  },
+  "glossary": {
+    "term": "Term",
+    "definition": "Meaning",
+    "add": "Add a term",
+    "remove": "Remove the term: {{name}}"
+  },
+  "files": {
+    "add": "Add a file",
+    "upload": "Upload",
+    "file": "File",
+    "hint": "Up to {{size}} MB: {{types}}.",
+    "title": "Title that students see",
+    "titleHint": "After the upload, save the lesson too.",
+    "size": "{{value}} MB",
+    "remove": "Remove the file: {{name}}",
+    "wrongType": "This type of file is not accepted.",
+    "empty": "The file is empty.",
+    "tooBig": "The file is too big.",
+    "badName": "The file name is too long or has a wrong character. Rename the file."
+  },
+  "tests": {
+    "title": "Lesson test",
+    "empty": "No test is attached. Without a test, mastery is not counted.",
+    "noneFree": "There is no free test to attach.",
+    "open": "Tests",
+    "choose": "Test"
+  },
+  "decks": {
+    "title": "Flashcards",
+    "empty": "No deck is attached.",
+    "noneFree": "There is no other deck to attach.",
+    "open": "Decks",
+    "choose": "Deck"
+  },
+  "archive": {
+    "title": "Archive the lesson?",
+    "note": "Students will no longer see the lesson. Its versions and results stay, and you can restore it later."
+  },
+  "history": {
+    "title": "Published versions",
+    "empty": "The lesson has not been published yet.",
+    "version": "Version {{number}}"
+  },
+  "preview": {
+    "back": "Back to editing",
+    "note": "This is the saved lesson as a student with access to the module sees it. Without access, only the video is open.",
+    "oldNote": "This is a published version. Tests and decks are shown as they are now.",
+    "noVideo": "The lesson has no video.",
+    "nothing": "Nothing is published."
+  },
+  "editor": {
+    "back": "Back to lessons",
+    "title": "Lesson",
+    "aside": "Lesson settings",
+    "atOnce": "Changes in this column do not wait for publishing. They apply at once.",
+    "save": "Save draft",
+    "saved": "Draft saved",
+    "failed": "The lesson was not saved",
+    "unsaved": "You have unsaved changes.",
+    "draftNote": "Students see changes only after you publish.",
+    "saveFirst": "Save your changes before you publish or preview.",
+    "archived": "This lesson is archived, so students do not see it.",
+    "outdated": "The lesson was changed elsewhere while you were editing. Saving replaces those changes."
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "note": "Your unsaved changes will be lost.",
+    "leave": "Leave without saving",
+    "stay": "Keep editing"
+  },
+  "errors": {
+    "other": "Something went wrong. Try again.",
+    "network": "Check your connection and try again.",
+    "invalid_request": "Some fields are wrong. Check them and try again.",
+    "forbidden": "You are not allowed to do this.",
+    "not_found": "This no longer exists. Reload the page.",
+    "module_not_found": "There is no such module.",
+    "order_outdated": "The list was changed elsewhere. Look at the new order and try again.",
+    "topic_not_in_module": "The module has no such topic. Choose another one.",
+    "lesson_not_in_module": "The module has no such lesson.",
+    "resource_not_found": "One of the files no longer exists. Remove it and upload it again.",
+    "nothing_to_publish": "There is nothing new to publish.",
+    "question_not_in_module": "This question belongs to another module.",
+    "question_already_in_deck": "The deck already has this question.",
+    "deck_full": "The deck is full. Create another one.",
+    "deck_empty": "There is no card that students could see. Add a card or publish its question."
+  }
+}

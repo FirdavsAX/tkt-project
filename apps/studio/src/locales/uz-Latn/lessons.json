@@ -1,0 +1,160 @@
+{
+  "module": "Modul",
+  "noModules": "Hali modul yoʻq",
+  "notFound": "Bunday sahifa yoʻq",
+  "choose": "Tanlang",
+  "cancel": "Bekor qilish",
+  "create": "Yaratish",
+  "save": "Saqlash",
+  "attach": "Biriktirish",
+  "detach": "Olib tashlash: {{name}}",
+  "percent": "{{value}}%",
+  "noTopic": "Mavzusiz",
+  "masteryHint": "Oʻquvchi dars testida shu foizga yetsa, dars oʻzlashtirilgan hisoblanadi.",
+  "explanationHint": "Markdown yozish mumkin. HTML ishlamaydi, oddiy matn boʻlib chiqadi.",
+  "explanationPreview": "Koʻrinishi",
+  "list": {
+    "title": "Darslar",
+    "create": "Yangi dars",
+    "caption": "Oʻquvchi darslarni shu tartibda koʻradi",
+    "empty": "Bu modulda hali dars yoʻq",
+    "emptyHint": "Birinchi darsni yarating.",
+    "showArchived": "Arxivdagilarni ham koʻrsatish"
+  },
+  "fields": {
+    "title": "Nomi",
+    "topic": "Mavzu",
+    "mastery": "Chegara",
+    "masteryPercent": "Oʻzlashtirish chegarasi, %",
+    "status": "Holati",
+    "order": "Tartibi",
+    "video": "YouTube havolasi",
+    "explanation": "Tushuntirish",
+    "files": "Fayllar",
+    "glossary": "Glossariy"
+  },
+  "status": {
+    "draft": "Qoralama",
+    "published": "Chop etilgan",
+    "archived": "Arxivda",
+    "changed": "Chop etilmagan oʻzgarishi bor"
+  },
+  "actions": {
+    "publish": "Chop etish",
+    "restore": "Qaytarish va chop etish",
+    "preview": "Oʻquvchi koʻzi bilan",
+    "archive": "Arxivlash",
+    "change": "Oʻzgartirish"
+  },
+  "done": {
+    "publish": "Dars chop etildi",
+    "archive": "Dars arxivlandi",
+    "mastery": "Chegara oʻzgardi",
+    "links": "Biriktirilganlar yangilandi"
+  },
+  "move": {
+    "up": "Yuqoriga: {{name}}",
+    "down": "Pastga: {{name}}",
+    "place": "{{name}}: {{place}}-oʻrin, jami {{count}} ta"
+  },
+  "needed": {
+    "title": "Nomini yozing.",
+    "mastery": "1 dan 100 gacha butun son yozing.",
+    "video": "YouTube videosining toʻliq havolasini yozing.",
+    "term": "Atamani yozing.",
+    "definition": "Maʼnosini yozing.",
+    "file": "Faylni tanlang."
+  },
+  "video": {
+    "hint": "Dars videosi hamma uchun bepul. Uni YouTube kanalida Public qilib joylang.",
+    "player": "Video: {{title}}",
+    "replace": "Video shu yerda ochilmasa, oʻquvchida ham ochilmaydi. Havolani almashtirib, darsni saqlang va chop eting."
+  },
+  "glossary": {
+    "term": "Atama",
+    "definition": "Maʼnosi",
+    "add": "Atama qoʻshish",
+    "remove": "Atamani olib tashlash: {{name}}"
+  },
+  "files": {
+    "add": "Fayl qoʻshish",
+    "upload": "Yuklash",
+    "file": "Fayl",
+    "hint": "{{size}} MB gacha: {{types}}.",
+    "title": "Oʻquvchiga koʻrinadigan nomi",
+    "titleHint": "Fayl yuklangach, darsni ham saqlang.",
+    "size": "{{value}} MB",
+    "remove": "Faylni olib tashlash: {{name}}",
+    "wrongType": "Bu turdagi fayl qabul qilinmaydi.",
+    "empty": "Fayl boʻsh.",
+    "tooBig": "Fayl juda katta.",
+    "badName": "Fayl nomi juda uzun yoki unda notoʻgʻri belgi bor. Nomini oʻzgartiring."
+  },
+  "tests": {
+    "title": "Dars testi",
+    "empty": "Test biriktirilmagan. Testsiz darsda oʻzlashtirish hisoblanmaydi.",
+    "noneFree": "Biriktirish uchun boʻsh test yoʻq.",
+    "open": "Testlar",
+    "choose": "Test"
+  },
+  "decks": {
+    "title": "Flashcardlar",
+    "empty": "Toʻplam biriktirilmagan.",
+    "noneFree": "Biriktirish uchun boshqa toʻplam yoʻq.",
+    "open": "Toʻplamlar",
+    "choose": "Toʻplam"
+  },
+  "archive": {
+    "title": "Dars arxivlansinmi?",
+    "note": "Oʻquvchilar darsni koʻrmay qoladi. Versiyalar va natijalar saqlanadi, darsni keyin qaytarish mumkin."
+  },
+  "history": {
+    "title": "Chop etilgan versiyalar",
+    "empty": "Dars hali chop etilmagan.",
+    "version": "{{number}}-versiya"
+  },
+  "preview": {
+    "back": "Tahrirga qaytish",
+    "note": "Saqlangan darsni modulga kirish huquqi bor oʻquvchi shunday koʻradi. Huquqi yoʻq oʻquvchiga faqat video ochiq.",
+    "oldNote": "Bu chop etilgan versiya. Test va toʻplamlar hozirgi holatida koʻrsatilgan.",
+    "noVideo": "Darsda video yoʻq.",
+    "nothing": "Chop etilgani yoʻq."
+  },
+  "editor": {
+    "back": "Darslar roʻyxatiga qaytish",
+    "title": "Dars",
+    "aside": "Dars sozlamalari",
+    "atOnce": "Bu ustundagi oʻzgarishlar chop etishni kutmaydi, darhol amal qiladi.",
+    "save": "Qoralamani saqlash",
+    "saved": "Qoralama saqlandi",
+    "failed": "Dars saqlanmadi",
+    "unsaved": "Saqlanmagan oʻzgarish bor.",
+    "draftNote": "Oʻquvchilar oʻzgarishni faqat chop etilgach koʻradi.",
+    "saveFirst": "Chop etish va koʻrish uchun avval oʻzgarishlarni saqlang.",
+    "archived": "Bu dars arxivda, oʻquvchilar uni koʻrmaydi.",
+    "outdated": "Siz tahrirlayotganda dars boshqa joyda oʻzgardi. Saqlasangiz, oʻsha oʻzgarishlar almashtiriladi."
+  },
+  "leave": {
+    "title": "Saqlamasdan chiqasizmi?",
+    "note": "Saqlanmagan oʻzgarishlar yoʻqoladi.",
+    "leave": "Saqlamasdan chiqish",
+    "stay": "Tahrirni davom ettirish"
+  },
+  "errors": {
+    "other": "Xatolik yuz berdi. Qayta urinib koʻring.",
+    "network": "Internetni tekshirib, qayta urinib koʻring.",
+    "invalid_request": "Ayrim maydonlar notoʻgʻri. Tekshirib, qayta urinib koʻring.",
+    "forbidden": "Bunga ruxsatingiz yoʻq.",
+    "not_found": "Bu endi mavjud emas. Sahifani yangilang.",
+    "module_not_found": "Bunday modul yoʻq.",
+    "order_outdated": "Roʻyxat boshqa joyda oʻzgardi. Yangi tartibni koʻrib, qayta urinib koʻring.",
+    "topic_not_in_module": "Modulda bunday mavzu yoʻq. Boshqasini tanlang.",
+    "lesson_not_in_module": "Modulda bunday dars yoʻq.",
+    "resource_not_found": "Fayllardan biri endi mavjud emas. Uni olib tashlab, qayta yuklang.",
+    "nothing_to_publish": "Chop etiladigan oʻzgarish yoʻq.",
+    "question_not_in_module": "Bu savol boshqa modulga tegishli.",
+    "question_already_in_deck": "Bu savol toʻplamda bor.",
+    "deck_full": "Toʻplam toʻldi. Yangi toʻplam yarating.",
+    "deck_empty": "Oʻquvchi koʻradigan karta yoʻq. Karta qoʻshing yoki savolini chop eting."
+  }
+}
