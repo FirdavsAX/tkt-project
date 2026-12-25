@@ -31,7 +31,10 @@ apps/studio     Methodist Workspace va admin
 packages/contracts   Umumiy Zod sxemalar va tiplar
 packages/app-core    Ikkala ilovaga umumiy sessiya, API clienti, til va tema
 packages/ui          Dizayn tokenlari va komponentlar
+infra                Ikkala ilovaning Cloudflare sozlamalari, backup skriptlari
 ```
+
+Har bir ilova o'z manzilida turadi va `/v1` so'rovlarini API'ga ichki ulanish orqali uzatadi, chunki kirish cookie'si faqat bitta saytda ishlaydi.
 
 Har bir API modulida `domain` (sof qoidalar), `data` (so'rovlar) va `routes` bor. Modullar bir-birini eksport qilingan servis orqali chaqiradi, boshqa modulning jadvaliga tegmaydi.
 

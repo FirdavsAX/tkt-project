@@ -1,0 +1,16 @@
+{
+  "name": "@exam-prep/infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm deploy:web --env staging --dry-run && pnpm deploy:web --env production --dry-run",
+    "deploy:web": "sh deploy-web.sh",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@exam-prep/student": "workspace:*",
+    "@exam-prep/studio": "workspace:*",
+    "wrangler": "^4.177.0"
+  }
+}
