@@ -6,9 +6,11 @@
   "notifications": {
     "title": "Bildirishnomalar",
     "bot": "Telegram bot menga yozsin",
-    "description": "Bot faqat muhim xabarlarni yuboradi, masalan modul ochilganda.",
+    "description": "Bot muhim xabarlarni yuboradi, masalan modul ochilganda.",
     "refused": "Telegram ruxsat bermadi, shuning uchun bot yozmaydi.",
-    "failed": "Oʻzgarish saqlanmadi. Qayta urinib koʻring."
+    "failed": "Oʻzgarish saqlanmadi. Qayta urinib koʻring.",
+    "reminders": "Kuniga bitta oʻquv eslatmasi",
+    "remindersDescription": "Kechqurun keladi, faqat kun hali hisoblanmagan boʻlsa."
   },
   "devices": {
     "title": "Qurilmalar",

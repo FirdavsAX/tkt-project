@@ -17854,6 +17854,145 @@
         }
       }
     },
+    "/v1/learning/achievements": {
+      "get": {
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user's own streak and badges",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "streak": {
+                      "type": "object",
+                      "properties": {
+                        "current": {
+                          "type": "integer"
+                        },
+                        "best": {
+                          "type": "integer"
+                        },
+                        "week": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "day": {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              "isCounted": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "day",
+                              "isCounted"
+                            ]
+                          }
+                        },
+                        "cardsToday": {
+                          "type": "integer"
+                        },
+                        "cardGoal": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "current",
+                        "best",
+                        "week",
+                        "cardsToday",
+                        "cardGoal"
+                      ]
+                    },
+                    "badges": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "enum": [
+                              "first_lesson",
+                              "first_test",
+                              "first_mastery",
+                              "module_completed",
+                              "cards",
+                              "streak_week",
+                              "streak_month"
+                            ]
+                          },
+                          "value": {
+                            "type": "integer"
+                          },
+                          "goal": {
+                            "type": "integer"
+                          },
+                          "earnedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "value",
+                          "goal",
+                          "earnedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "streak",
+                    "badges"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "The request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/commerce/products": {
       "get": {
         "security": [
@@ -21161,10 +21300,14 @@
                   "properties": {
                     "botAllowed": {
                       "type": "boolean"
+                    },
+                    "remindersEnabled": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
-                    "botAllowed"
+                    "botAllowed",
+                    "remindersEnabled"
                   ]
                 }
               }
@@ -21217,11 +21360,11 @@
                 "properties": {
                   "botAllowed": {
                     "type": "boolean"
+                  },
+                  "remindersEnabled": {
+                    "type": "boolean"
                   }
-                },
-                "required": [
-                  "botAllowed"
-                ]
+                }
               }
             }
           }
@@ -21236,10 +21379,14 @@
                   "properties": {
                     "botAllowed": {
                       "type": "boolean"
+                    },
+                    "remindersEnabled": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
-                    "botAllowed"
+                    "botAllowed",
+                    "remindersEnabled"
                   ]
                 }
               }

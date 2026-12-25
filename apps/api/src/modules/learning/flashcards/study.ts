@@ -12,6 +12,7 @@ import { and, asc, count, eq, inArray, lte, type SQL, sql } from 'drizzle-orm'
 import type { Database } from '../../../core/database'
 import { accessRequired, notFound } from '../../../core/errors'
 import { schema } from '../../../db'
+import { countReview } from '../achievements'
 import { type CardScheduleState, reviewCard } from '../domain/card-schedule'
 import { inLesson, lessonIdsOf } from './links'
 import { visibleTo } from './visible'
@@ -175,7 +176,9 @@ export async function saveReview(
     .from(cardSchedules)
     .where(and(eq(cardSchedules.userId, userId), eq(cardSchedules.cardId, cardId)))
     .for('update')
-  const next = reviewCard(current ?? null, rating, new Date())
+  const now = new Date()
+  await countReview(tx, userId, { lastReviewedAt: current?.lastReviewedAt ?? null, now })
+  const next = reviewCard(current ?? null, rating, now)
   // Two first reviews at once both count as the first, so the later one simply wins.
   await tx
     .insert(cardSchedules)

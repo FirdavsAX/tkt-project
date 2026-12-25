@@ -18,7 +18,7 @@ import { createTestApp } from '../../core/testing'
 import { schema } from '../../db'
 import { createTestDatabase, type TestDatabase } from '../../db/testing'
 import type { Env } from '../../env'
-import { getBotAllowed, setBotAllowed } from '../operations/notifications'
+import { readSettings, saveSettings } from '../operations/notifications'
 import { hmac, toHex } from './domain/hmac'
 import { authenticate } from './sessions'
 
@@ -580,12 +580,12 @@ test('a new account remembers that the bot may write, and a later sign-in does n
       }),
     )
   const { user } = await signInAllowed()
-  expect(await getBotAllowed(db, user.id)).toBe(true)
-  await setBotAllowed(db, user.id, false)
+  expect((await readSettings(db, user.id)).botAllowed).toBe(true)
+  await saveSettings(db, user.id, { botAllowed: false })
   await signInAllowed()
-  expect(await getBotAllowed(db, user.id)).toBe(false)
+  expect((await readSettings(db, user.id)).botAllowed).toBe(false)
 
   telegramId += 1
   const silent = await signInAs()
-  expect(await getBotAllowed(db, silent.user.id)).toBe(false)
+  expect((await readSettings(db, silent.user.id)).botAllowed).toBe(false)
 })

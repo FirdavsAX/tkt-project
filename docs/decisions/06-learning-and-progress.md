@@ -51,3 +51,9 @@ Mastery alohida saqlanmaydi. Server uni har safar yopilgan attemptlardan hisobla
 ## Gamification
 
 Progress ring, milestone, badge va learning streak. Ilovani ochishning o'zi streak bermaydi. **Taklif:** dars tugatilgan, test topshirilgan yoki 10 ta karta takrorlangan kun hisoblanadi, Toshkent vaqti bo'yicha. Leaderboard va XP yo'q. Streak va badge'lar [majburiy bandlardan keyin](README.md) qilinadi.
+
+- **Taklif:** bugungi kun tugamaguncha streak uzilmaydi. Bugun hali hisoblanmagan bo'lsa, kechagi kun bilan tugagan streak ko'rinadi.
+- **Taklif:** 10 ta har xil karta kerak, bitta kartani qayta-qayta bosish kunni to'ldirmaydi. Dars faqat birinchi marta tugatilganda, test esa o'quvchi o'zi topshirganda hisoblanadi. Vaqti tugab yopilgan test kunni bermaydi.
+- Darslar va testlar kuni o'z yozuvlaridan hisoblanadi, `Streak day` jadvalida faqat kartalar sanaladi.
+- **Taklif:** yettita badge bor: birinchi tugatilgan dars, birinchi topshirilgan test, birinchi o'zlashtirilgan dars, birinchi tugatilgan modul, 100 ta karta, ketma-ket 7 va 30 kun. Olingan badge qaytarib olinmaydi. Uning sanasi o'quvchi shartga yetgach bosh sahifani yoki yutuqlarni birinchi ochgan paytdir.
+- Bosh sahifadagi streak qatori oxirgi 7 kunda hisoblangan kun bo'lsagina ko'rinadi. Badge'lar profildagi "Yutuqlar" sahifasida.

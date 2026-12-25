@@ -1,0 +1,134 @@
+.week {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.week-day {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.week-mark {
+  width: 1.125rem;
+  height: 0.8125rem;
+  border: 1.5px solid var(--color-control);
+  border-radius: 1rem;
+  transition:
+    background-color var(--motion-duration),
+    border-color var(--motion-duration);
+}
+
+.week-mark[data-counted] {
+  border-color: var(--color-success);
+  background: var(--color-success);
+}
+
+.streak-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-large);
+  background: var(--color-surface-muted);
+  color: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color var(--motion-duration);
+}
+
+@media (hover: hover) {
+  .streak-link:hover {
+    background: var(--color-tonal-hover);
+  }
+}
+
+.achievements,
+.achievements-streak,
+.achievements-badges {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.achievements {
+  gap: var(--space-6);
+  max-width: 36rem;
+}
+
+.app-main .achievements > h1,
+.achievements :is(h2, p) {
+  margin: 0;
+}
+
+.achievements-streak {
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.achievements-streak > h2 {
+  font-size: var(--text-title);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.achievements-streak > p {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.achievements-streak > .week {
+  justify-content: space-between;
+  max-width: 22rem;
+  margin-block: var(--space-2);
+}
+
+.achievements-streak .week-mark {
+  width: 1.75rem;
+  height: 1.25rem;
+}
+
+.achievements-badges {
+  gap: var(--space-3);
+}
+
+.achievements-badges > h2 {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.achievements-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--color-control);
+  border-radius: 1rem;
+}
+
+.achievements-mark[data-earned] {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-surface);
+}
+
+.achievements-mark .ui-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  stroke-width: 3;
+}
+
+.achievements-state {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

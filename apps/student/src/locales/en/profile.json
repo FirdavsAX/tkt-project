@@ -6,9 +6,11 @@
   "notifications": {
     "title": "Notifications",
     "bot": "Let the Telegram bot write to me",
-    "description": "The bot sends only important messages, for example when a module opens for you.",
+    "description": "The bot writes about important things, for example when a module opens for you.",
     "refused": "Telegram did not give permission, so the bot will not write.",
-    "failed": "The change was not saved. Try again."
+    "failed": "The change was not saved. Try again.",
+    "reminders": "One study reminder a day",
+    "remindersDescription": "It comes in the evening, only when the day is not counted yet."
   },
   "devices": {
     "title": "Devices",

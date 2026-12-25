@@ -70,6 +70,7 @@ for (const dark of [false, true]) {
       '/purchase',
       `/purchase/${productId}`,
       '/profile',
+      '/profile/achievements',
     ].map((path) => studentUrl + path)
     await page.goto(studentUrl)
     await page.getByRole('button', { name: 'Continue here' }).click()
