@@ -12,6 +12,7 @@
     "format": "biome check --write .",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
+    "e2e": "pnpm --filter @exam-prep/e2e test",
     "build": "pnpm check:locales && pnpm -r build",
     "openapi": "pnpm --filter @exam-prep/api openapi",
     "check:openapi": "pnpm --filter @exam-prep/api check:openapi",

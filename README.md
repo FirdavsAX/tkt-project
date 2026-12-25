@@ -29,6 +29,7 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | Buyruq | Vazifasi |
 | --- | --- |
 | `pnpm check` | CI bajaradigan hamma tekshiruv: lint, tiplar, testlar, OpenAPI, build |
+| `pnpm e2e` | Brauzer testlari: haqiqiy API, lokal PostgreSQL va ikkala ilova bilan. [e2e/README.md](e2e/README.md) |
 | `pnpm format` | Kodni formatlaydi va tuzatsa bo'ladigan lint xatolarini tuzatadi |
 | `pnpm --filter @exam-prep/ui dev` | Komponentlar ko'rgazmasi, `localhost:5175` |
 | `pnpm openapi` | `apps/api/openapi.json` faylini koddan qayta yaratadi |
