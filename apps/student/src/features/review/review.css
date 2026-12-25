@@ -47,11 +47,6 @@
   gap: var(--space-3);
 }
 
-/* The text at the end lies over the row's link, so a tap on it must reach the link. */
-.review .ui-list-end {
-  pointer-events: none;
-}
-
 .review-state {
   color: var(--color-text-muted);
   font-size: var(--text-small);
