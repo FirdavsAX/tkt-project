@@ -15,6 +15,8 @@ export type Sort = { columnId: string; direction: 'ascending' | 'descending' }
 
 type TableProps<Row> = {
   caption: string
+  /** For screen readers only, when the page title already says the same. */
+  captionHidden?: boolean
   columns: Column<Row>[]
   rows: Row[]
   rowKey: (row: Row) => string
@@ -25,6 +27,7 @@ type TableProps<Row> = {
 
 export function Table<Row>({
   caption,
+  captionHidden = false,
   columns,
   rows,
   rowKey,
@@ -35,7 +38,9 @@ export function Table<Row>({
   return (
     <TableScroll labelledBy={captionId}>
       <table className="ui-table">
-        <caption id={captionId}>{caption}</caption>
+        <caption id={captionId}>
+          {captionHidden ? <span className="ui-visually-hidden">{caption}</span> : caption}
+        </caption>
         <thead>
           <tr>
             {columns.map((column) => {

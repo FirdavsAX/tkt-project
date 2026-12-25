@@ -13,10 +13,15 @@
   --color-border: light-dark(#dce2e3, #363d41);
   --color-control: light-dark(#758187, #818d92);
 
-  --color-primary: light-dark(#262d31, #e9edee);
-  --color-primary-hover: light-dark(#414c52, #c6cfd2);
-  --color-on-primary: light-dark(#ffffff, #1a1e20);
+  /* One color means "act here": the main button, links, focus and the current place. */
+  --color-primary: light-dark(#17616b, #7cc4cf);
+  --color-primary-hover: light-dark(#0f4b54, #9fd8e0);
+  --color-on-primary: light-dark(#ffffff, #0e2226);
   --color-accent: light-dark(#17616b, #7cc4cf);
+  --color-accent-soft: light-dark(#e1eff0, #1c363b);
+  /* Fill of the buttons that are not the main one. */
+  --color-tonal: light-dark(#e6ecec, #2e3539);
+  --color-tonal-hover: light-dark(#d9e2e3, #3a4348);
 
   --color-success: light-dark(#1d6b3c, #7fcf9b);
   --color-success-soft: light-dark(#e5f3ea, #1c3526);
@@ -46,7 +51,7 @@
   --space-12: 3rem;
 
   --radius-small: 0.25rem;
-  --radius: 0.5rem;
+  --radius: 0.625rem;
   --radius-large: 0.875rem;
 
   /* Comfortable touch size for buttons, fields and answers. */
@@ -54,6 +59,12 @@
   --reading-width: 42rem;
 
   --motion-duration: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Goes slightly past the end and settles. For small marks only, never for text or panels. */
+  --ease-settle: cubic-bezier(0.3, 1.5, 0.6, 1);
+
+  --shadow-raised: 0 0.75rem 2.5rem -0.75rem rgb(10 24 28 / 28%);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
 }
 
 /* The system setting applies until the app sets `data-theme` on <html>. */

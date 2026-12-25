@@ -78,7 +78,11 @@ export function TextAreaField({ label, hint, error, ...props }: FieldProps & Nat
 export function SelectField({ label, hint, error, ...props }: FieldProps & Native<'select'>) {
   return (
     <Field label={label} hint={hint} error={error} required={props.required}>
-      {(control) => <select {...props} {...control} />}
+      {(control) => (
+        <span className="ui-select">
+          <select {...props} {...control} />
+        </span>
+      )}
     </Field>
   )
 }

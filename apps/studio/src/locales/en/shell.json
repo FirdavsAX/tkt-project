@@ -1,5 +1,6 @@
 {
   "menu": "Main menu",
+  "account": "Account",
   "groups": {
     "content": "Content",
     "admin": "Administration"
