@@ -1,0 +1,27 @@
+{
+  "title": "Reported issues",
+  "filter": "Status",
+  "all": "All",
+  "status": {
+    "new": "New",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "rejected": "Rejected"
+  },
+  "action": {
+    "in_progress": "Start work",
+    "resolved": "Mark as resolved",
+    "rejected": "Reject",
+    "reopen": "Reopen"
+  },
+  "target": {
+    "lesson": "Lesson, version {{version}}",
+    "question": "Question, version {{version}}"
+  },
+  "reporter": "Who reported it",
+  "empty": "No reports",
+  "emptyDescription": "Reports from students appear here.",
+  "changed": "New status: {{status}}",
+  "conflict": "Someone else has already changed this report. Its new status is shown.",
+  "failed": "The status was not changed. Try again."
+}

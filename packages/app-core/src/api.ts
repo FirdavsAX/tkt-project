@@ -1,5 +1,5 @@
 import { errorResponseSchema } from '@exam-prep/contracts/common'
-import type { z } from 'zod'
+import { z } from 'zod'
 
 /** `code` is the server's error code, or `network` / `invalid_response` when there is none. */
 export class ApiError extends Error {
@@ -14,6 +14,9 @@ export class ApiError extends Error {
   }
 }
 
+/** The schema of an answer without a body, status 204. */
+export const noContent = z.undefined()
+
 type RequestOptions = {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   /** Sent as JSON. */
@@ -22,7 +25,7 @@ type RequestOptions = {
   signal?: AbortSignal
 }
 
-/** Calls the API and checks the answer against its contract. Use `z.undefined()` for an empty answer. */
+/** Calls the API and checks the answer against its contract. Use `noContent` for an empty answer. */
 export type ApiRequest = <Schema extends z.ZodType>(
   schema: Schema,
   path: `/v1/${string}`,

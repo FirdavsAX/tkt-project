@@ -1,0 +1,43 @@
+{
+  "title": "Profil",
+  "preferences": "Til va koʻrinish",
+  "unknownDevice": "Nomsiz qurilma",
+  "lastUsed": "Oxirgi marta: {{date}}",
+  "notifications": {
+    "title": "Bildirishnomalar",
+    "bot": "Telegram bot menga yozsin",
+    "description": "Bot faqat muhim xabarlarni yuboradi, masalan modul ochilganda.",
+    "refused": "Telegram ruxsat bermadi, shuning uchun bot yozmaydi.",
+    "failed": "Oʻzgarish saqlanmadi. Qayta urinib koʻring."
+  },
+  "devices": {
+    "title": "Qurilmalar",
+    "limit": "Qurilmalar chegarasi: {{total}}. Qolgan almashtirishlar: {{left}}.",
+    "next": "Keyingi almashtirish: {{date}}.",
+    "empty": "Ulangan qurilma yoʻq"
+  },
+  "sessions": {
+    "title": "Ochiq sessiyalar",
+    "current": "Hozir shu yerdasiz",
+    "paused": "pauzada",
+    "close": "Yopish",
+    "closeNamed": "Sessiyani yopish: {{device}}",
+    "closed": "Sessiya yopildi",
+    "failed": "Sessiya yopilmadi. Qayta urinib koʻring.",
+    "empty": "Ochiq sessiya yoʻq"
+  },
+  "account": {
+    "title": "Akkaunt",
+    "signOut": "Chiqish",
+    "signOutFailed": "Akkauntdan chiqib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.",
+    "delete": "Akkauntni oʻchirish",
+    "deleteTitle": "Akkaunt oʻchirilsinmi?",
+    "deleteDescription": "Ismingiz va Telegram ID oʻchiriladi, natijalaringiz ismsiz qoladi. Buni qaytarib boʻlmaydi.",
+    "deleteAccess": "Qayta kirsangiz, yangi akkaunt ochiladi. Sotib olingan modullar va natijalar unga oʻtmaydi.",
+    "understand": "Tushundim, akkaunt oʻchirilsin",
+    "understandMissing": "Oʻchirish uchun shu bandni belgilang.",
+    "deleteConfirm": "Butunlay oʻchirish",
+    "deleteFailed": "Akkaunt oʻchirilmadi. Qayta urinib koʻring.",
+    "cancel": "Bekor qilish"
+  }
+}

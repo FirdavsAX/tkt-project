@@ -1,0 +1,163 @@
+{
+  "noName": "Ismsiz",
+  "telegramId": "Telegram ID",
+  "registered": "Roʻyxatdan oʻtgan",
+  "cancel": "Qaytish",
+  "tabs": {
+    "label": "Boshqaruv boʻlimlari",
+    "users": "Foydalanuvchilar",
+    "audit": "Audit"
+  },
+  "users": {
+    "title": "Foydalanuvchilar",
+    "name": "Ism",
+    "search": "Qidirish",
+    "searchHint": "Ismning bir qismi yoki toʻliq Telegram ID",
+    "role": "Rol",
+    "anyRole": "Hammasi",
+    "find": "Topish",
+    "empty": "Hech kim topilmadi",
+    "emptyDescription": "Boshqa ism yoki Telegram ID bilan qidirib koʻring."
+  },
+  "user": {
+    "title": "Foydalanuvchi",
+    "back": "Hamma foydalanuvchilar",
+    "missing": "Foydalanuvchi topilmadi",
+    "missingDescription": "Akkaunt oʻchirilgan yoki havola notoʻgʻri boʻlishi mumkin.",
+    "changes": "Rol va akkaunt oʻzgarishlari",
+    "actions": "Shu odam bajargan amallar"
+  },
+  "roles": {
+    "title": "Rollar",
+    "student": "Oʻquvchi",
+    "methodist": "Metodist",
+    "admin": "Administrator",
+    "has": "Rol berilgan",
+    "hasNot": "Rol berilmagan",
+    "ownAdmin": "Oʻzingizdan bu rolni ololmaysiz",
+    "grant": "{{role}} rolini berish",
+    "grantTitle": "{{name}}: {{role}} roli berilsinmi?",
+    "grantDescription": {
+      "methodist": "Bu odam savol, dars va testlarni tahrirlay oladi va nashr qiladi.",
+      "admin": "Bu odam foydalanuvchilar, access, rollar va sotuvni boshqaradi."
+    },
+    "grantDone": "{{role}} roli berildi",
+    "revoke": "{{role}} rolini olish",
+    "revokeTitle": "{{name}}: {{role}} roli olinsinmi?",
+    "revokeDescription": {
+      "methodist": "Bu odam kontentni boshqa tahrirlay olmaydi. Qilgan ishlari saqlanadi.",
+      "admin": "Bu odam boshqaruv boʻlimiga boshqa kira olmaydi."
+    },
+    "revokeDone": "{{role}} roli olindi"
+  },
+  "devices": {
+    "title": "Qurilmalar",
+    "limit": "Qurilmalar chegarasi: {{total}}. Qolgan almashtirishlar: {{left}}.",
+    "noLimit": "Xodimlarga qurilma chegarasi qoʻyilmaydi.",
+    "next": "Keyingi almashtirish: {{date}}.",
+    "empty": "Ulangan qurilma yoʻq.",
+    "unknown": "Nomsiz qurilma",
+    "lastSeen": "Oxirgi marta: {{date}}",
+    "reset": "Limitni tiklash",
+    "resetTitle": "Almashtirish limiti tiklansinmi?",
+    "resetDescription": "Oʻquvchi qurilmasini yana almashtira oladi. Ulangan qurilmalar joyida qoladi.",
+    "resetDone": "Limit tiklandi"
+  },
+  "access": {
+    "title": "Access",
+    "empty": "Hali access berilmagan.",
+    "granted": "Berilgan: {{date}}, {{source}}",
+    "revoked": "Bekor qilingan: {{date}}",
+    "source": {
+      "manual_payment": "qoʻlda toʻlov",
+      "promo_code": "promokod",
+      "admin": "administrator"
+    },
+    "history": "Tarixi",
+    "grant": "Access berish",
+    "grantTitle": "Access berish",
+    "grantDescription": "Mahsulotdagi modullarning pullik qismi darhol va muddatsiz ochiladi.",
+    "grantDone": "Access berildi",
+    "product": "Mahsulot",
+    "chooseProduct": "Mahsulotni tanlang",
+    "productMissing": "Avval mahsulotni tanlang.",
+    "inactiveProduct": "{{name}} (sotuvda emas)",
+    "noProducts": "Hali mahsulot yoʻq. Avval mahsulot yarating.",
+    "revoke": "Accessni bekor qilish",
+    "revokeTitle": "{{product}}: access bekor qilinsinmi?",
+    "revokeDescription": "Pullik qism yopiladi. Oʻquvchining natijalari va tarixi saqlanadi.",
+    "revokeDone": "Access bekor qilindi"
+  },
+  "reason": {
+    "label": "Sabab",
+    "hint": "Audit yozuvida saqlanadi va keyin oʻzgarmaydi.",
+    "missing": "Sababni yozing."
+  },
+  "errors": {
+    "unknown": "Amal bajarilmadi. Qayta urinib koʻring.",
+    "network": "Serverdan javob kelmadi. Internetni tekshirib, qayta urinib koʻring.",
+    "forbidden": "Bu amal uchun ruxsatingiz yoʻq.",
+    "not_found": "Foydalanuvchi topilmadi. Akkaunt oʻchirilgan boʻlishi mumkin.",
+    "user_not_found": "Foydalanuvchi topilmadi. Akkaunt oʻchirilgan boʻlishi mumkin.",
+    "own_admin_role": "Administrator rolini oʻzingizdan ololmaysiz.",
+    "product_not_found": "Mahsulot topilmadi. Boshqasini tanlang.",
+    "product_has_no_modules": "Bu mahsulotda modul yoʻq. Avval modul qoʻshing.",
+    "access_already_open": "Bu mahsulotning hamma moduli oʻquvchida allaqachon ochiq.",
+    "grant_already_revoked": "Bu access allaqachon bekor qilingan."
+  },
+  "audit": {
+    "title": "Audit",
+    "caption": "Amallar, eng yangisi birinchi",
+    "time": "Vaqt",
+    "actor": "Kim",
+    "action": "Amal",
+    "object": "Nimaga oid",
+    "reason": "Sabab",
+    "details": "Tafsilot",
+    "show": "Koʻrish",
+    "system": "Tizim",
+    "deletedActor": "Oʻchirilgan akkaunt",
+    "openUser": "Foydalanuvchi",
+    "anyAction": "Hamma amallar",
+    "byOne": "Faqat bitta odam bajargan amallar koʻrinyapti.",
+    "aboutOne": "Faqat bitta obyektga oid yozuvlar koʻrinyapti.",
+    "showAll": "Hammasini koʻrsatish",
+    "empty": "Yozuv yoʻq",
+    "actions": {
+      "access_granted": "Access berildi",
+      "access_revoked": "Access bekor qilindi",
+      "role_granted": "Rol berildi",
+      "role_revoked": "Rol olindi",
+      "device_limit_reset": "Qurilma limiti tiklandi",
+      "account_deleted": "Akkaunt oʻchirildi",
+      "session_token_reused": "Shubhali sessiya yopildi",
+      "product_created": "Mahsulot yaratildi",
+      "product_updated": "Mahsulot oʻzgardi",
+      "lesson_published": "Dars nashr qilindi",
+      "lesson_archived": "Dars arxivlandi",
+      "question_published": "Savol nashr qilindi",
+      "question_archived": "Savol arxivlandi",
+      "question_restored": "Savol arxivdan qaytarildi",
+      "assessment_published": "Test nashr qilindi",
+      "assessment_archived": "Test arxivlandi",
+      "price_changed": "Narx oʻzgardi",
+      "sales_settings_updated": "Sotuv sozlamasi oʻzgardi",
+      "promo_code_created": "Promokod yaratildi",
+      "promo_code_updated": "Promokod oʻzgardi",
+      "purchase_request_confirmed": "Xarid soʻrovi tasdiqlandi",
+      "purchase_request_rejected": "Xarid soʻrovi rad etildi",
+      "question_moved": "Savol koʻchirildi",
+      "deck_published": "Flashcard toʻplami nashr qilindi",
+      "deck_archived": "Flashcard toʻplami arxivlandi"
+    },
+    "entities": {
+      "product": "Mahsulot",
+      "lesson": "Dars",
+      "question": "Savol",
+      "assessment": "Test",
+      "promo_code": "Promokod",
+      "app_setting": "Sozlama",
+      "deck": "Flashcard toʻplami"
+    }
+  }
+}
