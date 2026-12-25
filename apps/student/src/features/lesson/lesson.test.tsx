@@ -35,6 +35,7 @@ let steps: NextStep[]
 let completed: string[]
 let mastery: Mastery | null
 let videoSeconds: number | null
+let openFails: boolean
 
 const module = (id: number) => ({
   id: uuid(id),
@@ -87,6 +88,7 @@ function answer(route: string, url: URL): unknown {
   }
   const [, lessonId, action] = route.match(/^POST \/v1\/learning\/lessons\/(.+)\/(.+)$/) ?? []
   if (lessonId) {
+    if (action === 'open' && openFails) return undefined
     if (action === 'complete') completed.push(lessonId)
     return { ...progressOf(lessonId), videoSeconds }
   }
@@ -141,6 +143,7 @@ beforeEach(() => {
   completed = []
   mastery = null
   videoSeconds = null
+  openFails = false
   events = undefined
   seconds = 0
   vi.stubGlobal('scrollTo', () => {})
@@ -323,6 +326,18 @@ test('a video watched to the end starts over next time', async () => {
   seconds = 600
   act(() => events?.onStateChange({ data: playerState.ended }))
   expect(positions).toEqual([{ videoKey, seconds: 0 }])
+})
+
+test('keeps the saved place on the server when it could not be read', async () => {
+  openFails = true
+  await open(lessonPath)
+  await screen.findByTitle('Video: Word classes', undefined, { timeout: 3000 })
+  await waitFor(() => expect(events).toBeDefined())
+  act(() => events?.onStateChange({ data: playerState.playing }))
+  seconds = 30
+  act(() => events?.onStateChange({ data: playerState.paused }))
+  expect(positions).toEqual([])
+  expect(screen.getByRole('button', { name: 'Finish the lesson' })).toBeDefined()
 })
 
 test('a wrong address leads back to the modules', async () => {

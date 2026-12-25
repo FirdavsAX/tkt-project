@@ -2,6 +2,7 @@ import { QueryContent, useApi } from '@exam-prep/app-core'
 import { type LessonView, lessonViewSchema } from '@exam-prep/contracts/catalog'
 import { EmptyState, LessonText, List, ListItem } from '@exam-prep/ui/components'
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { isMissing, useModule } from '../catalog/api'
@@ -44,6 +45,8 @@ function LessonContent({ lesson }: { lesson: LessonView }) {
   const next = place < 0 ? undefined : module?.lessons[place + 1]
 
   const opened = useOpenLesson(lessonId)
+  // The saved place belongs to the video of this visit, not to one that replaces it meanwhile.
+  const [firstVideoKey] = useState(video?.key)
   const savePosition = useSavePosition(lessonId, video?.key)
 
   return (
@@ -59,7 +62,7 @@ function LessonContent({ lesson }: { lesson: LessonView }) {
             key={video.key}
             videoKey={video.key}
             title={lesson.title}
-            startSeconds={opened.data?.videoSeconds ?? 0}
+            startSeconds={(video.key === firstVideoKey && opened.data?.videoSeconds) || 0}
             onPosition={savePosition}
           />
         ))}

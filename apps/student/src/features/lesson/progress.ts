@@ -15,8 +15,9 @@ export function useOpenLesson(lessonId: string) {
       api(lessonProgressSchema, `/v1/learning/lessons/${lessonId}/open`, { method: 'POST' }),
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: 0,
-    // The video waits for the answer, and plays without it too.
-    retry: false,
+    // The video waits for the answer, and plays without it too, so there is no long retrying.
+    retry: 1,
+    retryDelay: 500,
   })
 }
 
@@ -26,6 +27,8 @@ export function useSavePosition(lessonId: string, videoKey: string | undefined) 
   const queryClient = useQueryClient()
   return useCallback(
     (seconds: number) => {
+      // Without the answer the video started from its beginning, and the saved place may be further.
+      if (!queryClient.getQueryData(openedKey(lessonId))) return
       api(noContent, `/v1/learning/lessons/${lessonId}/video-position`, {
         method: 'PUT',
         body: { videoKey, seconds },
@@ -46,7 +49,10 @@ export function useCompleteLesson(lessonId: string) {
     mutationFn: () =>
       api(lessonProgressSchema, `/v1/learning/lessons/${lessonId}/complete`, { method: 'POST' }),
     onSuccess: (progress) => {
-      queryClient.setQueryData(openedKey(lessonId), progress)
+      // After the student has left, a new entry would stop the next visit from being sent.
+      if (queryClient.getQueryState(openedKey(lessonId))) {
+        queryClient.setQueryData(openedKey(lessonId), progress)
+      }
       void queryClient.invalidateQueries({ queryKey: progressKey })
     },
   })
