@@ -46,7 +46,9 @@ export function AttemptPage() {
   if (data && data.attempt.status !== 'in_progress') {
     return <Navigate to={`/practice/results/${attemptId}`} replace />
   }
-  if (data?.attempt.status === 'in_progress') {
+  // Access can end during an attempt. It may be finished, but its result does not open.
+  const refused = error instanceof ApiError && (error.status === 404 || error.status === 403)
+  if (data?.attempt.status === 'in_progress' && !(refused && settling)) {
     return (
       <Taking
         key={attemptId}
@@ -64,7 +66,7 @@ export function AttemptPage() {
   return (
     <PageMain title={t('title')}>
       <h1 className="ui-visually-hidden">{t('title')}</h1>
-      {error instanceof ApiError && (error.status === 404 || error.status === 403) ? (
+      {refused ? (
         <EmptyState
           title={t(error.status === 404 ? 'notFound' : 'closed')}
           action={
@@ -230,7 +232,8 @@ function Taking({ attempt, receivedAt, settling, failing, onSettle }: TakingProp
         submit={submit}
         onClose={() => {
           setDialog(null)
-          submit.reset()
+          // A request on its way still decides what happens next.
+          if (!submit.isPending) submit.reset()
         }}
         onShowEmpty={() => go(steps.findIndex((item) => !isDone(item)))}
       />

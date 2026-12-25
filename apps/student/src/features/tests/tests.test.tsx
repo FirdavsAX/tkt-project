@@ -320,6 +320,19 @@ test('does not submit while an answer cannot be sent', async () => {
   expect(sent.some(({ route }) => route.endsWith('/submit'))).toBe(false)
 })
 
+test('says why the result stays closed when access ended during the attempt', async () => {
+  answers[`POST ${attemptUrl}/submit`] = () => {
+    answers[`GET ${attemptUrl}`] = () => refuse(403, 'access_required')
+    return Response.json(summary())
+  }
+  await visit(`/practice/attempts/${attemptId}`)
+  await screen.findByRole('group', { name: /Prompt 1/ })
+  click(/All questions/)
+  click('Finish')
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Finish' }))
+  expect(await screen.findByText('This module is not open yet')).toBeDefined()
+})
+
 test('the timer follows the server clock and opens the result at the end', async () => {
   // This device is a day behind the server.
   const day = 24 * 60 * 60_000
