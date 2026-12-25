@@ -1,0 +1,77 @@
+{
+  "list": {
+    "title": "Flashcard toʻplamlari",
+    "create": "Yangi toʻplam",
+    "caption": "Oxirgi oʻzgargani birinchi",
+    "empty": "Bu modulda hali toʻplam yoʻq",
+    "emptyHint": "Birinchi toʻplamni yarating."
+  },
+  "fields": {
+    "title": "Nomi",
+    "description": "Tavsif (ixtiyoriy)",
+    "cards": "Kartalar",
+    "lessons": "Darslar",
+    "updatedAt": "Oʻzgargan"
+  },
+  "done": {
+    "publish": "Toʻplam chop etildi",
+    "archive": "Toʻplam arxivlandi",
+    "save": "Toʻplam saqlandi",
+    "edit": "Karta saqlandi",
+    "remove": "Karta olib tashlandi"
+  },
+  "archive": {
+    "title": "Toʻplam arxivlansinmi?",
+    "note": "Oʻquvchilar toʻplamni koʻrmay qoladi. Kartalar va takrorlash jadvali saqlanadi, toʻplamni keyin qaytarish mumkin."
+  },
+  "editor": {
+    "back": "Toʻplamlar roʻyxatiga qaytish",
+    "title": "Flashcard toʻplami",
+    "details": "Toʻplam maʼlumoti",
+    "atOnce": "Toʻplam chop etilgan. Har bir oʻzgarish oʻquvchiga darhol koʻrinadi.",
+    "archived": "Bu toʻplam arxivda, oʻquvchilar uni koʻrmaydi.",
+    "outdated": "Siz tahrirlayotganda toʻplam boshqa joyda oʻzgardi. Saqlasangiz, oʻsha oʻzgarishlar almashtiriladi.",
+    "failed": "Toʻplam saqlanmadi",
+    "noLessons": "Modulda hali dars yoʻq."
+  },
+  "cards": {
+    "title": "Kartalar: {{count}}",
+    "add": "Karta qoʻshish",
+    "addSubmit": "Qoʻshish",
+    "finish": "Tayyor",
+    "added": "{{count}} ta karta qoʻshildi. Yana qoʻshish mumkin.",
+    "empty": "Hali karta yoʻq",
+    "emptyHint": "Oʻz matningizni yozing yoki bankdagi savolni qoʻshing.",
+    "type": "Karta turi",
+    "types": {
+      "text": "Oʻz matnim",
+      "question": "Bankdagi savol"
+    },
+    "front": "Old tomoni",
+    "back": "Orqa tomoni",
+    "frontNeeded": "Old tomonini yozing.",
+    "backNeeded": "Orqa tomonini yozing.",
+    "question": "Bankdagi savol",
+    "hidden": "Savol chop etilmagan, oʻquvchi bu kartani koʻrmaydi",
+    "used": "Toʻplamda bor",
+    "search": "Savolni qidirish",
+    "chooseQuestion": "Savolni tanlang",
+    "questionNeeded": "Savolni tanlang.",
+    "nothingFound": "Savol topilmadi.",
+    "more": "{{count}} tadan {{shown}} tasi koʻrsatildi. Qolganini qidiruv orqali toping.",
+    "edit": "Tahrirlash",
+    "editNamed": "Tahrirlash: {{name}}",
+    "editTitle": "Kartani tahrirlash",
+    "remove": "Olib tashlash: {{name}}",
+    "removeTitle": "Karta olib tashlansinmi?",
+    "removeNote": "Karta toʻplamdan chiqadi va uni qaytarib boʻlmaydi. Oʻquvchilarning takrorlash tarixi saqlanadi.",
+    "removeSubmit": "Olib tashlash"
+  },
+  "preview": {
+    "title": "Oʻquvchi koʻzi bilan",
+    "place": "{{place}}-karta, jami {{count}} ta",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "answer": "Javobni koʻrsatish"
+  }
+}
