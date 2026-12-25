@@ -1,0 +1,80 @@
+{
+  "title": "Analytics",
+  "period": {
+    "label": "Period",
+    "days": "Last {{days}} days"
+  },
+  "pages": {
+    "label": "Analytics pages",
+    "overview": "Overview",
+    "questions": "Question results"
+  },
+  "scope": "Staff accounts are not counted. A dash means there was nothing to count.",
+  "attempts_one": "{{count}} attempt",
+  "attempts_other": "{{count}} attempts",
+  "passed": "{{count}} of {{total}} reached the target",
+  "metrics": {
+    "activation": {
+      "name": "Activation",
+      "definition": "Of the students who joined in this period, how many have finished a lesson or a test."
+    },
+    "lessonCompletion": {
+      "name": "Lesson completion",
+      "definition": "Of the lessons students opened for the first time in this period, how many they finished."
+    },
+    "retention": {
+      "name": "Retention",
+      "definition": "Of the students who studied in the previous period of the same length, how many studied in this one too."
+    },
+    "practice": {
+      "name": "Test score",
+      "definition": "The average score of the tests finished in this period, without mock exams."
+    },
+    "mock": {
+      "name": "Mock exam score",
+      "definition": "The average score of the mock exams finished in this period."
+    },
+    "conversion": {
+      "name": "Conversion to paid",
+      "definition": "Of the students who joined in this period, how many have paid for access."
+    }
+  },
+  "modules": {
+    "title": "Module activity",
+    "definition": "An active student opened or finished a lesson, or started or finished a test.",
+    "module": "Module",
+    "students": "Active students",
+    "lessons": "Lessons finished",
+    "tests": "Tests finished",
+    "average": "Average score",
+    "empty": "No modules yet"
+  },
+  "sales": {
+    "title": "Sales",
+    "source": {
+      "manual_payment": {
+        "name": "Opened by payment",
+        "definition": "Access opened in this period after a payment. Revoked access is not counted."
+      },
+      "promo_code": {
+        "name": "Opened by a free promo code",
+        "definition": "Access opened in this period with a 100% code."
+      },
+      "admin": {
+        "name": "Opened by an admin",
+        "definition": "Access opened in this period without a purchase request."
+      }
+    }
+  },
+  "questions": {
+    "definition": "Answers in the tests finished in this period, for the current version of each question. A skipped question is not correct.",
+    "question": "Question",
+    "correct": "Correct",
+    "skipped": "Skipped",
+    "asked": "Times shown",
+    "allModules": "All modules",
+    "modulesFailed": "The modules did not load. Refresh the page.",
+    "empty": "No results yet",
+    "emptyHint": "Results appear here after students finish a test. Try a longer period."
+  }
+}
