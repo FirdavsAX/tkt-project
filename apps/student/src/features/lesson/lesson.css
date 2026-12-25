@@ -46,16 +46,61 @@
 }
 
 .lesson-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
   border: 0;
+  border-radius: var(--radius-large);
   background: transparent;
+  color: inherit;
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--motion-duration);
 }
 
 .lesson-file > .ui-icon {
-  rotate: none;
+  color: var(--color-text-muted);
+  transition: translate var(--motion-duration) var(--ease-out);
+}
+
+.lesson-video-loading {
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-muted);
+}
+
+.lesson-finish {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  min-height: var(--control-size);
+}
+
+.lesson-finish:focus {
+  outline: none;
+}
+
+.lesson-finished {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+}
+
+.lesson-finished .ui-icon {
+  color: var(--color-success);
+  animation: lesson-settle calc(var(--motion-duration) * 1.25) var(--ease-settle);
+}
+
+@keyframes lesson-settle {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
 }
 
 .lesson-report {
@@ -64,6 +109,10 @@
 }
 
 @media (hover: hover) {
+  .lesson-file:hover {
+    background: var(--color-surface-muted);
+  }
+
   .lesson-file:hover > .ui-icon {
     translate: 0 0.1875rem;
   }

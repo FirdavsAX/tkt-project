@@ -1,10 +1,11 @@
 import { QueryContent, useUser } from '@exam-prep/app-core'
+import type { NextStep } from '@exam-prep/contracts/learning-progress'
 import { buttonClass, EmptyState, Icon } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { useCourses, useModule } from '../catalog/api'
+import { useCourses } from '../catalog/api'
 import { type Module, ModuleList } from '../catalog/ModuleList'
-import { readLastLesson } from '../lesson/progress'
+import { useNextSteps, useProgress } from '../catalog/progress'
 
 export function HomePage() {
   const { t } = useTranslation('home')
@@ -22,14 +23,18 @@ export function HomePage() {
 
 function HomeContent({ modules }: { modules: Module[] }) {
   const { t } = useTranslation('home')
-  const last = readLastLesson(useUser().id)
+  const steps = useNextSteps()
   const own = modules.filter(({ hasAccess }) => hasAccess)
-  // Modules come in the recommended order, so a new student starts with the first one they own.
-  const module = modules.find(({ id }) => id === last?.moduleId) ?? own[0] ?? modules[0]
-  if (!module) return <EmptyState title={t('empty')} description={t('emptyHint')} />
+  if (modules.length === 0) return <EmptyState title={t('empty')} description={t('emptyHint')} />
   return (
     <>
-      <NextStep module={module} lastLessonId={last?.lessonId} />
+      <section className="home-next" aria-busy={steps.isPending || undefined}>
+        <QueryContent query={steps}>
+          {({ steps: [first, ...others] }) =>
+            first ? <MainStep step={first} others={others} modules={modules} /> : <NothingLeft />
+          }
+        </QueryContent>
+      </section>
       <section className="catalog-section">
         <h2>{t(own.length > 0 ? 'ownModules' : 'modules')}</h2>
         <ModuleList modules={own.length > 0 ? own : modules} />
@@ -43,30 +48,70 @@ function HomeContent({ modules }: { modules: Module[] }) {
   )
 }
 
-/** The one main action of the screen. */
-function NextStep({ module, lastLessonId }: { module: Module; lastLessonId: string | undefined }) {
+const reviewPath = '/practice/review'
+
+/** The server chose it. It is the one main action of the screen. */
+function MainStep({
+  step,
+  others,
+  modules,
+}: {
+  step: NextStep
+  others: NextStep[]
+  modules: Module[]
+}) {
   const { t } = useTranslation('home')
-  const query = useModule(module.id)
+  const cards = others.find((other) => other.type === 'review_cards')
+  const view = describe(step)
+
+  function describe(step: NextStep) {
+    if (step.type === 'review_cards') {
+      const note = t('cardsDue', { value: step.dueCount })
+      return { note, title: t('cards'), to: reviewPath, action: t('review') }
+    }
+    const note = modules.find(({ id }) => id === step.moduleId)?.title
+    // Reading the lesson again comes before another attempt at its test.
+    const actions = { continue_lesson: 'continue', start_lesson: 'start', retake_test: 'retake' }
+    const to = `/learn/lessons/${step.lessonId}`
+    return { note, title: step.title, to, action: t(actions[step.type]) }
+  }
+
   return (
-    <section className="home-next" aria-busy={query.isPending || undefined}>
-      <QueryContent query={query}>
-        {({ lessons }) => {
-          const last = lessons.find(({ id }) => id === lastLessonId)
-          const lesson = last ?? lessons[0]
-          return (
-            <>
-              <p className="home-next-module">{module.title}</p>
-              <h2>{lesson?.title ?? t('noLessons')}</h2>
-              {lesson && (
-                <Link className={buttonClass('primary')} to={`/learn/lessons/${lesson.id}`}>
-                  {t(last ? 'continue' : 'start')}
-                  <Icon name="arrow" />
-                </Link>
-              )}
-            </>
-          )
-        }}
-      </QueryContent>
-    </section>
+    <>
+      {view.note && <p className="home-next-note">{view.note}</p>}
+      <h2>{view.title}</h2>
+      {step.type === 'retake_test' && (
+        <p className="home-next-note">
+          {t('bestResult', { ns: 'catalog', best: step.bestPercent, needed: step.masteryPercent })}
+        </p>
+      )}
+      <div className="home-next-actions">
+        <Link className={buttonClass('primary')} to={view.to}>
+          {view.action}
+          <Icon name="arrow" />
+        </Link>
+        {cards && (
+          <Link className={buttonClass('quiet')} to={reviewPath}>
+            {t('cardsDue', { value: cards.dueCount })}
+          </Link>
+        )}
+      </div>
+    </>
+  )
+}
+
+function NothingLeft() {
+  const { t } = useTranslation('home')
+  const { data, isPending } = useProgress()
+  if (isPending) return null
+  // Without lessons there is nothing to be proud of yet.
+  if (data?.modules.every(({ lessonCount }) => lessonCount === 0)) {
+    return <h2>{t('noLessons')}</h2>
+  }
+  return (
+    <>
+      <h2>{t('allDone')}</h2>
+      <p className="home-next-note">{t('allDoneHint')}</p>
+    </>
   )
 }

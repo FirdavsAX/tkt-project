@@ -8,7 +8,7 @@ const megabyte = 1024 * 1024
 
 export function LessonFiles({ lessonId, resources }: { lessonId: string; resources: Resource[] }) {
   return (
-    <ul className="catalog-rows">
+    <ul className="ui-list">
       {resources.map((resource) => (
         <li key={resource.id}>
           <FileButton lessonId={lessonId} resource={resource} />
@@ -41,15 +41,15 @@ function FileButton({ lessonId, resource }: { lessonId: string; resource: Resour
   return (
     <button
       type="button"
-      className="catalog-row lesson-file"
+      className="lesson-file"
       aria-busy={download.isPending || undefined}
       onClick={() => {
         if (!download.isPending) download.mutate()
       }}
     >
-      <span className="catalog-row-body">
-        <span className="catalog-row-title">{resource.title}</span>
-        <span className="catalog-row-text">
+      <span className="ui-list-text">
+        <span className="ui-list-title">{resource.title}</span>
+        <span className="ui-list-note">
           {resource.fileName}, {t('files.size', { value: size })}
         </span>
       </span>

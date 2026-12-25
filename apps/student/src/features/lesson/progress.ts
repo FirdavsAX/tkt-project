@@ -1,43 +1,53 @@
-/**
- * Where the student stopped, remembered on this device only. The progress API (work plan, 24) will
- * choose the next step and keep the video position instead, and it connects here.
- * This is never a result: whether a lesson is completed or mastered comes only from the server.
- */
-type LastLesson = { lessonId: string; moduleId: string }
+import { ApiError, noContent, useApi } from '@exam-prep/app-core'
+import { lessonProgressSchema } from '@exam-prep/contracts/learning-progress'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useCallback } from 'react'
+import { progressKey } from '../catalog/progress'
 
-const lastLessonKey = (userId: string) => `last-lesson-${userId}`
-// By video, so a replaced video starts from its beginning.
-const positionKey = (userId: string, videoKey: string) => `video-${userId}-${videoKey}`
+const openedKey = (lessonId: string) => ['opened-lesson', lessonId]
 
-function read(key: string) {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
+/** Tells the server that the lesson is on the screen, once a visit, and gets the progress in it. */
+export function useOpenLesson(lessonId: string) {
+  const api = useApi()
+  return useQuery({
+    queryKey: openedKey(lessonId),
+    queryFn: () =>
+      api(lessonProgressSchema, `/v1/learning/lessons/${lessonId}/open`, { method: 'POST' }),
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 0,
+    // The video waits for the answer, and plays without it too.
+    retry: false,
+  })
 }
 
-function write(key: string, value: string | null) {
-  try {
-    if (value === null) localStorage.removeItem(key)
-    else localStorage.setItem(key, value)
-  } catch {
-    // Without storage the app works, it only forgets the place.
-  }
+/** A lost position is not worth a message: the next one follows in seconds. */
+export function useSavePosition(lessonId: string, videoKey: string | undefined) {
+  const api = useApi()
+  const queryClient = useQueryClient()
+  return useCallback(
+    (seconds: number) => {
+      api(noContent, `/v1/learning/lessons/${lessonId}/video-position`, {
+        method: 'PUT',
+        body: { videoKey, seconds },
+      }).catch((error: unknown) => {
+        if (error instanceof ApiError && error.code === 'video_changed') {
+          void queryClient.invalidateQueries({ queryKey: ['catalog', 'lesson', lessonId] })
+        }
+      })
+    },
+    [api, queryClient, lessonId, videoKey],
+  )
 }
 
-export function readLastLesson(userId: string): LastLesson | null {
-  const [moduleId, lessonId] = read(lastLessonKey(userId))?.split(' ') ?? []
-  return moduleId && lessonId ? { moduleId, lessonId } : null
+export function useCompleteLesson(lessonId: string) {
+  const api = useApi()
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () =>
+      api(lessonProgressSchema, `/v1/learning/lessons/${lessonId}/complete`, { method: 'POST' }),
+    onSuccess: (progress) => {
+      queryClient.setQueryData(openedKey(lessonId), progress)
+      void queryClient.invalidateQueries({ queryKey: progressKey })
+    },
+  })
 }
-
-export const saveLastLesson = (userId: string, { moduleId, lessonId }: LastLesson) =>
-  write(lastLessonKey(userId), `${moduleId} ${lessonId}`)
-
-/** Whole seconds. */
-export const readVideoPosition = (userId: string, videoKey: string) =>
-  Number(read(positionKey(userId, videoKey))) || 0
-
-/** Null after the video was watched to its end. */
-export const saveVideoPosition = (userId: string, videoKey: string, seconds: number | null) =>
-  write(positionKey(userId, videoKey), seconds === null ? null : String(Math.floor(seconds)))

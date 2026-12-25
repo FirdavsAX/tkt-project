@@ -19,5 +19,10 @@
     "networkHint": "Check your connection and try again.",
     "retry": "Try again",
     "onYouTube": "Open on YouTube"
-  }
+  },
+  "finish": "Finish the lesson",
+  "finished": "Lesson completed",
+  "finishFailed": "It was not saved. Try again.",
+  "decks": "Flashcards",
+  "cards": "Cards: {{value}}"
 }

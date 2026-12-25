@@ -19,5 +19,10 @@
     "networkHint": "Internet aloqasini tekshirib, qayta urinib koʻring.",
     "retry": "Qayta urinish",
     "onYouTube": "YouTube’da ochish"
-  }
+  },
+  "finish": "Darsni yakunlash",
+  "finished": "Dars tugatildi",
+  "finishFailed": "Saqlanmadi. Qayta urinib koʻring.",
+  "decks": "Kartalar",
+  "cards": "{{value}} ta karta"
 }

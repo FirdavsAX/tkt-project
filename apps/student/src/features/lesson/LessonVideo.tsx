@@ -1,26 +1,44 @@
-import { useUser } from '@exam-prep/app-core'
 import { Button, buttonClass, Notice } from '@exam-prep/ui/components'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { readVideoPosition, saveVideoPosition } from './progress'
 import { embedUrl, loadYouTube, playerState, watchUrl, type YouTubePlayer } from './youtube'
 
 const readyTimeoutMs = 15_000
-const saveEveryMs = 5000
+const saveEveryMs = 15_000
 /** Closer to the end than this, only the credits are left. */
 const endSeconds = 10
 
 type Problem = 'unavailable' | 'network'
 
+type LessonVideoProps = {
+  videoKey: string
+  title: string
+  startSeconds: number
+  /** Gets whole seconds, or 0 after the video was watched to its end. Must not change. */
+  onPosition: (seconds: number) => void
+}
+
 /** Give it `key={videoKey}`: another video needs a new player. */
-export function LessonVideo({ videoKey, title }: { videoKey: string; title: string }) {
-  const [attempt, setAttempt] = useState(0)
+export function LessonVideo({ startSeconds, onPosition, ...video }: LessonVideoProps) {
+  const [attempt, setAttempt] = useState({ number: 0, startSeconds })
+  const lastSeconds = useRef(startSeconds)
+  const keep = useCallback(
+    (seconds: number) => {
+      if (seconds === lastSeconds.current) return
+      lastSeconds.current = seconds
+      onPosition(seconds)
+    },
+    [onPosition],
+  )
   return (
     <Player
-      key={attempt}
-      videoKey={videoKey}
-      title={title}
-      onRetry={() => setAttempt((current) => current + 1)}
+      {...video}
+      key={attempt.number}
+      startSeconds={attempt.startSeconds}
+      onPosition={keep}
+      onRetry={() =>
+        setAttempt(({ number }) => ({ number: number + 1, startSeconds: lastSeconds.current }))
+      }
     />
   )
 }
@@ -28,16 +46,13 @@ export function LessonVideo({ videoKey, title }: { videoKey: string; title: stri
 function Player({
   videoKey,
   title,
+  startSeconds,
+  onPosition,
   onRetry,
-}: {
-  videoKey: string
-  title: string
-  onRetry: () => void
-}) {
+}: LessonVideoProps & { onRetry: () => void }) {
   const { t } = useTranslation('lesson')
-  const userId = useUser().id
   const iframe = useRef<HTMLIFrameElement>(null)
-  const [src] = useState(() => embedUrl(videoKey, readVideoPosition(userId, videoKey)))
+  const [src] = useState(() => embedUrl(videoKey, startSeconds))
   const [problem, setProblem] = useState<Problem | null>(null)
 
   useEffect(() => {
@@ -51,7 +66,7 @@ function Player({
       const seconds = player.getCurrentTime()
       const duration = player.getDuration()
       const nearEnd = duration > 0 && seconds > duration - endSeconds
-      saveVideoPosition(userId, videoKey, nearEnd ? null : seconds)
+      onPosition(nearEnd ? 0 : Math.floor(seconds))
     }
     const readyTimer = setTimeout(() => setProblem('network'), readyTimeoutMs)
     const saveTimer = setInterval(save, saveEveryMs)
@@ -96,7 +111,7 @@ function Player({
       clearInterval(saveTimer)
       document.removeEventListener('visibilitychange', save)
     }
-  }, [userId, videoKey])
+  }, [onPosition])
 
   return (
     <div className="lesson-video">
