@@ -19,5 +19,7 @@
   "forbiddenTitle": "Bu boʻlim siz uchun ochiq emas",
   "forbiddenDescription": "Kerak boʻlsa, administratordan ruxsat soʻrang.",
   "comingSoonTitle": "Boʻlim tayyorlanmoqda",
-  "comingSoonDescription": "Tez orada shu yerda ochiladi."
+  "comingSoonDescription": "Tez orada shu yerda ochiladi.",
+  "loadMore": "Yana koʻrsatish",
+  "loadMoreFailed": "Davomi yuklanmadi. Qayta urinib koʻring."
 }

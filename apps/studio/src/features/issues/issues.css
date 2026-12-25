@@ -1,0 +1,62 @@
+.issues {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 48rem;
+}
+
+.issues > .ui-field {
+  max-width: 18rem;
+}
+
+.issues > .ui-button {
+  justify-self: start;
+}
+
+.issues-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issues-item {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.issues-item p {
+  margin: 0;
+}
+
+.issues-meta,
+.issues-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.issues-meta,
+.issues-target {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.issues-meta strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.issues-meta a {
+  color: var(--color-accent);
+}
+
+.issues-message,
+.issues-target {
+  white-space: pre-line;
+}

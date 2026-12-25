@@ -19,5 +19,7 @@
   "forbiddenTitle": "Бу бўлим сиз учун очиқ эмас",
   "forbiddenDescription": "Керак бўлса, администратордан рухсат сўранг.",
   "comingSoonTitle": "Бўлим тайёрланмоқда",
-  "comingSoonDescription": "Тез орада шу ерда очилади."
+  "comingSoonDescription": "Тез орада шу ерда очилади.",
+  "loadMore": "Яна кўрсатиш",
+  "loadMoreFailed": "Давоми юкланмади. Қайта уриниб кўринг."
 }

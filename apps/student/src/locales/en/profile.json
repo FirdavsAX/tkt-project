@@ -1,0 +1,43 @@
+{
+  "title": "Profile",
+  "preferences": "Language and appearance",
+  "unknownDevice": "Unnamed device",
+  "lastUsed": "Last used: {{date}}",
+  "notifications": {
+    "title": "Notifications",
+    "bot": "Let the Telegram bot write to me",
+    "description": "The bot sends only important messages, for example when a module opens for you.",
+    "refused": "Telegram did not give permission, so the bot will not write.",
+    "failed": "The change was not saved. Try again."
+  },
+  "devices": {
+    "title": "Devices",
+    "limit": "Device limit: {{total}}. Replacements left: {{left}}.",
+    "next": "Next replacement: {{date}}.",
+    "empty": "No registered devices"
+  },
+  "sessions": {
+    "title": "Open sessions",
+    "current": "You are here now",
+    "paused": "paused",
+    "close": "Close",
+    "closeNamed": "Close session: {{device}}",
+    "closed": "The session was closed",
+    "failed": "The session was not closed. Try again.",
+    "empty": "No open sessions"
+  },
+  "account": {
+    "title": "Account",
+    "signOut": "Sign out",
+    "signOutFailed": "You could not be signed out. Check your connection and try again.",
+    "delete": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteDescription": "Your name and Telegram ID are erased, and your results stay without a name. This cannot be undone.",
+    "deleteAccess": "If you sign in again, a new account opens. Purchased modules and results do not move to it.",
+    "understand": "I understand, delete my account",
+    "understandMissing": "Tick this box to delete the account.",
+    "deleteConfirm": "Delete permanently",
+    "deleteFailed": "The account was not deleted. Try again.",
+    "cancel": "Cancel"
+  }
+}
