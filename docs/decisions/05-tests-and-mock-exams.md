@@ -41,4 +41,12 @@ Blueprint har bir mavzu va qiyinlik darajasidan nechta savol olinishini belgilay
 - Tarixda ball, vaqt, javoblar va xatolar saqlanadi. Xato javoblar takrorlash uchun yig'iladi.
 - **Taklif:** 24 soat oldingi attempt boshlangan paytdan hisoblanadi.
 
+**Taklif qilingan tafsilotlar:**
+
+- Oddiy testda ham bitta active attempt bo'ladi: "boshlash" ochiq attemptni davom ettiradi. Buni server ta'minlaydi, mock uchun baza cheklovi ham bor.
+- Muddat oddiy testda ham mock'dagidek ishlaydi: kech kelgan javob rad etiladi, saqlangani baholanadi.
+- Arxivlangan testda ochiq attemptni tugatsa bo'ladi, yangisi boshlanmaydi.
+- Access bekor qilinsa, tarixdagi ballar ko'rinadi, savollar va izohlar yopiladi.
+- Savol o'quvchining boshqa ochiq attemptida ham bo'lsa, eski natijada uning to'g'ri javobi va izohi o'sha attempt yopilguncha ko'rinmaydi.
+
 45/80 interfeysda "platformaning maqsadli bali" deb yoziladi, rasmiy o'tish bali deb emas. Cambridge natijani [Band 1–4 bilan beradi, o'tdi yoki yiqildi demaydi](https://cambridgeenglish.org/teaching-english/teaching-qualifications/tkt/results).
