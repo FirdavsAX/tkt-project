@@ -1,0 +1,27 @@
+{
+  "title": "Muammo xabarlari",
+  "filter": "Holati",
+  "all": "Hammasi",
+  "status": {
+    "new": "Yangi",
+    "in_progress": "Ishlanmoqda",
+    "resolved": "Hal qilingan",
+    "rejected": "Rad etilgan"
+  },
+  "action": {
+    "in_progress": "Ishga olish",
+    "resolved": "Hal qilindi",
+    "rejected": "Rad etish",
+    "reopen": "Qayta ochish"
+  },
+  "target": {
+    "lesson": "Dars, {{version}}-versiya",
+    "question": "Savol, {{version}}-versiya"
+  },
+  "reporter": "Xabar yuborgan odam",
+  "empty": "Xabar yoʻq",
+  "emptyDescription": "Oʻquvchilar yuborgan xabarlar shu yerda chiqadi.",
+  "changed": "Yangi holat: {{status}}",
+  "conflict": "Bu xabarni boshqa xodim oʻzgartirib boʻlgan. Yangi holati koʻrsatildi.",
+  "failed": "Holat oʻzgarmadi. Qayta urinib koʻring."
+}
