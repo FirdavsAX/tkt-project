@@ -1,5 +1,5 @@
 import type { OwnPurchases, PurchaseRequest } from '@exam-prep/contracts/commerce-requests'
-import { Button, Dialog, Notice, useToast } from '@exam-prep/ui/components'
+import { Badge, Button, Dialog, ListItem, Notice, useToast } from '@exam-prep/ui/components'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { requestNumber, useCancelRequest, useErrorText, useFormats } from './api'
@@ -125,27 +125,35 @@ function CancelDialog({ request, onClose }: { request: PurchaseRequest; onClose:
   )
 }
 
+const badgeTone = {
+  open: 'warning',
+  confirmed: 'success',
+  rejected: 'danger',
+  cancelled: 'muted',
+  expired: 'muted',
+} as const
+
 export function ClosedRequest({ request }: { request: PurchaseRequest }) {
   const { t } = useTranslation('purchase')
   const { money, date } = useFormats()
   return (
-    <li className="purchase-card">
-      <div className="purchase-row">
-        <h3>{request.productName}</h3>
-        <span className="purchase-badge" data-status={request.status}>
-          {t(`status.${request.status}`)}
-        </span>
-      </div>
-      <p className="purchase-note">
-        {[
-          money(request.finalAmount),
-          requestNumber(request.id),
-          date(request.closedAt ?? request.createdAt),
-        ].join(' · ')}
-      </p>
-      {request.decisionReason && (
-        <p className="purchase-text">{t('reason', { reason: request.decisionReason })}</p>
-      )}
-    </li>
+    <ListItem
+      title={request.productName}
+      note={
+        <>
+          {[
+            money(request.finalAmount),
+            date(request.closedAt ?? request.createdAt),
+            requestNumber(request.id),
+          ].join(', ')}
+          {request.decisionReason && (
+            <span className="purchase-reason">
+              {t('reason', { reason: request.decisionReason })}
+            </span>
+          )}
+        </>
+      }
+      end={<Badge tone={badgeTone[request.status]}>{t(`status.${request.status}`)}</Badge>}
+    />
   )
 }

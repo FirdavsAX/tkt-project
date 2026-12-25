@@ -1,5 +1,6 @@
 import { ApiError } from '@exam-prep/app-core'
 import {
+  Badge,
   Button,
   Dialog,
   EmptyState,
@@ -81,13 +82,13 @@ export function Loaded<Data>({
 
 export type Status = 'draft' | 'published' | 'archived'
 
+const statusTone = { draft: 'neutral', published: 'success', archived: 'muted' } as const
+
 export function StatusBadge({ status, hasDraft = false }: { status: Status; hasDraft?: boolean }) {
   const { t } = useTranslation('lessons')
   return (
     <span className="builder-status">
-      <span className="builder-badge" data-status={status}>
-        {t(`status.${status}`)}
-      </span>
+      <Badge tone={statusTone[status]}>{t(`status.${status}`)}</Badge>
       {status === 'published' && hasDraft && (
         <span className="builder-note">{t('status.changed')}</span>
       )}

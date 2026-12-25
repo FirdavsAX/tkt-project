@@ -6,6 +6,7 @@ import {
 } from '@exam-prep/contracts/commerce-prices'
 import { type Product, productSchema } from '@exam-prep/contracts/commerce-products'
 import {
+  Badge,
   Button,
   CheckboxField,
   EmptyState,
@@ -27,6 +28,8 @@ import { FormDialog } from './FormDialog'
 type Editing = { name: 'price'; product: Product } | { name: 'product'; product: Product | null }
 
 /** What is sold and for how much. A product needs a price and the switch to be on sale. */
+const stateTone = { on: 'success', noPrice: 'warning', off: 'neutral' } as const
+
 export function ProductsPage() {
   const { t } = useTranslation('sales')
   const products = useProducts()
@@ -66,6 +69,7 @@ export function ProductsPage() {
         <EmptyState title={t('products.empty')} description={t('products.emptyHint')} />
       ) : (
         <Table
+          captionHidden
           caption={t('products.caption')}
           rows={products.data}
           rowKey={({ id }) => id}
@@ -96,9 +100,9 @@ export function ProductsPage() {
               id: 'status',
               header: t('products.status'),
               cell: (product) => (
-                <span className="sales-badge" data-status={statusOf(product)}>
+                <Badge tone={stateTone[statusOf(product)]}>
                   {t(`products.state.${statusOf(product)}`)}
-                </span>
+                </Badge>
               ),
             },
             {

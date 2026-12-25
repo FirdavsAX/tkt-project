@@ -1,4 +1,4 @@
-import { useApi } from '@exam-prep/app-core'
+import { useApi, useFormatDate } from '@exam-prep/app-core'
 import type { Assessment, AssessmentContent } from '@exam-prep/contracts/assessment-authoring'
 import {
   Button,
@@ -27,7 +27,7 @@ import { type Form, formOf, isChanged, newestVersion, readForm } from './form'
 import { Preview } from './Preview'
 import { QuestionList } from './QuestionList'
 import { SettingsFields } from './SettingsFields'
-import { ConfirmDialog, StatusBadge, useDateFormat } from './shared'
+import { ConfirmDialog, StatusBadge } from './shared'
 import './assessments.css'
 
 export function EditorPage() {
@@ -72,7 +72,7 @@ function Editor({ assessment }: { assessment: Assessment }) {
   const toast = useToast()
   const showFailure = useFailureToast()
   const queryClient = useQueryClient()
-  const formatDate = useDateFormat()
+  const formatDate = useFormatDate({ time: true })
   const [params, setParams] = useSearchParams()
   const [asking, setAsking] = useState<'publish' | 'archive' | null>(null)
   const [refusals, setRefusals] = useState(0)
@@ -181,7 +181,7 @@ function Editor({ assessment }: { assessment: Assessment }) {
         <div className="assessment-bar-title">
           <h1>{saved.title}</h1>
           <div className="assessment-badges">
-            <span className="assessment-badge">{t(`kinds.${kind}`)}</span>
+            <span className="assessment-muted">{t(`kinds.${kind}`)}</span>
             <StatusBadge status={status} hasDraft={draft !== null} />
             <span className="assessment-muted" role="status">
               {changed ? t('unsaved') : ''}

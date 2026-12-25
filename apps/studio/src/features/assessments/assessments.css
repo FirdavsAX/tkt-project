@@ -98,26 +98,6 @@
   gap: var(--space-2);
 }
 
-.assessment-badge {
-  display: inline-block;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-muted);
-  color: var(--color-text);
-  font-size: var(--text-small);
-  white-space: nowrap;
-}
-
-.assessment-badge[data-status="published"] {
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.assessment-badge[data-status="archived"] {
-  background: var(--color-warning-soft);
-  color: var(--color-warning);
-}
-
 .assessment-filters,
 .assessment-fields {
   display: grid;
@@ -158,10 +138,6 @@
   gap: var(--space-2);
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.assessment-question-text .assessment-badge {
-  margin-inline-start: 0;
 }
 
 .assessment-question-actions {

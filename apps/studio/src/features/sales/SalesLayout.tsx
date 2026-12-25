@@ -13,9 +13,9 @@ export function SalesLayout() {
   return (
     <div className="sales-stack">
       <h1>{t('title')}</h1>
-      <nav className="sales-tabs" aria-label={t('pages.label')}>
+      <nav className="ui-tabs" aria-label={t('pages.label')}>
         {pages.map(({ path, label }) => (
-          <NavLink className="sales-tab" key={path} to={path} end>
+          <NavLink key={path} to={path} end>
             {t(`pages.${label}`)}
           </NavLink>
         ))}

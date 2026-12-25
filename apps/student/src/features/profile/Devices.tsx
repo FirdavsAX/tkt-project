@@ -1,6 +1,6 @@
 import { QueryContent, useApi, useFormatDate } from '@exam-prep/app-core'
 import { deviceListSchema } from '@exam-prep/contracts/identity'
-import { EmptyState } from '@exam-prep/ui/components'
+import { EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
@@ -27,18 +27,15 @@ export function Devices() {
           {devices.length === 0 ? (
             <EmptyState title={t('devices.empty')} />
           ) : (
-            <ul className="profile-list">
+            <List>
               {devices.map((device) => (
-                <li key={device.id}>
-                  <span className="profile-item">
-                    <span>{device.label ?? t('unknownDevice')}</span>
-                    <span className="profile-note">
-                      {t('lastUsed', { date: formatDate(device.lastSeenAt) })}
-                    </span>
-                  </span>
-                </li>
+                <ListItem
+                  key={device.id}
+                  title={device.label ?? t('unknownDevice')}
+                  note={t('lastUsed', { date: formatDate(device.lastSeenAt) })}
+                />
               ))}
-            </ul>
+            </List>
           )}
         </>
       )}

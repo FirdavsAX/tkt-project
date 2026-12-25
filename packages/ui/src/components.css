@@ -417,6 +417,22 @@ input[type="checkbox"]:disabled {
   text-align: end;
 }
 
+/* The name of a row opens it. The column already looks like names, so the line waits for a hover. */
+.ui-table tbody th :any-link {
+  color: var(--color-text);
+  font-weight: 550;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--motion-duration),
+    text-decoration-color var(--motion-duration);
+}
+
+.ui-table tbody th :any-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentcolor;
+}
+
 .ui-table-sort {
   display: inline-flex;
   align-items: center;
@@ -1212,7 +1228,7 @@ input:checked + .ui-lozenge::before {
 }
 
 /* A link in the title opens from anywhere on the row. */
-.ui-list-title a {
+.ui-list-title :any-link {
   color: inherit;
   text-decoration: none;
 }

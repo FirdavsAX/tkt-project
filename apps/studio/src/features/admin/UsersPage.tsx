@@ -102,6 +102,7 @@ export function UsersPage() {
             return (
               <>
                 <Table
+                  captionHidden
                   caption={t('users.title')}
                   columns={columns}
                   rows={rows}

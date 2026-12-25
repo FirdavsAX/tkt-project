@@ -1,10 +1,11 @@
 import type { AssessmentKind } from '@exam-prep/contracts/assessment-authoring'
-import { Button, EmptyState, IconButton } from '@exam-prep/ui/components'
+import { Badge, Button, EmptyState, IconButton } from '@exam-prep/ui/components'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTopics } from './api'
 import { type Block, blockKey, blocksOf, type ChosenQuestion, moveBlock } from './form'
 import { QuestionPicker } from './QuestionPicker'
+import { statusTone } from './shared'
 
 type QuestionListProps = {
   kind: AssessmentKind
@@ -34,7 +35,7 @@ export function QuestionList({ kind, moduleId, questions, onChange }: QuestionLi
       difficulty && t(`difficulties.${difficulty}`),
     ]
       .filter(Boolean)
-      .join(' · ')
+      .join(', ')
 
   return (
     <section className="assessment-section" aria-labelledby={headingId}>
@@ -122,7 +123,7 @@ function BlockText({
   const { t } = useTranslation('assessments')
   return (
     <div className="assessment-question-text">
-      {setId && <span className="assessment-badge">{t('matchingSet')}</span>}
+      {setId && <span className="assessment-muted">{t('matchingSet')}</span>}
       {questions.map((question, index) => (
         <div key={question.id}>
           <p>
@@ -131,9 +132,9 @@ function BlockText({
           <p className="assessment-muted">
             {detailsOf(question)}{' '}
             {question.status !== 'published' && (
-              <span className="assessment-badge" data-status={question.status}>
+              <Badge tone={statusTone[question.status]}>
                 {t(`questionStatuses.${question.status}`)}
-              </span>
+              </Badge>
             )}
           </p>
         </div>

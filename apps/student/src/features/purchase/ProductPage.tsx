@@ -132,7 +132,6 @@ function OrderForm({ offer }: { offer: Offer }) {
     <>
       <h1>{offer.name}</h1>
       {offer.description && <p className="purchase-text">{offer.description}</p>}
-      <p className="purchase-note">{t('intro')}</p>
       <form className="purchase-promo" onSubmit={apply} noValidate>
         <TextField
           label={t('promo.label')}
