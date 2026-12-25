@@ -26,6 +26,10 @@
 
 .lesson-glossary {
   margin: 0;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
 }
 
 .lesson-glossary > div {
@@ -33,6 +37,10 @@
   gap: 0 var(--space-6);
   padding-block: var(--space-3);
   border-block-start: 1px solid var(--color-border);
+}
+
+.lesson-glossary > div:first-child {
+  border-block-start: 0;
 }
 
 .lesson-glossary :is(dt, dd) {

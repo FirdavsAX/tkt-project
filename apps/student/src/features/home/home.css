@@ -1,3 +1,20 @@
+.home-page,
+.catalog:has(.module-cards) {
+  max-width: none;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.home-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+}
+
 /* Keeps its height while the lesson loads, so the list below does not jump. */
 .home-next {
   display: grid;
@@ -6,9 +23,21 @@
   gap: var(--space-2);
   min-height: 13rem;
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
-  background: var(--color-surface);
+  background: var(--color-panel);
+  color: var(--color-on-panel);
+
+  /* What stands on the panel takes its colors from here, also a loading or failed state. */
+  --color-heading: var(--color-on-panel);
+  --color-text: var(--color-on-panel);
+  --color-text-muted: var(--color-on-panel-muted);
+  --color-danger: var(--color-on-panel);
+  --color-accent: var(--color-on-panel);
+  --color-primary: var(--color-on-panel);
+  --color-primary-hover: #dfe8f4;
+  --color-on-primary: #183153;
+  --color-tonal: rgb(255 255 255 / 14%);
+  --color-tonal-hover: rgb(255 255 255 / 22%);
 }
 
 .home-next > .ui-state {
@@ -21,7 +50,7 @@
 }
 
 .home-next > h2 {
-  font-size: clamp(var(--text-title), 5vw, var(--text-display));
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
   font-weight: 650;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -42,7 +71,6 @@
 }
 
 .home-next-actions > .ui-button .ui-icon {
-  rotate: -90deg;
   transition: translate var(--motion-duration) ease-out;
 }
 
@@ -60,5 +88,22 @@
 @media (max-width: 30rem) {
   .home-next-actions > .ui-button {
     flex: 1 1 100%;
+  }
+}
+
+/* The two columns follow the page: what to do on the left, other ways to go on at the right. */
+@media (min-width: 64rem) {
+  .home {
+    grid-template: auto 1fr / minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .home > .home-next {
+    padding: var(--space-8);
+  }
+
+  .home-side {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }

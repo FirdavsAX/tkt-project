@@ -1,6 +1,7 @@
-import { buttonClass, Icon } from '@exam-prep/ui/components'
+import { buttonClass } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { Icon } from '../../app/icons'
 import { usePurchasePath } from './api'
 
 /** Names what a closed module holds back. It never stands in front of a video. */

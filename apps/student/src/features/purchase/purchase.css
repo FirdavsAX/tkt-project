@@ -8,8 +8,7 @@
 }
 
 .purchase {
-  max-width: 34rem;
-  margin-inline: auto;
+  max-width: 36rem;
 }
 
 .app-main .purchase h1,
@@ -22,13 +21,13 @@
 }
 
 .purchase :is(h2, h3) {
-  font-size: var(--text-large);
+  font-size: var(--text-section);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .purchase h3 {
-  font-size: var(--text-body);
+  font-size: 1.0625rem;
 }
 
 .purchase-section {
@@ -77,8 +76,10 @@
 }
 
 .purchase-price {
-  font-size: var(--text-large);
+  color: var(--color-heading);
+  font-size: var(--text-section);
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .purchase-facts {

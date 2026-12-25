@@ -56,6 +56,7 @@ API `localhost:8787`, o'quvchi ilovasi `localhost:5173`, Studio `localhost:5174`
 | Ikkala ilovaga umumiy qism: sessiya, API clienti, til, tema | `packages/app-core`. Ekranlar undan `useApi`, `useUser` va `useSession`ni oladi |
 | Umumiy komponent | `packages/ui/src/components`, matni `packages/ui/src/locales/<til>/ui.json`. Ilovada `@exam-prep/ui/components`dan olinadi |
 | Mahsulot nomi va dizayn tokenlari | `packages/ui/src/brand.ts` va `tokens.css` |
+| O'quvchi ilovasining rangi, shrifti va ikonkalari | `apps/student/src/app/theme.css` va `icons.tsx` |
 
 ## Ekran yozish
 

@@ -5,7 +5,7 @@
 }
 
 .auth {
-  max-width: 24rem;
+  max-width: 26rem;
   margin-inline: auto;
 }
 
@@ -15,8 +15,12 @@
   min-height: calc(100dvh - 12rem);
 }
 
-.auth-brand + h1 {
-  font-size: var(--text-display);
+.app-main .auth-brand + h1 {
+  font-family: var(--font-editorial);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .auth > .ui-button {
@@ -29,8 +33,19 @@
 }
 
 .auth-brand {
-  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-heading);
   font-weight: 650;
+}
+
+.auth-brand > .ui-icon {
+  box-sizing: content-box;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--color-panel);
+  color: var(--color-on-panel);
 }
 
 .auth-text,
@@ -91,4 +106,16 @@ label.auth-device {
 
 .auth-device-date {
   font-size: var(--text-small);
+}
+
+@media (min-width: 48rem) {
+  .auth:has(> .auth-brand) {
+    align-content: start;
+    min-height: 0;
+    margin-block-start: 12dvh;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
 }

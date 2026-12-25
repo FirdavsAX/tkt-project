@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { createTestApp } from '@exam-prep/app-core/testing'
+import type { AttemptSummary } from '@exam-prep/contracts/assessment-attempts'
 import type { Mastery, NextStep } from '@exam-prep/contracts/learning-progress'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Outlet } from 'react-router'
@@ -36,6 +37,7 @@ let completed: string[]
 let mastery: Mastery | null
 let videoSeconds: number | null
 let openFails: boolean
+let attempts: AttemptSummary[]
 
 const module = (id: number) => ({
   id: uuid(id),
@@ -69,6 +71,7 @@ function answer(route: string, url: URL): unknown {
     return { salesOpen: open, offers: open ? list : [] }
   }
   if (route === 'GET /v1/learning/next-steps') return { steps }
+  if (route === 'GET /v1/assessment/attempts') return { total: attempts.length, attempts }
   if (route === 'GET /v1/learning/decks') {
     const deck = { id: uuid(60), moduleId: uuid(1), topicId: null, lessonIds: [uuid(20)] }
     const counts = { cardCount: 12, newCount: 12, dueCount: 0 }
@@ -152,6 +155,7 @@ beforeEach(() => {
   mastery = null
   videoSeconds = null
   openFails = false
+  attempts = []
   events = undefined
   seconds = 0
   vi.stubGlobal('scrollTo', () => {})
@@ -200,6 +204,31 @@ test('home opens the step the server chose and offers waiting cards', async () =
   expect(screen.getByRole('heading', { name: 'Verb forms' })).toBeDefined()
   expect(href(screen.getByRole('link', { name: 'Cards to review: 4' }))).toBe('/practice/review')
   expect(screen.queryByRole('link', { name: /Module 2/ })).toBeNull()
+})
+
+test('home leads to practice and shows the last three tests', async () => {
+  attempts = [1, 2, 3, 4].map((number) => ({
+    id: uuid(90 + number),
+    assessmentId: uuid(80),
+    moduleId: uuid(1),
+    kind: 'practice',
+    title: `Test ${number}`,
+    status: 'submitted',
+    startedAt: now,
+    deadlineAt: null,
+    closedAt: now,
+    passScore: null,
+    passPercent: 70,
+    result: { score: 4, maxScore: 5, passed: true },
+  }))
+  await open('/')
+  expect(href(await screen.findByRole('link', { name: 'Test 3' }))).toBe(
+    `/practice/results/${uuid(93)}`,
+  )
+  expect(screen.queryByRole('link', { name: 'Test 4' })).toBeNull()
+  expect(href(screen.getByRole('link', { name: 'All test history' }))).toBe('/practice/history')
+  expect(href(screen.getByRole('link', { name: 'Tests and mock exams' }))).toBe('/practice')
+  expect(href(screen.getByRole('link', { name: 'My mistakes' }))).toBe('/practice/mistakes')
 })
 
 test('home explains a weak test and leads to it', async () => {

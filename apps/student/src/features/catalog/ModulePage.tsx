@@ -1,13 +1,16 @@
 import { QueryContent } from '@exam-prep/app-core'
 import type { ModuleDetail } from '@exam-prep/contracts/catalog'
-import { EmptyState, Icon, List, ListItem } from '@exam-prep/ui/components'
+import { EmptyState, List, ListItem } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { Icon } from '../../app/icons'
 import { isMissing, useModule } from './api'
 import { BackLink } from './BackLink'
 import { ClosedPart } from './ClosedPart'
 import { MasteryNote } from './MasteryNote'
 import { Missing } from './Missing'
+import { ModuleTitle } from './ModuleTitle'
+import { ProgressBar } from './ProgressBar'
 import { useProgress } from './progress'
 
 export function ModulePage() {
@@ -43,19 +46,28 @@ function ModuleContent({ module }: { module: ModuleDetail }) {
   const progress = data?.modules.find(({ moduleId }) => moduleId === module.id)
   return (
     <>
-      <h1>{module.title}</h1>
+      <h1>
+        <ModuleTitle title={module.title} />
+      </h1>
       {module.description && <p className="catalog-lead">{module.description}</p>}
       {progress && progress.lessonCount > 0 && (
-        <p className="catalog-lead catalog-counts">
-          <span>
-            {t('completedCount', { value: progress.completedCount, all: progress.lessonCount })}
-          </span>
-          {progress.testedCount > 0 && (
+        <div className="catalog-progress">
+          <p className="catalog-lead catalog-counts">
             <span>
-              {t('masteredCount', { value: progress.masteredCount, all: progress.testedCount })}
+              {t('completedCount', { value: progress.completedCount, all: progress.lessonCount })}
             </span>
-          )}
-        </p>
+            {progress.testedCount > 0 && (
+              <span>
+                {t('masteredCount', { value: progress.masteredCount, all: progress.testedCount })}
+              </span>
+            )}
+          </p>
+          <ProgressBar
+            label={t('completedLessons')}
+            value={progress.completedCount}
+            max={progress.lessonCount}
+          />
+        </div>
       )}
       {!module.hasAccess && <ClosedPart moduleId={module.id}>{t('moduleClosed')}</ClosedPart>}
       {module.lessons.length === 0 && (

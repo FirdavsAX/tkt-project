@@ -1,7 +1,8 @@
 import type { LessonProgress } from '@exam-prep/contracts/learning-progress'
-import { Button, Icon, useToast } from '@exam-prep/ui/components'
+import { Button, useToast } from '@exam-prep/ui/components'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../app/icons'
 import { MasteryNote } from '../catalog/MasteryNote'
 import { useCompleteLesson } from './progress'
 

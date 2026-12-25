@@ -3,6 +3,7 @@ import { brand } from '@exam-prep/ui/brand'
 import { Button, ErrorState, LoadingState, Notice } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router'
+import { Icon } from '../../app/icons'
 import { telegramInitData } from '../../app/telegram'
 import { DeviceLimit } from './DeviceLimit'
 import './auth.css'
@@ -42,7 +43,10 @@ export function SignInPage({ session, openPage }: SignInPageProps) {
         const invalid = step.name === 'invalid'
         return (
           <>
-            <p className="auth-brand">{brand.name}</p>
+            <p className="auth-brand">
+              <Icon name="brand" />
+              {brand.name}
+            </p>
             <h1>{t('title')}</h1>
             {invalid && (
               <Notice tone="danger" title={t('invalidTitle')} announce>

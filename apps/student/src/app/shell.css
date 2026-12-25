@@ -8,10 +8,12 @@
   --safe-left: max(env(safe-area-inset-left), var(--tg-safe-area-inset-left, 0px));
   --safe-right: max(env(safe-area-inset-right), var(--tg-safe-area-inset-right, 0px));
   --tabs-height: 3.75rem;
+  /* Every screen starts at the same left edge. Only the home screen and the catalog are wider. */
+  --page-width: 52rem;
 }
 
 .app-main {
-  max-width: 60rem;
+  max-width: 68rem;
   margin-inline: auto;
   padding: calc(var(--space-6) + var(--safe-top)) calc(var(--space-4) + var(--safe-right))
     calc(var(--tabs-height) + var(--safe-bottom) + var(--space-8))
@@ -24,7 +26,7 @@
 
 .app-main h1 {
   margin: 0 0 var(--space-6);
-  font-size: 1.75rem;
+  font-size: clamp(1.625rem, 1.25rem + 1.2vw, 2rem);
   font-weight: 650;
   line-height: 1.25;
 }
@@ -54,7 +56,18 @@
 
 .shell-brand {
   display: none;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-heading);
   font-weight: 650;
+}
+
+.shell-brand > .ui-icon {
+  box-sizing: content-box;
+  padding: 0.375rem;
+  border-radius: var(--radius);
+  background: var(--color-panel);
+  color: var(--color-on-panel);
 }
 
 .shell-tabs {
@@ -87,12 +100,13 @@
 
 .shell-tab[aria-current="page"] {
   color: var(--color-accent);
+  font-weight: 650;
 }
 
 .shell-tab .ui-icon {
   box-sizing: content-box;
   padding: 0.125rem var(--space-3);
-  border-radius: 1rem;
+  border-radius: var(--radius);
   background:
     linear-gradient(var(--color-accent-soft), var(--color-accent-soft)) center / 0 100% no-repeat;
   transition: background-size var(--motion-duration) var(--ease-out);
@@ -130,7 +144,7 @@
   }
 
   .shell-brand {
-    display: inline;
+    display: flex;
   }
 
   .shell-tabs {
@@ -147,9 +161,93 @@
 
   .app-main {
     padding-block: var(--space-8) var(--space-12);
+    padding-inline: calc(var(--space-6) + var(--safe-left)) calc(var(--space-6) + var(--safe-right));
   }
 
   .shell ~ .ui-toasts {
     padding-block-end: var(--space-4);
   }
+}
+
+@media (min-width: 64rem) {
+  .shell {
+    --side-width: 15.5rem;
+
+    display: grid;
+    grid-template-columns: var(--side-width) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .shell-nav {
+    inset: 0 auto auto;
+    display: grid;
+    align-content: start;
+    justify-content: stretch;
+    gap: var(--space-8);
+    height: 100dvh;
+    overflow-y: auto;
+    padding: calc(var(--space-6) + var(--safe-top)) var(--space-4) var(--space-6)
+      calc(var(--space-4) + var(--safe-left));
+    border-block-end-width: 0;
+    border-inline-end: 1px solid var(--color-border);
+  }
+
+  .shell-brand {
+    padding-inline: var(--space-1);
+  }
+
+  .shell-tabs {
+    grid-auto-flow: row;
+    gap: var(--space-1);
+  }
+
+  .shell-tab {
+    justify-content: start;
+    gap: var(--space-3);
+    min-height: var(--control-size);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--motion-duration),
+      color var(--motion-duration);
+  }
+
+  .shell-tab .ui-icon,
+  .shell-tab[aria-current="page"] .ui-icon {
+    padding: 0;
+    background: none;
+  }
+
+  .shell-tab:hover {
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .shell-tab[aria-current="page"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .shell > .app-main {
+    width: 100%;
+    padding: var(--space-12) calc(var(--space-8) + var(--safe-right)) var(--space-12) var(--space-8);
+  }
+
+  .shell ~ .ui-toasts {
+    inset-inline-start: 15.5rem;
+  }
+}
+
+/* The start of a list row */
+
+.row-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }

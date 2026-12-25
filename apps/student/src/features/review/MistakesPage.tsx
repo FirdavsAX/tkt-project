@@ -1,7 +1,8 @@
 import { LoadMore, QueryContent } from '@exam-prep/app-core'
 import type { Mistake } from '@exam-prep/contracts/learning-progress'
-import { EmptyState, Icon, List } from '@exam-prep/ui/components'
+import { EmptyState, List } from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../app/icons'
 import { BackLink } from '../catalog/BackLink'
 import { useMistakes } from './api'
 

@@ -1,5 +1,5 @@
 import type { Section } from '@exam-prep/app-core'
-import type { IconName } from '@exam-prep/ui/components'
+import type { IconName } from './icons'
 import { Preferences } from './Preferences'
 
 export const sections: readonly (Section & { icon: IconName })[] = [

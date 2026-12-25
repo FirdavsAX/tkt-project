@@ -3,6 +3,7 @@ import { buttonClass, EmptyState, List, ListItem } from '@exam-prep/ui/component
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { RowIcon } from '../../app/icons'
 import { type DeckSummary, type Overview, useNextDue, useOverview } from './api'
 
 /** What waits to be repeated first, then mistakes from tests and every deck. */
@@ -40,6 +41,7 @@ function Decks({ overview: { dueCount, mistakeCount, modules } }: { overview: Ov
       {mistakeCount > 0 && (
         <List>
           <ListItem
+            start={<RowIcon name="mistakes" />}
             title={<Link to="/practice/mistakes">{t('mistakes.open')}</Link>}
             end={
               <span className="review-state">{t('mistakes.count', { count: mistakeCount })}</span>
@@ -80,6 +82,7 @@ function ModuleDecks({ module }: { module: Overview['modules'][number] }) {
           {module.decks.map((deck) => (
             <ListItem
               key={deck.id}
+              start={<RowIcon name="cards" />}
               title={<Link to={`/practice/decks/${deck.id}`}>{deck.title}</Link>}
               end={<DeckState deck={deck} />}
             />

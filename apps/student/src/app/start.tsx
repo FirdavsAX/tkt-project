@@ -1,4 +1,5 @@
 import '@exam-prep/ui/styles.css'
+import './theme.css'
 import './shell.css'
 import { pickSessionSource, type SessionSource, startApp } from '@exam-prep/app-core'
 import { routes } from '../routes'

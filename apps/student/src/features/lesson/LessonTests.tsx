@@ -4,6 +4,7 @@ import { List, ListItem } from '@exam-prep/ui/components'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { RowIcon } from '../../app/icons'
 
 /** An extra to the lesson, so it stays away when there is nothing or it did not load. */
 export function LessonTests({ lessonId, moduleId }: { lessonId: string; moduleId: string }) {
@@ -25,6 +26,7 @@ export function LessonTests({ lessonId, moduleId }: { lessonId: string; moduleId
         {data.assessments.map(({ id, title, questionCount }) => (
           <ListItem
             key={id}
+            start={<RowIcon name="practice" />}
             title={<Link to={`/practice/tests/${id}`}>{title}</Link>}
             note={t('questions', { value: questionCount })}
           />
