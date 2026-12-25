@@ -184,7 +184,7 @@ const bulk = 'POST /v1/question-bank/questions'
 
 test('lists questions with their topic, tags and unpublished changes', async () => {
   await open('/questions')
-  expect(await screen.findAllByText('Multiple choice · First module · Nouns')).toHaveLength(2)
+  expect(await screen.findAllByText('Multiple choice, First module, Nouns')).toHaveLength(2)
   expect(screen.getByText('grammar')).toBeDefined()
   expect(screen.getByText('Has unpublished changes')).toBeDefined()
   expect(screen.getByText('Page 1 of 3')).toBeDefined()

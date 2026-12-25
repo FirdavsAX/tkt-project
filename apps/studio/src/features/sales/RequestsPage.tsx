@@ -5,6 +5,7 @@ import {
   staffPurchaseSchema,
 } from '@exam-prep/contracts/commerce-requests'
 import {
+  Badge,
   Button,
   EmptyState,
   ErrorState,
@@ -21,6 +22,14 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { requestNumber, salesKey, useMoney, useRequests } from './api'
 import { FormDialog } from './FormDialog'
+
+const statusTone = {
+  open: 'warning',
+  confirmed: 'success',
+  rejected: 'danger',
+  cancelled: 'muted',
+  expired: 'muted',
+} as const
 
 type Decision = 'confirm' | 'reject'
 
@@ -66,6 +75,7 @@ export function RequestsPage() {
       {data && data.requests.length > 0 && (
         <div aria-busy={isFetching}>
           <Table
+            captionHidden
             caption={t('requests.caption')}
             rows={data.requests}
             rowKey={({ id }) => id}
@@ -80,7 +90,7 @@ export function RequestsPage() {
                       {userName ?? t('requests.noName')}
                     </Link>
                     <span className="sales-note">
-                      {requestNumber(id)} · {date(createdAt)}
+                      {date(createdAt)}, {requestNumber(id)}
                     </span>
                   </div>
                 ),
@@ -110,9 +120,7 @@ export function RequestsPage() {
                 header: t('requests.status'),
                 cell: (request) => (
                   <div className="sales-cell">
-                    <span className="sales-badge" data-status={request.status}>
-                      {t(`status.${request.status}`)}
-                    </span>
+                    <Badge tone={statusTone[request.status]}>{t(`status.${request.status}`)}</Badge>
                     <span className="sales-note">
                       {request.status === 'open'
                         ? t('requests.expires', { date: date(request.expiresAt) })
