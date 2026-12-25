@@ -1,0 +1,27 @@
+{
+  "name": "@exam-prep/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stack": "tsx stack/start.ts",
+    "test": "playwright test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@exam-prep/api": "workspace:*",
+    "@exam-prep/contracts": "workspace:*",
+    "@exam-prep/student": "workspace:*",
+    "@exam-prep/studio": "workspace:*",
+    "@neondatabase/serverless": "^1.2.2",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.1"
+  }
+}

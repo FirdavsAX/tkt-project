@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // The local API of the browser tests. Never deployed. Bindings repeat apps/api/wrangler.jsonc.
+  "name": "exam-prep-api-e2e",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "exam-prep-files-e2e" }],
+  // Every browser of the tests shares one address, so only this limit is higher than the real one.
+  "ratelimits": [
+    {
+      "name": "PUBLIC_RATE_LIMIT",
+      "namespace_id": "9001",
+      "simple": { "limit": 1000, "period": 60 }
+    },
+    { "name": "USER_RATE_LIMIT", "namespace_id": "9002", "simple": { "limit": 120, "period": 60 } },
+    { "name": "STRICT_RATE_LIMIT", "namespace_id": "9003", "simple": { "limit": 10, "period": 60 } }
+  ]
+}
