@@ -246,6 +246,10 @@ test('answers are saved, continued and graded, and stay hidden until the attempt
   expect(attemptSchema.parse(attempt)).toEqual(attempt)
   expect(attempt.questions.map(({ questionId }) => questionId)).toEqual(questionIds)
   expect(attempt.questions.map(({ prompt }) => prompt)).toEqual(['Single', 'First', 'Second'])
+  const versions = await db.select().from(schema.questionVersions)
+  for (const { questionId, questionVersionId } of attempt.questions) {
+    expect(versions.find(({ id }) => id === questionVersionId)?.questionId).toBe(questionId)
+  }
   const minutes = Date.parse(attempt.deadlineAt ?? '') - Date.parse(attempt.startedAt)
   expect(minutes).toBe(30 * 60_000)
 
