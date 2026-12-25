@@ -1,0 +1,234 @@
+.assessment-page,
+.assessment-stack,
+.assessment-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.assessment-page {
+  gap: var(--space-6);
+  max-width: 72rem;
+}
+
+.app-main .assessment-page h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.assessment-page p {
+  margin: 0;
+}
+
+.assessment-section {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.assessment-page h1:focus,
+.assessment-section:focus {
+  outline: none;
+}
+
+.assessment-section h2 {
+  margin: 0;
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+.assessment-section summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.assessment-muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.assessment-link {
+  justify-self: start;
+  color: var(--color-accent);
+}
+
+.assessment-heading,
+.assessment-actions,
+.assessment-badges,
+.assessment-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.assessment-heading > :last-child {
+  margin-inline-start: auto;
+}
+
+/* Saving and publishing stay in reach while a long list of questions scrolls. */
+.assessment-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+@media (min-width: 56rem) {
+  .assessment-bar {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+  }
+
+  /* A focused field must not hide under the bar. */
+  .assessment-page :is(input, select, textarea, button, a) {
+    scroll-margin-block-start: 8rem;
+  }
+}
+
+.assessment-bar-title {
+  display: grid;
+  flex: 1 1 18rem;
+  gap: var(--space-2);
+}
+
+.assessment-badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.assessment-badge[data-status="published"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.assessment-badge[data-status="archived"] {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.assessment-filters,
+.assessment-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+/* Hints have different lengths, and the fields of one row stay on one line. */
+.assessment-fields {
+  align-items: end;
+}
+
+.assessment-questions,
+.assessment-picker-list,
+.assessment-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assessment-questions > li {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+  cursor: grab;
+}
+
+.assessment-questions > li[data-dragged] {
+  opacity: 0.5;
+}
+
+.assessment-question-text {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assessment-question-text .assessment-badge {
+  margin-inline-start: 0;
+}
+
+.assessment-question-actions {
+  display: flex;
+  flex: none;
+}
+
+.assessment-up {
+  rotate: 180deg;
+}
+
+.assessment-cell {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 8rem;
+}
+
+.assessment-problems {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.assessment-history {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: var(--space-4);
+}
+
+.ui-dialog:has(.assessment-picker) {
+  width: min(56rem, calc(100vw - 2rem));
+}
+
+.assessment-picker {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.assessment-picker p {
+  margin: 0;
+}
+
+.assessment-picker-list > li {
+  border-block-start: 1px solid var(--color-border);
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.assessment-picker-list[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.assessment-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  font-weight: 550;
+}
+
+.assessment-description {
+  max-width: var(--reading-width);
+  white-space: pre-line;
+}
+
+.assessment-preview {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 56rem;
+}
