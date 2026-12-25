@@ -1,5 +1,5 @@
 import { errorResponseSchema } from '@exam-prep/contracts/common'
-import type { z } from 'zod'
+import { z } from 'zod'
 
 /** `code` is the server's error code, or `network` / `invalid_response` when there is none. */
 export class ApiError extends Error {
@@ -14,15 +14,18 @@ export class ApiError extends Error {
   }
 }
 
+/** The schema of an answer without a body, status 204. */
+export const noContent = z.undefined()
+
 type RequestOptions = {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
-  /** Sent as JSON. */
+  /** Sent as JSON, except a `Blob`, which is sent as it is with its own type. */
   body?: unknown
   headers?: Record<string, string>
   signal?: AbortSignal
 }
 
-/** Calls the API and checks the answer against its contract. Use `z.undefined()` for an empty answer. */
+/** Calls the API and checks the answer against its contract. Use `noContent` for an empty answer. */
 export type ApiRequest = <Schema extends z.ZodType>(
   schema: Schema,
   path: `/v1/${string}`,
@@ -77,12 +80,14 @@ export function createApi({ accessToken, refresh, onSignedOut }: ApiSession): Ap
 async function send(path: string, options: RequestOptions, token: string | null) {
   const headers = new Headers(options.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
-  if (options.body !== undefined) headers.set('Content-Type', 'application/json')
+  const { body } = options
+  if (body instanceof Blob) headers.set('Content-Type', body.type)
+  else if (body !== undefined) headers.set('Content-Type', 'application/json')
   try {
     return await fetch(path, {
       method: options.method ?? 'GET',
       headers,
-      body: options.body === undefined ? null : JSON.stringify(options.body),
+      body: body === undefined ? null : body instanceof Blob ? body : JSON.stringify(body),
       signal: options.signal ?? null,
     })
   } catch (error) {
