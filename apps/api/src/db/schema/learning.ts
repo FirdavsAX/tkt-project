@@ -10,12 +10,12 @@ import {
   text,
   uuid,
 } from 'drizzle-orm/pg-core'
-import { attemptQuestions } from './assessment'
 import { lessons, lessonVersions, modules, topics } from './catalog'
 import { contentStatus, createdAt, id, instant, position, updatedAt } from './columns'
 import { userRef } from './identity'
 import { questions } from './question-bank'
 
+/** Mastery and mistakes are not stored: they are counted from closed attempts. */
 export const lessonProgress = pgTable(
   'lesson_progress',
   {
@@ -25,7 +25,6 @@ export const lessonProgress = pgTable(
     lessonVersionId: uuid().notNull(),
     startedAt: instant().notNull().defaultNow(),
     completedAt: instant(),
-    masteredAt: instant(),
     updatedAt: updatedAt(),
   },
   (t) => [
@@ -54,27 +53,6 @@ export const videoPositions = pgTable(
   (t) => [
     primaryKey({ columns: [t.userId, t.lessonId] }),
     check('video_positions_seconds_check', sql`${t.seconds} >= 0`),
-  ],
-)
-
-/** One row per question a student got wrong, kept up to date across attempts. */
-export const mistakes = pgTable(
-  'mistakes',
-  {
-    userId: userRef().notNull(),
-    questionId: uuid()
-      .notNull()
-      .references(() => questions.id),
-    lastAttemptQuestionId: uuid()
-      .notNull()
-      .references(() => attemptQuestions.id),
-    wrongCount: integer().notNull().default(1),
-    lastWrongAt: instant().notNull().defaultNow(),
-    resolvedAt: instant(),
-  },
-  (t) => [
-    primaryKey({ columns: [t.userId, t.questionId] }),
-    check('mistakes_count_check', sql`${t.wrongCount} > 0`),
   ],
 )
 
