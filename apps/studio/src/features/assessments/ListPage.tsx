@@ -1,3 +1,4 @@
+import { useFormatDate } from '@exam-prep/app-core'
 import {
   type AssessmentList,
   assessmentKindSchema,
@@ -17,7 +18,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { useAssessments, useModules } from './api'
 import { CreateDialog } from './CreateDialog'
-import { StatusBadge, useDateFormat } from './shared'
+import { StatusBadge } from './shared'
 import './assessments.css'
 
 type Row = AssessmentList['assessments'][number]
@@ -63,7 +64,7 @@ export function ListPage() {
           >
             {modules.data.map((module) => (
               <option key={module.id} value={module.id}>
-                {module.courseTitle} · {module.title}
+                {module.courseTitle}, {module.title}
               </option>
             ))}
           </SelectField>
@@ -121,7 +122,7 @@ export function ListPage() {
 
 function Results({ filters }: { filters: { moduleId: string; kind: string; status: string } }) {
   const { t } = useTranslation('assessments')
-  const formatDate = useDateFormat()
+  const formatDate = useFormatDate({ time: true })
   const list = useAssessments(filters)
 
   if (list.isPending) return <LoadingState />
@@ -160,6 +161,12 @@ function Results({ filters }: { filters: { moduleId: string; kind: string; statu
     { id: 'updatedAt', header: t('updatedAt'), cell: ({ updatedAt }) => formatDate(updatedAt) },
   ]
   return (
-    <Table caption={t('listCaption')} columns={columns} rows={list.data} rowKey={({ id }) => id} />
+    <Table
+      captionHidden
+      caption={t('listCaption')}
+      columns={columns}
+      rows={list.data}
+      rowKey={({ id }) => id}
+    />
   )
 }

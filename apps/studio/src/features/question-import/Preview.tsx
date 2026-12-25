@@ -65,7 +65,7 @@ export function Preview({ rows, ignoredHeaders, onConfirm }: PreviewProps) {
           <p className="question-import-note">
             {[correct && t('answer', { correct }), set && t('set', { set })]
               .filter(Boolean)
-              .join(' · ')}
+              .join(', ')}
           </p>
         </>
       ),

@@ -57,12 +57,12 @@ function GrantItem({ grant }: { grant: AccessGrant }) {
             date: formatDate(grantedAt),
             source: t(`access.source.${source}`),
           })}
-          {reason && ` · ${reason}`}
+          {reason && `. ${reason}`}
         </span>
         {status === 'revoked' && (
           <span className="admin-note">
             {t('access.revoked', { date: revokedAt ? formatDate(revokedAt) : '' })}
-            {revokeReason && ` · ${revokeReason}`}
+            {revokeReason && `. ${revokeReason}`}
           </span>
         )}
         <Link to={`/admin/audit?${toQuery({ entityType: 'access_grant', entityId: id })}`}>

@@ -1,5 +1,13 @@
 import type { Offer } from '@exam-prep/contracts/commerce-prices'
-import { buttonClass, EmptyState, ErrorState, LoadingState } from '@exam-prep/ui/components'
+import {
+  Badge,
+  buttonClass,
+  EmptyState,
+  ErrorState,
+  List,
+  ListItem,
+  LoadingState,
+} from '@exam-prep/ui/components'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { type Sales, useFormats, useSales } from './api'
@@ -59,11 +67,11 @@ function SalesContent({ sales }: { sales: Sales }) {
       {closed.length > 0 && (
         <section className="purchase-section">
           <h2>{t('history')}</h2>
-          <ul className="purchase-list">
+          <List>
             {closed.map((request) => (
               <ClosedRequest key={request.id} request={request} />
             ))}
-          </ul>
+          </List>
         </section>
       )}
     </>
@@ -82,9 +90,7 @@ function OfferCard({ offer, sales }: { offer: Offer; sales: Sales }) {
       <h3>{offer.name}</h3>
       {offer.description && <p className="purchase-text">{offer.description}</p>}
       {isOwned(offer, sales) ? (
-        <p className="purchase-badge" data-status="confirmed">
-          {t('owned')}
-        </p>
+        <Badge tone="success">{t('owned')}</Badge>
       ) : (
         <div className="purchase-row">
           <strong className="purchase-price">{money(offer.amount)}</strong>
@@ -106,15 +112,18 @@ export function ModulesWithoutSales({ sales }: { sales: Sales }) {
   const { t } = useTranslation('purchase')
   if (sales.modules.length === 0) return <EmptyState title={t('empty')} />
   return (
-    <ul className="purchase-list">
+    <List>
       {sales.modules.map(({ id, title, hasAccess }) => (
-        <li className="purchase-card" key={id}>
-          <h2>{title}</h2>
-          <p className="purchase-badge" data-status={hasAccess ? 'confirmed' : undefined}>
-            {t(hasAccess ? 'owned' : 'closed')}
-          </p>
-        </li>
+        <ListItem
+          key={id}
+          title={title}
+          end={
+            <Badge tone={hasAccess ? 'success' : 'neutral'}>
+              {t(hasAccess ? 'owned' : 'closed')}
+            </Badge>
+          }
+        />
       ))}
-    </ul>
+    </List>
   )
 }
